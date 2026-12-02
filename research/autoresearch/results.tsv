@@ -58,3 +58,4 @@ round	status	last_stage	finished_at	hypothesis	parent_archive_sha256	candidate_a
 00056	error	runner	2026-12-02T07:09:31+01:00	Runner error before scoring												rounds/00056.md	
 00057	error	runner	2026-12-02T07:14:35+01:00	Runner error before scoring												rounds/00057.md	
 00058	error	runner	2026-12-02T07:19:39+01:00	Runner error before scoring												rounds/00058.md	
+00059	error	runner	2026-12-02T07:24:43+01:00	Runner error before scoring												rounds/00059.md	
