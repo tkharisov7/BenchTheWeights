@@ -1,2 +1,3 @@
 round	status	last_stage	finished_at	hypothesis	parent_archive_sha256	candidate_archive_sha256	local_capsule_commit	quick_delta_pp	quick_family_wins	development_delta_pp	development_family_wins	fresh_delta_pp	fresh_family_wins	signed_recovery_pct	signed_delta_pp	record	checkpoint
 00000	baseline	full		Frozen Moment + margin		47bb28e5e6175480cc89a7f1aaf809f8fd5b1421613e41d919c4c48d7455bca8	f81b8ce96f2b0cb7d83ab68e61f4a364a1a5fc4d							7.440787	0	waves/search-protocol.md	checkpoints/baseline/solver.pyz
+00001	error	runner	2026-12-02T00:01:30+01:00	Runner error before scoring												rounds/00001.md	
