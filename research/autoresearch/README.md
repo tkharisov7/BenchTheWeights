@@ -8,7 +8,7 @@ This campaign records attempts to recover damaged model performance with one sol
 - [Frozen baseline source and executable](checkpoints/baseline)
 - [Per-round reports](rounds)
 
-The snapshot contains **77 completed automated rounds** and **0 frozen automated candidate checkpoints**, plus the baseline and four standalone control archives. The signed incumbent is **Moment + margin, 7.44% mean recovery**. Snapshot time 2026-12-02T17:20:50+01:00.
+The snapshot contains **77 completed automated rounds** and **17 frozen automated candidate checkpoints**, plus the baseline and four standalone control archives. The signed incumbent is **Moment + margin, 7.44% mean recovery**. Snapshot time 2026-12-02T17:20:50+01:00.
 
 A quick result is a one-seed development screen. The broader development panel uses two seeds and 14 families. Fresh transfer measures independent corruptions with intact controls. The signed columns are blank until evaluation on all 42 tasks. Deltas are in percentage points. Each round has a separate commit, with tags for selected source checkpoints.
 
