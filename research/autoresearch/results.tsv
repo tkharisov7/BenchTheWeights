@@ -7,3 +7,4 @@ round	status	last_stage	finished_at	hypothesis	parent_archive_sha256	candidate_a
 00005	error	runner	2026-12-02T01:06:00+01:00	Runner error before scoring												rounds/00005.md	
 00006	error	runner	2026-12-02T01:06:34+01:00	Runner error before scoring												rounds/00006.md	
 00007	error	runner	2026-12-02T01:07:38+01:00	Runner error before scoring												rounds/00007.md	
+00008	error	runner	2026-12-02T01:09:12+01:00	Runner error before scoring												rounds/00008.md	
