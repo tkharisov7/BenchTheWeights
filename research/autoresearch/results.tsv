@@ -6,3 +6,4 @@ round	status	last_stage	finished_at	hypothesis	parent_archive_sha256	candidate_a
 00004	discard	quick	2026-12-02T01:05:02+01:00	Autoresearch Round 00004 — Activation-Hinted Control-Variate Zeroth-Order Descent (CV-ZOD)	47bb28e5e6175480cc89a7f1aaf809f8fd5b1421613e41d919c4c48d7455bca8	3a49a28ee2bae7c2136175d87216064f0cd605b9b3631c58d5e6e8eaf0234f6f	73633622405a81259d025f1bc5a99db3ab80d238	0.592886	1/6							rounds/00004.md	checkpoints/00004/solver.pyz
 00005	error	runner	2026-12-02T01:06:00+01:00	Runner error before scoring												rounds/00005.md	
 00006	error	runner	2026-12-02T01:06:34+01:00	Runner error before scoring												rounds/00006.md	
+00007	error	runner	2026-12-02T01:07:38+01:00	Runner error before scoring												rounds/00007.md	
