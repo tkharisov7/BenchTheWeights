@@ -40,3 +40,4 @@ round	status	last_stage	finished_at	hypothesis	parent_archive_sha256	candidate_a
 00038	error	runner	2026-12-02T03:30:43+01:00	Runner error before scoring												rounds/00038.md	
 00039	error	runner	2026-12-02T03:35:47+01:00	Runner error before scoring												rounds/00039.md	
 00040	error	runner	2026-12-02T03:40:51+01:00	Runner error before scoring												rounds/00040.md	
+00041	error	runner	2026-12-02T04:05:53+01:00	Runner error before scoring												rounds/00041.md	
