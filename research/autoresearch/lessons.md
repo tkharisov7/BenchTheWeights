@@ -6,3 +6,4 @@ The first matched pilot compared fixed-step, adaptive three-point and POEM-style
 
 - [Round 00065](rounds/00065.md) gained +1.75 pp on development and +17.08 pp on fresh transfer.
 - [Round 00066](rounds/00066.md) gained +1.71 pp on development and +3.31 pp on fresh transfer.
+- [Round 00067](rounds/00067.md) gained +3.05 pp on development and +0.00 pp on fresh transfer.
