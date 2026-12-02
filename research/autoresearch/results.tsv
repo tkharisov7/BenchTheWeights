@@ -62,3 +62,4 @@ round	status	last_stage	finished_at	hypothesis	parent_archive_sha256	candidate_a
 00060	error	runner	2026-12-02T07:29:47+01:00	Runner error before scoring												rounds/00060.md	
 00061	error	runner	2026-12-02T07:34:51+01:00	Runner error before scoring												rounds/00061.md	
 00062	error	runner	2026-12-02T07:39:55+01:00	Runner error before scoring												rounds/00062.md	
+00063	discard	quick	2026-12-02T10:15:45+01:00	Peer-Role Onset Localization + Adaptive Bayesian Subspace ZO	47bb28e5e6175480cc89a7f1aaf809f8fd5b1421613e41d919c4c48d7455bca8	e77468252d0c9819aa5f67a94b88fbbc7ffc10ef90b9c4aeef7c14e74fc6812c	9d0651926b063f9c2462c8ab58ef21ffbccfaac5	0.409236	1/6							rounds/00063.md	checkpoints/00063/solver.pyz
