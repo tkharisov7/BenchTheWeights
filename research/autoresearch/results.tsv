@@ -46,3 +46,4 @@ round	status	last_stage	finished_at	hypothesis	parent_archive_sha256	candidate_a
 00044	error	runner	2026-12-02T05:12:12+01:00	Runner error before scoring												rounds/00044.md	
 00045	error	runner	2026-12-02T05:33:14+01:00	Runner error before scoring												rounds/00045.md	
 00046	error	runner	2026-12-02T05:54:46+01:00	Runner error before scoring												rounds/00046.md	
+00047	error	runner	2026-12-02T06:16:49+01:00	Runner error before scoring												rounds/00047.md	
