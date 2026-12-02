@@ -25,3 +25,4 @@ round	status	last_stage	finished_at	hypothesis	parent_archive_sha256	candidate_a
 00023	error	runner	2026-12-02T02:14:42+01:00	Runner error before scoring												rounds/00023.md	
 00024	error	runner	2026-12-02T02:19:47+01:00	Runner error before scoring												rounds/00024.md	
 00025	error	runner	2026-12-02T02:24:51+01:00	Runner error before scoring												rounds/00025.md	
+00026	error	runner	2026-12-02T02:29:55+01:00	Runner error before scoring												rounds/00026.md	
