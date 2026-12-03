@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**182 finalized rounds** through round 00188. 3 kept, 104 discarded, 75 runner errors.
+**183 finalized rounds** through round 00189. 3 kept, 105 discarded, 75 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -19,6 +19,7 @@ Mean-first incumbent [00188](rounds/00188.md). Solve-first signed champion [0018
 | 00182 | [00186](rounds/00186.md) | 00076 | 00000 | 1/42 | 1/42 | 2/84 | 8.65% | +1.21 | +1.21 |
 | 00076 | [00187](rounds/00187.md) | 00000 | 00186 | 1/42 | 1/42 | 2/84 | 9.52% | +2.08 | +0.87 |
 | 00081 | [00188](rounds/00188.md) | 00000 | 00187 | 1/42 | 1/42 | 2/84 | 10.54% | +3.10 | +1.01 |
+| 00182 | [00189](rounds/00189.md) | 00076 | 00188 | 1/42 | 1/42 | 2/84 | 8.65% | +1.21 | -1.89 |
 
 ## Wave 2 matched R81 reference
 
@@ -68,6 +69,7 @@ Ablated minus frozen R81. Intact cases use a native score delta, not normalized 
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00189](rounds/00189.md) | Route a screened specialist or defer to Moment + margin | +0.00 | +1.36 | — | 8.65% | discard at full |
 | [00188](rounds/00188.md) | Zero-Pass Discrete Symmetry Staging + Post-Selection-Stabilized Low-DOF NWS Parabolic ZO (SymPS-ZO) | — | — | — | 10.54% | keep at full |
 | [00187](rounds/00187.md) | Preregistered Weight-Only Ranking Control (ENABLE_ACTIVATION_WEIGHTED_RANKING = False) | — | — | — | 9.52% | keep at full |
 | [00186](rounds/00186.md) | Route a screened specialist or defer to Moment + margin | — | +30.07 | — | 8.65% | keep at full |
