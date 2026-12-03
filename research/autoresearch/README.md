@@ -1,18 +1,19 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 7.44%** across 42 tasks and two seeds (+0.00 pp versus frozen Moment + margin).
-**171 finalized rounds** through round 00176. 0 kept, 99 discarded, 72 runner errors.
+**172 finalized rounds** through round 00177. 0 kept, 100 discarded, 72 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
 [Research waves](waves/README.md) · [TSV ledger](results.tsv) · [Round reports](rounds) · [Frozen baseline](checkpoints/baseline) · [Lessons](lessons.md) · [Parked checkpoints](pending.tsv)
 
-The solver uses zero-order information and at most 49 charged forward calls. Pilot, development and fresh-transfer columns are deltas from the parent in percentage points. Only the signed column contains scores from all 42 tasks. A dash means the stage was not run. Pending designs and private evaluator data are not published.
+The solver uses zero-order information and at most 49 charged forward calls. Pilot, development and fresh-transfer columns are deltas from the applicable control in percentage points. Only the signed column contains signed scores from all 42 tasks. A dash means the stage was not run. Pending designs and private evaluator data are not published.
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00177](rounds/00177.md) | R76 matched staging and ranking factorial | — | +0.00 | — | — | discard at development |
 | [00176](rounds/00176.md) | Cap replicated activation spread without changing the fitted mean | +0.33 | — | — | — | discard at quick |
 | [00175](rounds/00175.md) | Remove the fit-invisible part of a native classifier repair | +0.00 | — | — | — | discard at quick |
 | [00174](rounds/00174.md) | Transfer few-shot head corrections to unseen class rows | +0.00 | — | — | — | discard at quick |
