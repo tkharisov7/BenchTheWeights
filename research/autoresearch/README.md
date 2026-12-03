@@ -1,18 +1,189 @@
 # BenchTheWeights zeroth-order autoresearch
 
-This campaign records attempts to recover damaged model performance with one solver policy, up to 49 charged forward calls and no gradients. The signed result weights all 42 tasks equally and averages two solver seeds per task. Earlier waves document their original budgets separately.
+**Signed incumbent 7.44%** across 42 tasks and two seeds (+0.00 pp versus frozen Moment + margin).
+**171 finalized rounds** through round 00176. 0 kept, 99 discarded, 72 runner errors.
 
-- [Research waves, preregistrations and literature](waves/README.md)
-- [Completed-round ledger](results.tsv)
-- [Pending frozen checkpoints](pending.tsv)
-- [Lessons from measured attempts](lessons.md)
-- [Frozen baseline source and executable](checkpoints/baseline)
-- [Per-round reports](rounds)
+![Signed incumbent and per-round screening results](progress.svg)
 
-The snapshot contains **77 completed automated rounds** and **17 frozen completed-round checkpoints**, plus the baseline and four standalone control archives. The signed incumbent is **Moment + margin, 7.44% mean recovery**. Snapshot time 2026-12-02T17:20:50+01:00.
+[Research waves](waves/README.md) · [TSV ledger](results.tsv) · [Round reports](rounds) · [Frozen baseline](checkpoints/baseline) · [Lessons](lessons.md) · [Parked checkpoints](pending.tsv)
 
-A quick result is a one-seed development screen. The broader development panel uses two seeds and 14 families. Fresh transfer measures independent corruptions with intact controls. The signed columns are blank until evaluation on all 42 tasks. Deltas are in percentage points. Each round has a separate commit, with tags for selected source checkpoints.
+The solver uses zero-order information and at most 49 charged forward calls. Pilot, development and fresh-transfer columns are deltas from the parent in percentage points. Only the signed column contains scores from all 42 tasks. A dash means the stage was not run. Pending designs and private evaluator data are not published.
 
-To verify a published solver, run `sha256sum -c SHA256SUMS` from its checkpoint directory. `source/` contains the Python files in that zipapp. Benchmarks require the project evaluation environment and the pinned benchmark assets. The ledger records original capsule commit IDs for local provenance and SHA-256 digests for published binaries.
+## All experiments
 
-The [pending index](pending.tsv) records 6 frozen checkpoints awaiting a decision at this snapshot.
+| Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00176](rounds/00176.md) | Cap replicated activation spread without changing the fitted mean | +0.33 | — | — | — | discard at quick |
+| [00175](rounds/00175.md) | Remove the fit-invisible part of a native classifier repair | +0.00 | — | — | — | discard at quick |
+| [00174](rounds/00174.md) | Transfer few-shot head corrections to unseen class rows | +0.00 | — | — | — | discard at quick |
+| [00173](rounds/00173.md) | Take a stronger coordinate only where native repairs agree | +0.00 | — | — | — | discard at quick |
+| [00172](rounds/00172.md) | Revert coordinates where native repairs disagree on direction | +0.00 | — | — | — | discard at quick |
+| [00171](rounds/00171.md) | Cancel mean drift from a native affine repair | +2.25 | — | — | — | discard at quick |
+| [00170](rounds/00170.md) | Dampen outward row growth without damping rotation | +0.00 | — | — | — | discard at quick |
+| [00169](rounds/00169.md) | Nominate few-shot repairs on the scored class labels | +0.00 | — | — | — | discard at quick |
+| [00168](rounds/00168.md) | Cap a native repair&#x27;s overshoot on one input slot | +0.00 | — | — | — | discard at quick |
+| [00167](rounds/00167.md) | Cap oversized row updates in a native repair | +1.31 | — | — | — | discard at quick |
+| [00166](rounds/00166.md) | Remove one copied component from a weight row | +0.00 | — | — | — | discard at quick |
+| [00165](rounds/00165.md) | Trade one module repair for another under the edit cap | +0.00 | — | — | — | discard at quick |
+| [00164](rounds/00164.md) | Reverse one convolution tap with replicated polarity evidence | +0.00 | — | — | — | discard at quick |
+| [00163](rounds/00163.md) | Undo one fractional rotation of convolution outputs | +0.00 | — | — | — | discard at quick |
+| [00162](rounds/00162.md) | Keep the leading direction of a native repair | +0.00 | — | — | — | discard at quick |
+| [00161](rounds/00161.md) | Repair intersecting gains on one weight tensor | +0.00 | — | — | — | discard at quick |
+| [00160](rounds/00160.md) | Repair a normalization bias when its gain is intact | +0.00 | — | — | — | discard at quick |
+| [00159](rounds/00159.md) | Estimate an input gain without letting one output row dominate | +0.00 | — | — | — | discard at quick |
+| [00158](rounds/00158.md) | Refit a weight-normalization gain against its own filter norm | +0.00 | — | — | — | discard at quick |
+| [00157](rounds/00157.md) | Widen a probe only when every screen score is unchanged | +0.01 | — | — | — | discard at quick |
+| [00156](rounds/00156.md) | Limit the influence of hard images on the spatial refit | +0.00 | — | — | — | discard at quick |
+| [00155](rounds/00155.md) | Localize one convolution coefficient from two moments | +0.00 | — | — | — | discard at quick |
+| [00154](rounds/00154.md) | Remove only the harmful part of a shared embedding offset | +0.00 | — | — | — | discard at quick |
+| [00153](rounds/00153.md) | Split a reciprocal classifier correction across both rows | +0.00 | — | — | — | discard at quick |
+| [00152](rounds/00152.md) | Repair one visual projection column by replaying cosine logits | +0.00 | — | — | — | discard at quick |
+| [00151](rounds/00151.md) | Refit Moment against rivals that surface after repair | +0.00 | — | — | — | discard at quick |
+| [00150](rounds/00150.md) | Recover a spatial readout through channel mixing | +0.00 | — | — | — | discard at quick |
+| [00149](rounds/00149.md) | Fit reconstruction to the scored pixel grid | — | — | — | — | error at runner |
+| [00148](rounds/00148.md) | Correct one isolated attention projection gain | — | — | — | — | error at runner |
+| [00147](rounds/00147.md) | Fit the spatial readout without an unsavable bias | — | — | — | — | error at runner |
+| [00146](rounds/00146.md) | Isolate one token discriminant row against the full vocabulary | — | — | — | — | error at runner |
+| [00145](rounds/00145.md) | Restore erased terminal LayerNorm gains from their inputs | — | — | — | — | error at runner |
+| [00144](rounds/00144.md) | Repair one terminal normalization channel | — | — | — | — | error at runner |
+| [00143](rounds/00143.md) | Scale terminal token features around their received mean | +0.00 | — | — | — | discard at quick |
+| [00142](rounds/00142.md) | Fit a gain on the terminal token normalization | +0.17 | — | — | — | discard at quick |
+| [00141](rounds/00141.md) | Pack more classifier columns by removing shared logit shifts | +0.00 | — | — | — | discard at quick |
+| [00140](rounds/00140.md) | Fit a spatial repair without refitting the skip path | +0.00 | — | — | — | discard at quick |
+| [00139](rounds/00139.md) | Refit the classifier columns that survive the edit cap | +0.00 | — | — | — | discard at quick |
+| [00138](rounds/00138.md) | Repair position embeddings on their inferred 2D grid | +0.00 | — | — | — | discard at quick |
+| [00137](rounds/00137.md) | Rebalance token priors after softmax renormalizes | +0.00 | — | — | — | discard at quick |
+| [00136](rounds/00136.md) | Account for both norms when fitting a cosine repair | +0.00 | — | — | — | discard at quick |
+| [00135](rounds/00135.md) | Fit CTC readouts to alignment probabilities | +0.00 | — | — | — | discard at quick |
+| [00134](rounds/00134.md) | Fit through a verified clipped spatial readout | +0.00 | — | — | — | discard at quick |
+| [00133](rounds/00133.md) | Repair a classifier row&#x27;s gain without refitting its direction | — | — | — | — | error at runner |
+| [00132](rounds/00132.md) | Find classifier repair steps between decision crossings | — | — | — | — | error at runner |
+| [00131](rounds/00131.md) | Preserve slack in Moment&#x27;s paired-margin fit | +0.00 | — | — | — | discard at quick |
+| [00130](rounds/00130.md) | Preserve mean logits in a biasless token readout | +0.00 | — | — | — | discard at quick |
+| [00129](rounds/00129.md) | Recover a reciprocal channel swap below Moment’s layer threshold | +0.00 | — | — | — | discard at quick |
+| [00128](rounds/00128.md) | Match only convolution channel moves that replicate | +0.17 | — | — | — | discard at quick |
+| [00127](rounds/00127.md) | Spend the classifier edit budget on decision crossings | — | — | — | — | error at runner |
+| [00126](rounds/00126.md) | Invert one classifier feature gain | — | — | — | — | error at runner |
+| [00125](rounds/00125.md) | Recover the spatial readout&#x27;s convolution geometry | +0.00 | — | — | — | discard at quick |
+| [00124](rounds/00124.md) | Center the spatial ridge penalty on the received kernel | +0.00 | — | — | — | discard at quick |
+| [00123](rounds/00123.md) | Give a contextual readout the first shot at the remaining calls | +0.00 | — | — | — | discard at quick |
+| [00122](rounds/00122.md) | Roll back a jointly harmful Moment edit | -0.05 | — | — | — | discard at quick |
+| [00121](rounds/00121.md) | Nominate on replicated, tail-trimmed paired contrasts | +0.00 | — | — | — | discard at quick |
+| [00120](rounds/00120.md) | Pick the second readout weight from the residual | +0.00 | — | — | — | discard at quick |
+| [00119](rounds/00119.md) | Undo one transposed input-feature pair at the classifier | +0.00 | — | — | — | discard at quick |
+| [00118](rounds/00118.md) | Fit one convolution input gain with the exact variance response | +0.00 | — | — | — | discard at quick |
+| [00117](rounds/00117.md) | Recalibrate only BatchNorm channels with a replicated shift | +0.00 | — | — | — | discard at quick |
+| [00116](rounds/00116.md) | Reconstruct an isolated weight spike from an intact row | +0.00 | — | — | — | discard at quick |
+| [00115](rounds/00115.md) | Invert one shared convolution gain from BatchNorm moments | +0.00 | — | — | — | discard at quick |
+| [00114](rounds/00114.md) | Test two sibling repairs that lose on their own | +0.00 | — | — | — | discard at quick |
+| [00113](rounds/00113.md) | Extend a winning Moment repair by a fitted step | +0.30 | +0.14 | — | — | error at runner |
+| [00112](rounds/00112.md) | Try the opposite half-step of a losing Moment repair | +0.00 | — | — | — | discard at quick |
+| [00111](rounds/00111.md) | Leave one module out of a winning Moment repair | +0.00 | — | — | — | discard at quick |
+| [00110](rounds/00110.md) | Compose repairs that help different examples | +0.04 | — | — | — | discard at quick |
+| [00109](rounds/00109.md) | Backtrack one winning Moment repair | +0.00 | — | — | — | discard at quick |
+| [00108](rounds/00108.md) | Split one losing Moment repair into complementary row patches | +0.00 | — | — | — | discard at quick |
+| [00107](rounds/00107.md) | Fit fractional steps from paired block probes | +0.17 | +0.04 | +0.00 | — | discard at fresh |
+| [00106](rounds/00106.md) | Decode a sparse repair from eight paired sign probes | +0.02 | — | — | — | discard at quick |
+| [00105](rounds/00105.md) | Repair one classifier bias at a replicated decision threshold | +0.00 | — | — | — | discard at quick |
+| [00104](rounds/00104.md) | Remove replicated additive offsets from weight slices | +0.00 | — | — | — | discard at quick |
+| [00103](rounds/00103.md) | Undo one reciprocal classifier row swap | +0.00 | — | — | — | discard at quick |
+| [00102](rounds/00102.md) | Reconstruct one erased weight rectangle | +0.00 | — | — | — | discard at quick |
+| [00101](rounds/00101.md) | Confirm one accuracy-tied repair with better log loss | +0.00 | — | — | — | discard at quick |
+| [00100](rounds/00100.md) | Undo one localized convolution input sign inversion | -0.05 | — | — | — | discard at quick |
+| [00099](rounds/00099.md) | Reclaim duplicate Moment screens | +0.00 | — | — | — | discard at quick |
+| [00098](rounds/00098.md) | Undo one replicated center-tap swap | +0.00 | — | — | — | discard at quick |
+| [00097](rounds/00097.md) | Rescreen two Moment finalists on disjoint examples | -0.01 | — | — | — | discard at quick |
+| [00096](rounds/00096.md) | Attenuate an anomalous spatial band in one convolution | +0.00 | — | — | — | discard at quick |
+| [00095](rounds/00095.md) | Deflate one spectral spike in a repeated projection | +0.00 | — | — | — | discard at quick |
+| [00094](rounds/00094.md) | Graft unused coordinates onto the Moment leader | +0.00 | — | — | — | discard at quick |
+| [00093](rounds/00093.md) | Test the midpoint of two overlapping Moment repairs | +0.00 | — | — | — | discard at quick |
+| [00092](rounds/00092.md) | Rank Moment finalists by paired gain minus one SE | +0.00 | — | — | — | discard at quick |
+| [00091](rounds/00091.md) | Can a losing pool hide a winning singleton? | +0.15 | — | — | — | discard at quick |
+| [00090](rounds/00090.md) | Route the same LayerScale specialist early or after Moment | +0.15 | — | — | — | discard at quick |
+| [00089](rounds/00089.md) | Universal Residual-Gate Adaptive Group-Testing &amp; Closed-Form 3-Point Parabolic Branch Scaling (LayerScaleBisect-SymPS) | +14.91 | +7.79 | +0.00 | — | discard at fresh |
+| [00088](rounds/00088.md) | Adaptive Binary Group-Testing Over Universal Residual Branch Gates (GroupBisect-SymPS) | +14.91 | +7.79 | +0.00 | — | discard at fresh |
+| [00087](rounds/00087.md) | Zero-Extra-Read Closed-Form Interface Procrustes &amp; Output-Row Assignment (ProcrustesInterface-SymPS) | +14.91 | +7.79 | +0.00 | — | discard at fresh |
+| [00086](rounds/00086.md) | Parent-Safe Staged BN Cascade + Guarded Compound Pairing on Clean SymPS-ZO (StagedCompound-SymPS) | +14.91 | +7.79 | +0.00 | — | discard at fresh |
+| [00085](rounds/00085.md) | Risk-Controlled Fixed-Sequence Early Routing &amp; Compound-Fault Staging (LTT-EarlyCompoundSym) | +14.72 | +7.54 | — | — | discard at development |
+| [00084](rounds/00084.md) | Diagnostic-Evidence-Gated Early Routing &amp; Intertwiner Compound-Fault Staging (EarlyRoute-CompoundSym) | +15.21 | +7.68 | — | — | discard at development |
+| [00083](rounds/00083.md) | Closed-Form Diagonal Per-Channel, Bias, Norm &amp; Sparse-Spike Repair on Top of SymPS-ZO (SmoothSym-ZO) | +14.74 | +7.77 | +0.00 | — | discard at fresh |
+| [00082](rounds/00082.md) | Autoresearch Round 00082 — Split-Screen Out-of-Sample Validated `SymPS-ZO` + GQA &amp; `MultiheadAttention` Zero-Pass Symmetries (`SplitSymPS-ZO`) | +14.60 | +7.29 | +0.00 | — | discard at fresh |
+| [00081](rounds/00081.md) | Autoresearch Round 00081 — Zero-Pass Discrete Symmetry Staging + Post-Selection-Stabilized Low-DOF NWS Parabolic ZO (`SymPS-ZO`) | +15.06 | +7.84 | +0.00 | — | discard at fresh |
+| [00080](rounds/00080.md) | Autoresearch Round 00080 — Conservation-Law Discrete Symmetry Bank + Guarded Post-Repair Interface Recalibration (`ConsLaw-SymZO`) | +14.31 | — | — | — | discard at quick |
+| [00079](rounds/00079.md) | Autoresearch Round 00079 — TIES-Trim Elastic Composition for Parent-First Residual `CorrobSym-ZO` (`TIES-CorrobSym`) | +14.31 | — | — | — | discard at quick |
+| [00078](rounds/00078.md) | Autoresearch Round 00078 — Parent-First Residual `CorrobSym-ZO` with Width-Invariant Fan-In Peer Grouping &amp; SNR-Preserving Leader Guard | +14.31 | — | — | — | discard at quick |
+| [00077](rounds/00077.md) | Autoresearch Round 00077 — Weight-Symmetry Staging + Peer-Stat Next-Block Corroborated Discrete Landmark Repair (`CorrobSym-ZO`) | +14.52 | +5.94 | — | — | discard at development |
+| [00076](rounds/00076.md) | Autoresearch Round 00076 — Preregistered Weight-Only Ranking Control (`ENABLE_ACTIVATION_WEIGHTED_RANKING = False`) | +14.31 | — | — | — | discard at quick |
+| [00075](rounds/00075.md) | Autoresearch Round 00075 — Preregistered Greedy Acceptance Control (`ENABLE_PROVISIONAL_STAGING = False`) | +0.21 | — | — | — | discard at quick |
+| [00074](rounds/00074.md) | Autoresearch Round 00074 — Corrected Combined Candidate A Repeat (`StagedSym-LAP` with Upfront Byte-Bounded Raw Reads) | +0.00 | — | — | — | discard at quick |
+| [00073](rounds/00073.md) | Autoresearch Round 00073 — Candidate A: Provisional Invariant Staging + Activation-Weighted Discrete Symmetry Recovery (`StagedSym-LAP`) | — | — | — | — | error at runner |
+| [00067](rounds/00067.md) | Repair-Aware Residual Localization + NWS-Trimmed Elastic Composition + Grouped-MEAZO ZO | +1.27 | +3.05 | +0.00 | — | discard at fresh |
+| [00066](rounds/00066.md) | Elastic-Budget Cross-Layer Localization + Soft-MAP BUP-TR ZO | +1.75 | +1.71 | +3.31 | — | discard at fresh |
+| [00065](rounds/00065.md) | Structural-Onset Localization + Momentum Subspace Trust-Region ZO (MpSub) | +0.75 | +1.75 | +17.08 | — | discard at fresh |
+| [00064](rounds/00064.md) | Reference-Free Activation-Shift Localization + Block-Wise CurvZO | +0.33 | — | — | — | discard at quick |
+| [00063](rounds/00063.md) | Peer-Role Onset Localization + Adaptive Bayesian Subspace ZO | +0.41 | — | — | — | discard at quick |
+| [00062](rounds/00062.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00061](rounds/00061.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00060](rounds/00060.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00059](rounds/00059.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00058](rounds/00058.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00057](rounds/00057.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00056](rounds/00056.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00055](rounds/00055.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00054](rounds/00054.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00053](rounds/00053.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00052](rounds/00052.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00051](rounds/00051.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00050](rounds/00050.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00049](rounds/00049.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00048](rounds/00048.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00047](rounds/00047.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00046](rounds/00046.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00045](rounds/00045.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00044](rounds/00044.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00043](rounds/00043.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00042](rounds/00042.md) | Autoresearch Round 00042 — Reference-Free BLINK-Shift Localization + 2D Subspace Approximate Hessian ZO (ZO-SAH) | +0.65 | — | — | — | discard at quick |
+| [00041](rounds/00041.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00040](rounds/00040.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00039](rounds/00039.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00038](rounds/00038.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00037](rounds/00037.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00036](rounds/00036.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00035](rounds/00035.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00034](rounds/00034.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00033](rounds/00033.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00032](rounds/00032.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00031](rounds/00031.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00030](rounds/00030.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00029](rounds/00029.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00028](rounds/00028.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00027](rounds/00027.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00026](rounds/00026.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00025](rounds/00025.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00024](rounds/00024.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00023](rounds/00023.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00022](rounds/00022.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00021](rounds/00021.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00020](rounds/00020.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00019](rounds/00019.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00018](rounds/00018.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00017](rounds/00017.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00016](rounds/00016.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00015](rounds/00015.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00014](rounds/00014.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00013](rounds/00013.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00012](rounds/00012.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00011](rounds/00011.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00010](rounds/00010.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00009](rounds/00009.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00008](rounds/00008.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00007](rounds/00007.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00006](rounds/00006.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00005](rounds/00005.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00004](rounds/00004.md) | Autoresearch Round 00004 — Activation-Hinted Control-Variate Zeroth-Order Descent (CV-ZOD) | +0.59 | — | — | — | discard at quick |
+| [00003](rounds/00003.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00002](rounds/00002.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00001](rounds/00001.md) | Runner error before scoring | — | — | — | — | error at runner |
+| [00000](waves/search-protocol.md) | Frozen Moment + margin | — | — | — | 7.44% | baseline |
+
+Source and executable snapshots from earlier waves remain under [checkpoints](checkpoints). Verify a published executable with sha256sum -c SHA256SUMS in its checkpoint directory.
