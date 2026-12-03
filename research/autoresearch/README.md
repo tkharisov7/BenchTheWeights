@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 7.44%** across 42 tasks and two seeds (+0.00 pp versus frozen Moment + margin).
-**173 finalized rounds** through round 00178. 0 kept, 101 discarded, 72 runner errors.
+**174 finalized rounds** through round 00179. 0 kept, 102 discarded, 72 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -13,6 +13,7 @@ The solver uses zero-order information and at most 49 charged forward calls. Pil
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00179](rounds/00179.md) | Read audio Conv1d evidence along the channel axis | — | +0.00 | — | — | discard at development |
 | [00178](rounds/00178.md) | Read the residual interface after a neutral repair | — | +0.00 | — | — | discard at development |
 | [00177](rounds/00177.md) | R76 matched staging and ranking factorial | — | +0.00 | — | — | discard at development |
 | [00176](rounds/00176.md) | Cap replicated activation spread without changing the fitted mean | +0.33 | — | — | — | discard at quick |
