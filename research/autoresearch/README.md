@@ -20,6 +20,39 @@ Mean-first incumbent [00188](rounds/00188.md). Solve-first signed champion [0018
 | 00076 | [00187](rounds/00187.md) | 00000 | 00186 | 1/42 | 1/42 | 2/84 | 9.52% | +2.08 | +0.87 |
 | 00081 | [00188](rounds/00188.md) | 00000 | 00187 | 1/42 | 1/42 | 2/84 | 10.54% | +3.10 | +1.01 |
 
+## Wave 2 matched R81 reference
+
+Seven matched development episodes. Moment still determines the original shortlist.
+
+| Router replay | Recovery vs R81 | Solves gained / lost | Calls vs R81 | Fired / deferred / unknown |
+| --- | ---: | ---: | ---: | ---: |
+| 00189 | -0.98 pp | 0/0 | 266 vs 322 | 0/7/0 |
+| 00190 | -0.98 pp | 0/0 | 266 vs 322 | 0/7/0 |
+| 00191 | -1.02 pp | 0/0 | 264 vs 322 | 1/6/0 |
+
+| Router replay | Decision | Episodes | Weighted recovery contribution | Calls vs R81 | Solves gained / lost |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 00189 | fired | 0 | +0.00 pp | 0 vs 0 | 0/0 |
+| 00189 | deferred | 7 | -0.98 pp | 266 vs 322 | 0/0 |
+| 00189 | unknown | 0 | +0.00 pp | 0 vs 0 | 0/0 |
+| 00190 | fired | 0 | +0.00 pp | 0 vs 0 | 0/0 |
+| 00190 | deferred | 7 | -0.98 pp | 266 vs 322 | 0/0 |
+| 00190 | unknown | 0 | +0.00 pp | 0 vs 0 | 0/0 |
+| 00191 | fired | 1 | -0.04 pp | 43 vs 49 | 0/0 |
+| 00191 | deferred | 6 | -0.98 pp | 221 vs 273 | 0/0 |
+| 00191 | unknown | 0 | +0.00 pp | 0 vs 0 | 0/0 |
+
+## Fresh ablation · Refinement-off
+
+Ablated minus frozen R81. Intact cases use a native score delta, not normalized recovery.
+
+| Case | Quantity | Change | Edited parameters (R81 / ablated) | Calls (R81 / ablated) |
+| --- | --- | ---: | ---: | ---: |
+| electra-gain-permute | recovery | +0.0000 | 0/0 | 44/32 |
+| electra-clean | repaired_score | +0.0000 | 0/0 | 40/30 |
+| encodec-gain-permute | recovery | -6.7974 | 290/226 | 23/9 |
+| encodec-clean | repaired_score | +0.0525 | 258/226 | 22/9 |
+
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
