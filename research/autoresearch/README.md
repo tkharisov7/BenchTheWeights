@@ -9,6 +9,17 @@
 
 The solver uses zero-order information and at most 49 charged forward calls. Pilot, development and fresh-transfer columns are deltas from the applicable control in percentage points. Only the signed column contains signed scores from all 42 tasks. A dash means the stage was not run. Pending designs and private evaluator data are not published.
 
+## Signed comparisons
+
+Mean-first incumbent [00188](rounds/00188.md). Solve-first signed champion [00188](rounds/00188.md). This is the local signed ranking, not an official eligibility ruling.
+
+| Source | Verified in | Design parent | Evaluation incumbent | Seed 1 | Seed 2 | Solves | Recovery | Δ vs Moment | Δ vs incumbent |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 00000 | [00000](waves/search-protocol.md) | — | — | 0/42 | 0/42 | 0/84 | 7.44% | +0.00 | +0.00 |
+| 00182 | [00186](rounds/00186.md) | 00076 | 00000 | 1/42 | 1/42 | 2/84 | 8.65% | +1.21 | +1.21 |
+| 00076 | [00187](rounds/00187.md) | 00000 | 00186 | 1/42 | 1/42 | 2/84 | 9.52% | +2.08 | +0.87 |
+| 00081 | [00188](rounds/00188.md) | 00000 | 00187 | 1/42 | 1/42 | 2/84 | 10.54% | +3.10 | +1.01 |
+
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
