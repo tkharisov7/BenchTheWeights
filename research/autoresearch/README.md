@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
-**Signed incumbent 9.52%** across 42 tasks and two seeds (+2.08 pp versus frozen Moment + margin).
-**181 finalized rounds** through round 00187. 2 kept, 104 discarded, 75 runner errors.
+**Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
+**182 finalized rounds** through round 00188. 3 kept, 104 discarded, 75 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -13,6 +13,7 @@ The solver uses zero-order information and at most 49 charged forward calls. Pil
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00188](rounds/00188.md) | Zero-Pass Discrete Symmetry Staging + Post-Selection-Stabilized Low-DOF NWS Parabolic ZO (SymPS-ZO) | — | — | — | 10.54% | keep at full |
 | [00187](rounds/00187.md) | Preregistered Weight-Only Ranking Control (ENABLE_ACTIVATION_WEIGHTED_RANKING = False) | — | — | — | 9.52% | keep at full |
 | [00186](rounds/00186.md) | Route a screened specialist or defer to Moment + margin | — | +30.07 | — | 8.65% | keep at full |
 | [00184](rounds/00184.md) | Route from the native nominee | — | +11.77 | — | — | error at runner |
