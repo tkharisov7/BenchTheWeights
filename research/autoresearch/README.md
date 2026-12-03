@@ -53,6 +53,17 @@ Ablated minus frozen R81. Intact cases use a native score delta, not normalized 
 | encodec-gain-permute | recovery | -6.7974 | 290/226 | 23/9 |
 | encodec-clean | repaired_score | +0.0525 | 258/226 | 22/9 |
 
+## Fresh ablation · Q/K permutation-off
+
+Ablated minus frozen R81. Intact cases use a native score delta, not normalized recovery.
+
+| Case | Quantity | Change | Edited parameters (R81 / ablated) | Calls (R81 / ablated) |
+| --- | --- | ---: | ---: | ---: |
+| gpt-neo-check-qk-head-swap | recovery | +0.0000 | 257/257 | 43/43 |
+| gpt-neo-check-clean | repaired_score | +0.0000 | 252/252 | 43/43 |
+| bert-qk-head-swap | recovery | +0.0000 | 20864/20864 | 49/49 |
+| bert-clean | repaired_score | +0.0000 | 0/0 | 49/49 |
+
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
