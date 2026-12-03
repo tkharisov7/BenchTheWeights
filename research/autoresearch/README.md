@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 7.44%** across 42 tasks and two seeds (+0.00 pp versus frozen Moment + margin).
-**176 finalized rounds** through round 00181. 0 kept, 104 discarded, 72 runner errors.
+**177 finalized rounds** through round 00182. 0 kept, 104 discarded, 73 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -13,6 +13,7 @@ The solver uses zero-order information and at most 49 charged forward calls. Pil
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00182](rounds/00182.md) | Route a screened specialist or defer to Moment + margin | — | +30.07 | — | — | error at runner |
 | [00181](rounds/00181.md) | Rank the same Q/K repairs with and without activation evidence | — | +1.84 | — | — | discard at development |
 | [00180](rounds/00180.md) | Transfer Q/K row polarity with a wrong-anchor control | — | +0.00 | +0.00 | — | discard at fresh |
 | [00179](rounds/00179.md) | Read audio Conv1d evidence along the channel axis | — | +0.00 | — | — | discard at development |
