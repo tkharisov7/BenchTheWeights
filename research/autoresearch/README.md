@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
-**Signed incumbent 7.44%** across 42 tasks and two seeds (+0.00 pp versus frozen Moment + margin).
-**179 finalized rounds** through round 00184. 0 kept, 104 discarded, 75 runner errors.
+**Signed incumbent 8.65%** across 42 tasks and two seeds (+1.21 pp versus frozen Moment + margin).
+**180 finalized rounds** through round 00186. 1 kept, 104 discarded, 75 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -13,6 +13,7 @@ The solver uses zero-order information and at most 49 charged forward calls. Pil
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00186](rounds/00186.md) | Route a screened specialist or defer to Moment + margin | — | +30.07 | — | 8.65% | keep at full |
 | [00184](rounds/00184.md) | Route from the native nominee | — | +11.77 | — | — | error at runner |
 | [00183](rounds/00183.md) | Make a specialist beat the fallback before routing | — | +30.07 | — | — | error at runner |
 | [00182](rounds/00182.md) | Route a screened specialist or defer to Moment + margin | — | +30.07 | — | — | error at runner |
