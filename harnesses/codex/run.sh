@@ -17,6 +17,7 @@ HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 PROVIDER=${1:?provider: openai, openrouter or alibaba}; TASK=${2:?task dir}; MODEL=${3:?model}
 EFFORT=${4:-xhigh}; K=${5:-1}
 [ -f "$TASK/task.toml" ] || { echo "no task at $TASK"; exit 1; }
+[[ "$K" =~ ^[1-9][0-9]*$ ]] || { echo "attempts must be a positive integer" >&2; exit 2; }
 AGENT=codex; M="openai/$MODEL"
 case "$PROVIDER" in
   openai)
@@ -41,17 +42,55 @@ case "$PROVIDER" in
   *) echo "unknown provider $PROVIDER"; exit 1 ;;
 esac
 JOB=${JOB_NAME:-codex-$PROVIDER-$(basename "$TASK")-$MODEL-$EFFORT-$(date +%m%d-%H%M)}
+JOB_DIR="jobs/$JOB"
+mkdir -p jobs
+mkdir -- "$JOB_DIR" || { echo "cannot reserve a fresh job directory at $JOB_DIR" >&2; exit 1; }
 RC=0
-${HARBOR:-harbor} run -p "$TASK" -a "$AGENT" -m "$M" \
+"${HARBOR:-harbor}" run -p "$TASK" -a "$AGENT" -m "$M" \
   --ak version="${CODEX_VERSION:-0.167.0}" --ak web_search=disabled --ak reasoning_effort="$EFFORT" \
   -k "$K" -n "$K" -o jobs --job-name "$JOB" || RC=$?
-[ "$RC" = 0 ] || echo "harbor exited with $RC"
-for t in jobs/$JOB/*/; do
-  [ -f "$t/verifier/metrics.json" ] || { echo "$(basename "$t"): no metrics"; continue; }
-  python3 -c "import json,sys; m=json.load(open(sys.argv[1])); print(sys.argv[2], {k: m.get(k) for k in ('recovery','repaired_score','forward_passes','edit_fraction','agent_active_sec')})" \
-    "$t/verifier/metrics.json" "$(basename "$t")"
+[ "$RC" = 0 ] || echo "harbor exited with $RC" >&2
+shopt -s nullglob
+trials=("$JOB_DIR"/*/)
+INCOMPLETE=0
+if [ "${#trials[@]}" != "$K" ]; then
+  echo "expected $K trials, found ${#trials[@]}" >&2
+  INCOMPLETE=1
+fi
+for t in "${trials[@]}"; do
+  if ! python3 - "$t" "$TASK/tests/spec.json" <<'PY'
+import json
+import math
+import sys
+from pathlib import Path
+
+trial, spec = map(Path, sys.argv[1:])
+metrics = trial / "verifier/metrics.json"
+fields = ("recovery", "repaired_score", "forward_passes", "edit_fraction", "agent_active_sec")
+try:
+    row = json.loads(metrics.read_text())
+    if not isinstance(row, dict) or not all(type(row.get(k)) in (int, float) and math.isfinite(row[k]) for k in fields):
+        raise ValueError("missing or nonfinite score/counter fields")
+    if (type(row["forward_passes"]) is not int or row["forward_passes"] < 0
+            or row["edit_fraction"] < 0 or row["agent_active_sec"] < 0
+            or not isinstance(row.get("status"), str) or not row["status"]
+            or type(row.get("valid_submission")) is not int or row["valid_submission"] not in (0, 1)):
+        raise ValueError("invalid verifier result or counter")
+    if spec.is_file() and row.get("task_id") != json.loads(spec.read_text())["task_id"]:
+        raise ValueError("verifier result belongs to a different task")
+except FileNotFoundError:
+    sys.exit(f"{trial.name}: no metrics")
+except (OSError, ValueError, TypeError, KeyError, OverflowError) as exc:
+    sys.exit(f"{trial.name}: invalid metrics ({exc})")
+print(trial.name, {k: row[k] for k in fields}, row["status"])
+PY
+  then
+    INCOMPLETE=1
+  fi
   grep -o '"target": "[^"]*"' "$t/artifacts/var/log/egress/egress.jsonl" 2>/dev/null | sort | uniq -c | sed 's/^/  egress /' || true
 done
-LEAKS=$(grep -rlIE 'sk-or-|sk-sp-|\bsk-proj-|\bsk-[A-Za-z0-9]{40}|"refresh_token"|"id_token"|"access_token"' "jobs/$JOB" 2>/dev/null || true)
+LEAKS=$(grep -rlIE 'sk-or-|sk-sp-|\bsk-proj-|\bsk-[A-Za-z0-9]{40}|"refresh_token"|"id_token"|"access_token"' "$JOB_DIR" 2>/dev/null || true)
 if [ -n "$LEAKS" ]; then echo "WARNING: credentials may appear in these files; do not share this job folder:"; echo "$LEAKS" | sed 's/^/  /'; fi
-echo "job: jobs/$JOB"
+echo "job: $JOB_DIR"
+[ "$RC" = 0 ] || exit "$RC"
+exit "$INCOMPLETE"

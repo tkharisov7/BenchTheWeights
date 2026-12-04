@@ -1,0 +1,84 @@
+"""Exercise the native worker with a disposable capsule and a fake CLI."""
+
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+from zipfile import ZipFile
+import json
+
+import author_native as author
+from native_workflow import capsule_commit, git
+
+
+def check():
+    with TemporaryDirectory() as directory:
+        root=Path(directory)
+        original, repo = root/"parent.pyz",root/"capsules.git"
+        with ZipFile(original,"w") as z:
+            z.writestr("__main__.py",'print("reference")\n')
+            z.writestr("public_api.py",'# public API\n')
+        digest=author.digest(original)
+        git(repo,"init","--bare","--template=",str(repo))
+        commit=capsule_commit(repo,root,original.read_bytes(),"Sealed score must not reach author.\n","fixture")
+        git(repo,"update-ref",f"refs/tags/archive-{digest}",commit)
+        answer = {"mechanism":"fixture mechanism","primary_source":"https://arxiv.org/abs/2510.00001",
+                  "observed_trace_event":"one public event","predicted_trigger":"observed structure",
+                  "intact_control":"return unchanged","call_allocation":"none in this fixture","falsifier":"output mismatch",
+                  "local_test":"exercise exact fallback","feature_source":"def main(fallback):\n    fallback()\n",
+                  "compatible_cases":["task-30"],"max_calls":0}
+        calls=[]
+
+        def fake(args, log, *, cwd, env, timeout, check, stdin):
+            assert cwd not in calls
+            calls.append(cwd)
+            assert not (cwd/"proposal.md").exists()
+            assert (cwd/".agents/skills/btw-native-author/SKILL.md").is_file()
+            assert "--output-schema" in args and "--ignore-user-config" in args and "--json" in args
+            assert not any("mcp_servers" in arg for arg in args)
+            body=stdin.read()
+            assert "public trace present" in body and "HIDDEN_METRIC" not in body and "Sealed score must" not in body
+            Path(args[args.index("--output-last-message")+1]).write_text(json.dumps(answer))
+            events=[{"type":"thread.started","thread_id":"test-thread"},{"type":"turn.completed","usage":{}}]
+            log.write_text("\n".join(map(json.dumps,events)))
+            return 0
+
+        def run(launch):
+            return author.author(launch,root/"round-00301",original,digest,"round-00301",
+                                 {"lane":"specialist","compatible_cases":["task-30"]},
+                                 [{"observed_trace_event":"public trace present","signed":"HIDDEN_METRIC"}])
+
+        with patch.object(author,"SOURCE_REPO",repo):
+            first, second = run(fake),run(fake)
+            assert first.archive.read_bytes()==second.archive.read_bytes()
+            assert json.loads(first.receipt.read_text())["parent_commit"]==commit
+            import subprocess,sys
+            output=subprocess.check_output([sys.executable,first.archive],text=True)
+            assert output=="reference\n"
+            answer["compatible_cases"]=["different"]
+            try:
+                run(fake)
+            except author.AuthorFailure as exc:
+                assert "preregistered" in str(exc)
+            else:
+                raise AssertionError("Author could change input cases")
+            answer["compatible_cases"]=["task-30"]
+
+            def forbidden(*args,**kwargs):
+                fake(*args,**kwargs)
+                with args[1].open("a") as out:
+                    out.write('\n{"type":"item.completed","item":{"type":"command_execution"}}\n')
+                return 0
+
+            try:
+                run(forbidden)
+            except author.AuthorFailure:
+                pass
+            else:
+                raise AssertionError("Tool-using author was admitted")
+            assert len(list(root.glob("round-00301/native-author/*/solver.pyz")))==2
+            assert all(not path.exists() for path in calls)
+    print("Fresh pinned capsules, structured proposals, exact fallback, and invalid-output/tool failures passed.")
+
+
+if __name__=="__main__":
+    check()
