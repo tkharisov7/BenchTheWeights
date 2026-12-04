@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**201 finalized rounds** through round 00207. 3 kept, 122 discarded, 76 runner errors.
+**203 finalized rounds** through round 00209. 3 kept, 124 discarded, 76 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -70,6 +70,8 @@ Ablated minus frozen R81. Intact cases use a native score delta, not normalized 
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00209](rounds/00209.md) | Freeze Moment first and spend specialist calls only on a weight cue | -5.77 | — | — | — | discard at quick |
+| [00208](rounds/00208.md) | Remove sequence offsets before ranking signed Q/K repairs | -5.77 | — | — | — | discard at quick |
 | [00207](rounds/00207.md) | Reverse a crossed input-channel fingerprint in one attention projection | -5.77 | — | +0.00 | — | discard at fresh |
 | [00206](rounds/00206.md) | Does a Conv1d gain outlier persist across audio windows? | -5.77 | — | — | — | discard at quick |
 | [00205](rounds/00205.md) | Does a muted feed-forward lane hide excess downstream gain? | -5.77 | — | — | — | discard at quick |
