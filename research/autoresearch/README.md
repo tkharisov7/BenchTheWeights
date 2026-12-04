@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**193 finalized rounds** through round 00199. 3 kept, 115 discarded, 75 runner errors.
+**194 finalized rounds** through round 00200. 3 kept, 116 discarded, 75 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -20,6 +20,7 @@ Mean-first incumbent [00188](rounds/00188.md). Solve-first signed champion [0018
 | 00076 | [00187](rounds/00187.md) | 00000 | 00186 | 1/42 | 1/42 | 2/84 | 9.52% | +2.08 | +0.87 |
 | 00081 | [00188](rounds/00188.md) | 00000 | 00187 | 1/42 | 1/42 | 2/84 | 10.54% | +3.10 | +1.01 |
 | 00182 | [00189](rounds/00189.md) | 00076 | 00188 | 1/42 | 1/42 | 2/84 | 8.65% | +1.21 | -1.89 |
+| 00200 | [00200](rounds/00200.md) | 00081 | 00188 | 0/42 | 0/42 | 0/84 | 6.68% | -0.76 | -3.86 |
 
 ## Wave 2 matched R81 reference
 
@@ -69,6 +70,7 @@ Ablated minus frozen R81. Intact cases use a native score delta, not normalized 
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00200](rounds/00200.md) | Match Conv1d activation and filter magnitude before choosing a channel | +1.43 | -6.05 | — | 6.68% | discard at full |
 | [00199](rounds/00199.md) | Does an edited read disambiguate a signed row swap? | -1.36 | — | — | — | discard at quick |
 | [00198](rounds/00198.md) | Re-read both orientations of a neutral Q/K repair | -1.36 | — | — | — | discard at quick |
 | [00197](rounds/00197.md) | Route only when the specialist wins a fresh comparison | +2.79 | — | — | — | discard at quick |
