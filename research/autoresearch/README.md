@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**191 finalized rounds** through round 00197. 3 kept, 113 discarded, 75 runner errors.
+**192 finalized rounds** through round 00198. 3 kept, 114 discarded, 75 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -69,6 +69,7 @@ Ablated minus frozen R81. Intact cases use a native score delta, not normalized 
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00198](rounds/00198.md) | Re-read both orientations of a neutral Q/K repair | -1.36 | — | — | — | discard at quick |
 | [00197](rounds/00197.md) | Route only when the specialist wins a fresh comparison | +2.79 | — | — | — | discard at quick |
 | [00196](rounds/00196.md) | Does input covariance improve Q/K remap ranking? | +2.79 | — | — | — | discard at quick |
 | [00195](rounds/00195.md) | Return exchanged key/value rows to their original roles | +2.79 | — | -22.12 | — | discard at fresh |
