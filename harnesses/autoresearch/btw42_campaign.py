@@ -10,7 +10,9 @@ import btw42_specialist as specialist
 import btw42_wave_policy as wave_policy
 import btw42_behavior as behavior
 import btw42_rotation as rotation
+from btw42_activation import checked_development
 import native_research
+import specialist_context
 
 
 SEED = 1
@@ -64,9 +66,8 @@ def intake(n, folder, config):
             focus = ("task-10", "task-30", "task-05")[(wave-first) % 3]
             plan["specialist"] = dict(round=ids[1], focus=focus, mode="compatible-development")
         if native_author:
-            cases = list(native_research.LANES[1][1])
             plan["native_author"] = True
-            plan["specialist"] = dict(round=ids[1],focus=cases[0],cases=cases,mode="compatible-development")
+            plan["specialist"] = dict(specialist_context.plan(wave),round=ids[1],mode="compatible-development")
         n.write(directory / "intake.json", plan)
         return directory, plan
 
@@ -142,7 +143,7 @@ def freeze(n, worker, directory, plan, signed_runtime, dev_runtime):
                     "event at the first actual search change with stage, calls_before, and runtime_callable. "
                     "Ranking changes and a different proposal actually being scored are separate events.")
         if plan.get("native_author"):
-            stage.update(native_research.assignment(slot,prior))
+            stage.update(native_research.assignment(slot,prior,plan["specialist"]))
             stage["parent_contract"] = (
                 "Return a feature module exposing main(fallback). The supervisor packages the exact parent; "
                 "spend no calls before an ordinary fallback. A charged probe must share the parent's episode "
@@ -200,9 +201,8 @@ def observe(n, worker, digest, tasks):
     for task in tasks:
         target = path / f"{task}-s{SEED}-moment"
         record = n.read(target / "development.json")
-        n.check_trial(record, digest)
-        held = record["development_holdout"]
         anchor = n.read(n.EVALUATOR / "cache/hf-tasks" / n.REVISION / task / "task.json")
+        held = checked_development(n,record,digest,task,SEED,min(49,anchor["limits"]["max_forward_passes"]))
         gap = anchor["test_score_original_network"] - anchor["test_score_given_network"]
         if not gap > 0:
             raise n.InvalidTrial("Invalid pinned public recovery denominator")
@@ -225,11 +225,9 @@ def record_behavior(n, worker, folder, digest, before, after, events, *, compara
     for task in before:
         trial = n.score_path(digest,"common-development",worker.runtime)/f"{task}-s{SEED}-moment"
         measured=n.read(trial/"development.json")
-        held=measured["development_holdout"]
         task_file=n.EVALUATOR/"cache/hf-tasks"/n.REVISION/task/"task.json"
         budget=min(49,n.read(task_file)["limits"]["max_forward_passes"])
-        if measured["forward_passes"]>budget:
-            raise n.InvalidTrial("Recorded episode exceeded its pinned task budget")
+        held=checked_development(n,measured,digest,task,SEED,budget)
         identity=dict(archive=digest,task=task,revision=n.REVISION,corruption=n.sha(task_file),
                       runtime=worker.runtime,reserved=held["split_sha256"],seed=SEED,budget=budget)
         control = (n.score_path(comparator,"common-development",worker.runtime)/trial.name
@@ -243,9 +241,8 @@ def record_behavior(n, worker, folder, digest, before, after, events, *, compara
     return episodes
 
 
-def ordinary_eligible(score, outcomes):
-    return score["passes"] or (score["delta"] >= 0 and any(outcomes.get(status, 0) for status in
-        ("tested", "behavior_changed")))
+def ordinary_eligible(score, consequential):
+    return score["passes"] or score["delta"] >= 0 and consequential is True
 
 
 def select(n, worker, directory, plan, frozen, panel):
@@ -254,13 +251,14 @@ def select(n, worker, directory, plan, frozen, panel):
         return n.read(path)
     valid, errors, mechanisms = {}, dict(frozen["errors"]), dict(frozen["mechanisms"])
     interventions = {}
+    consequential = {}
     if frozen["archives"]:
         if plan.get("native_author"):
             specialist_name = plan["specialist"]["round"]
             if (digest := frozen["archives"].get(specialist_name)):
                 worker.round = n.STATE/specialist_name
                 try:
-                    native_research.specialist_check(n,worker,worker.round,digest,plan["comparator"],plan["specialist"]["cases"])
+                    native_research.specialist_check(n,worker,worker.round,digest,plan["comparator"],plan["specialist"])
                 except FAILURES as exc:
                     n.write(worker.round/"specialist-development-error.json",dict(reason=str(exc)))
         tasks = tuple(panel.values())
@@ -292,10 +290,11 @@ def select(n, worker, directory, plan, frozen, panel):
                                                comparator=plan["comparator"] if plan.get("intervention_policy") else None)
                     if plan.get("intervention_policy"):
                         interventions[name]=dict(Counter(row["mechanism_outcome"] for row in episodes.values()))
+                        consequential[name]=any(row["consequential_intervention"] for row in episodes.values())
                 valid[name] = score
             except FAILURES as exc:
                 errors[name] = dict(reason=str(exc), disposition="error")
-    ordinary = ({name: score for name,score in valid.items() if ordinary_eligible(score,interventions[name])}
+    ordinary = ({name: score for name,score in valid.items() if ordinary_eligible(score,consequential[name])}
                 if plan.get("intervention_policy") else valid)
     chosen = screen.shortlist(ordinary, mechanisms, mean_first=bool(plan.get("policy")))
     if not chosen["finalist"]:
@@ -303,6 +302,7 @@ def select(n, worker, directory, plan, frozen, panel):
                             if valid else "No valid nonduplicate archive finished the common seven-domain screen")
     if plan.get("intervention_policy"):
         chosen["interventions"] = interventions
+        chosen["consequential_interventions"] = consequential
     chosen.update(eligible=list(valid), errors=errors, at=n.stamp(),
                   ranking="weighted solve-rate change, then unclipped recovery, then round ID",
                   signed_checkpoint=chosen["finalist"], specialist_mechanisms=mechanisms)

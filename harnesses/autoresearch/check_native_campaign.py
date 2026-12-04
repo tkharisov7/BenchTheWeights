@@ -10,6 +10,7 @@ import btw42_campaign as campaign
 import author_native
 import native_research as research
 import overnight as n
+import specialist_context
 
 
 with TemporaryDirectory() as tmp:
@@ -35,11 +36,11 @@ with TemporaryDirectory() as tmp:
         packet = research.briefing(n,where)
         assert packet["routing_diagnosis"]["main_reasons"]=={"unsupported_architecture":1}
         assert (where/"routing-diagnosis.json").is_file() and "sealed-test-sentinel" not in str(packet)
-        briefs = [research.assignment(i,packet) for i in (1,2,3)]
+        briefs = [research.assignment(i,packet,plan["specialist"]) for i in (1,2,3)]
         assert len({b["lane"] for b in briefs})==3
         assert briefs[1]["require_trace"] and briefs[1]["compatible_cases"]==plan["specialist"]["cases"]
         assert "Diagnose" in briefs[0]["intervention"] and all(b["call_limit"]==49 for b in briefs)
-        allowed = author_native.evidence_packet(research.author_evidence(packet,True))
+        allowed = author_native.evidence_packet(research.author_evidence(packet,plan["specialist"]))
         assert {entry.get("stage") for entry in allowed} >= {"routing-diagnosis"}
         assert any(entry.get("observed_trace_event") for entry in allowed)
         specialist = state/plan["specialist"]["round"]
@@ -47,27 +48,66 @@ with TemporaryDirectory() as tmp:
         worker = SimpleNamespace()
         failed = dict(delta=0,candidate=dict(proposal_scored=False,confirmed=False))
         with patch.object(activation,"run",return_value=failed) as run:
-            assert research.specialist_check(n,worker,specialist,"b"*64,"a"*64,plan["specialist"]["cases"])==failed
+            assert research.specialist_check(n,worker,specialist,"b"*64,"a"*64,plan["specialist"])==failed
             assert run.call_count==1 and not (specialist/"composition-evidence.json").is_file()
         winner = dict(delta=.1,candidate=dict(proposal_scored=True,confirmed=True))
-        with patch.object(activation,"run",return_value=winner) as run:
-            research.specialist_check(n,worker,specialist,"b"*64,"a"*64,plan["specialist"]["cases"])
-            assert [call.args[-1] for call in run.call_args_list]==["task-05","task-06"]
+        with (patch.object(activation,"run",return_value=winner) as run,
+              patch.object(specialist_context,"intact_control",return_value={"passes":True}) as intact):
+            research.specialist_check(n,worker,specialist,"b"*64,"a"*64,plan["specialist"])
+            assert [call.args[-1] for call in run.call_args_list]==plan["specialist"]["cases"]
+            intact.assert_called_once_with(n,worker,specialist,"b"*64,"a"*64,plan["specialist"])
             assert n.read(specialist/"composition-evidence.json")["reproducible_development_gain"]
         for p in (state/"candidates",state/"research"):
             p.mkdir()
-        n.write(current/"round.json",{"round":current.name})
-        archive,note,receipt = (state/name for name in ("sample.pyz","sample.md","receipt.json"))
-        for path in (archive,note,receipt):
-            path.write_text(path.name)
         design_worker = SimpleNamespace(acquire_lock=lambda _:None,wait_for_quota=lambda:None,
                                         status=lambda *_,**__:None,command=lambda *_,**__:None)
-        with (patch.multiple(n,CANDIDATES=state/"candidates",RESEARCH=state/"research"),
-              patch.object(author_native,"author",return_value=author_native.AuthorResult(archive,note,receipt)) as author,
-              patch.object(n,"checkpoint_candidate",return_value={"candidate_sha256":"b"*64}) as checkpoint):
-            assert research.design(n,design_worker,current,"a"*64,briefs[1],packet)=="b"*64
-            checkpoint.assert_called_once_with(current,"a"*64)
-            assert author_native.evidence_packet(author.call_args.args[-1])==allowed
-            assert n.sha(n.CANDIDATES/f"{current.name}.pyz")==n.sha(archive)
-            assert n.sha(n.RESEARCH/f"{current.name}.md")==n.sha(note)
+        durable = ("receipt.json","native-author-selection.json",".pyz",".md","round.json",
+                   "checkpoint-pending.json","candidate.json")
+        for i,point in enumerate(durable,300):
+            round_dir=state/f"round-{i:05}"
+            round_dir.mkdir()
+            n.write(round_dir/"round.json",{"round":round_dir.name})
+            home=round_dir/"native-author"/"timestamp"
+            home.mkdir(parents=True)
+            archive,note,receipt=(home/name for name in ("solver.pyz","proposal.md","receipt.json"))
+            write,replace=n.write,research.replace
+            parent="a"*64
+            def stop(path):
+                if path.name==point or path.suffix==point:
+                    raise n.Paused(point)
+            def write_then_stop(path,value):
+                write(path,value)
+                stop(path)
+            def replace_then_stop(path,data,mode):
+                replace(path,data,mode)
+                stop(path)
+            def authored(*_):
+                archive.write_text("candidate build #1")
+                note.write_text("candidate note #1")
+                n.write(receipt,dict(status="authored",round=round_dir.name,parent_sha256=parent,archive_sha256=n.sha(archive)))
+                return author_native.AuthorResult(archive,note,receipt)
+            def checkpoint(folder,anchor):
+                assert (folder,anchor)==(round_dir,parent)
+                actual=n.sha(n.CANDIDATES/f"{round_dir.name}.pyz")
+                pending,frozen=folder/"checkpoint-pending.json",folder/"candidate.json"
+                if not frozen.exists():
+                    if not pending.exists():
+                        n.write(pending,{"digest":actual})
+                    n.write(frozen,{"candidate_sha256":actual})
+                return n.read(frozen)
+            with (patch.multiple(n,CANDIDATES=state/"candidates",RESEARCH=state/"research"),
+                  patch.object(author_native,"author",side_effect=authored) as author,
+                  patch.object(n,"checkpoint_candidate",side_effect=checkpoint)):
+                with patch.object(n,"write",side_effect=write_then_stop),patch.object(research,"replace",side_effect=replace_then_stop):
+                    try:
+                        research.design(n,design_worker,round_dir,parent,briefs[1],packet)
+                    except n.Paused as exc:
+                        assert str(exc)==point
+                    else:
+                        raise AssertionError(f"Did not interrupt after {point}")
+                digest=research.design(n,design_worker,round_dir,parent,briefs[1],packet)
+                assert digest==n.sha(archive)==n.read(round_dir/"candidate.json")["candidate_sha256"]
+                assert n.sha(n.RESEARCH/f"{round_dir.name}.md")==n.sha(note)
+                assert n.read(round_dir/"native-author-selection.json")["archive_sha256"]==digest
+                assert author.call_count==1 and author_native.evidence_packet(author.call_args.args[-1])==allowed
 print("Frozen intake unchanged; new cohort has three distinct briefs, no signed feedback, and paired specialist retention.")

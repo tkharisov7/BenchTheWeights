@@ -1,21 +1,34 @@
 """Keep incumbent bytes in candidates and record what actually ran."""
 
 import ast
+from hashlib import sha256
 import json
 from itertools import zip_longest
 from zipfile import ZipFile
+
+from btw42_edit_evidence import scored_edit_digests
+
+from btw42_shared_build import R81_SHA, members as shared_members
 
 
 def contract(parent, name):
     return f"_btw_parent_{parent[:12]}", f"_btw_feature_{name[6:]}"
 
 
-def entry(parent_module, feature_module):
+def entry(parent_module, feature_module, *, shared=False):
+    hook = (
+        "def _shared(probe):\n"
+        "    from _btw_shared_episode import shared_episode\n"
+        "    return shared_episode(fallback, probe)\n\n"
+        "fallback.shared_episode = _shared\n\n"
+        if shared else ""
+    )
     return (
         "from runpy import run_module\n\n"
         "FEATURE_ENABLED = True\n\n"
         "def fallback():\n"
         f"    run_module({parent_module!r}, run_name='__main__')\n\n"
+        + hook +
         "if __name__ == '__main__':\n"
         "    if FEATURE_ENABLED:\n"
         f"        from {feature_module} import main\n"
@@ -32,7 +45,13 @@ def verify_parent(parent, candidate, parent_module, feature_module):
                 target = parent_module+".py" if name=="__main__.py" else name
                 if old.read(name)!=new.read(target):
                     raise ValueError(f"Frozen incumbent module changed: {name}")
-            if new.read("__main__.py")!=entry(parent_module, feature_module):
+            wrapper = new.read("__main__.py")
+            if wrapper == entry(parent_module, feature_module, shared=True):
+                if sha256(parent.read_bytes()).hexdigest() != R81_SHA:
+                    raise ValueError("Shared episode requires the exact supported R81 parent")
+                if any(new.read(name) != content for name, content in shared_members(old.read).items()):
+                    raise ValueError("The deterministic shared-episode runtime changed")
+            elif wrapper != entry(parent_module, feature_module):
                 raise ValueError("The required deterministic feature-off wrapper changed")
             source=ast.parse(new.read(feature_module+".py"))
             if not any(isinstance(f,ast.FunctionDef) and f.name=="main" and len(f.args.args)==1
@@ -108,7 +127,6 @@ def episode(identity, record, trajectory, event, *, control=None):
     proposed=event.get("proposed")
     if proposed is None and event.get("status") in ("no_proposal","ineligible"):
         proposed=False
-    tested=False if proposed is False or screened is False else True if proposed is screened is True else None
     won=event.get("won",True if selected else None)
     call=event.get("runtime_callable") or (first_report or {}).get("callable")
     solver=event.get("runtime_solver")
@@ -117,17 +135,32 @@ def episode(identity, record, trajectory, event, *, control=None):
     same_nominee=event.get("same_nominee")
     ranking=event.get("ranking_changed",True if same_nominee is False else None)
     different=event.get("different_proposal_scored")
-    if different is None and type(same_nominee) is bool and screened is True:
+    if same_nominee is True:
+        different=False
+    elif different is None and same_nominee is False and screened is True:
         different=not same_nominee
+    own_edits=scored_edit_digests(trajectory.parent,held["signed_patch_sha256"])
+    claim=event.get("proposal_sha256")
+    verified=claim if isinstance(claim,str) and claim in own_edits else None
+    baseline_edits=frozenset()
+    consequential=False
+    if parent is not None:
+        baseline=json.loads((control/"development.json").read_text())["development_holdout"]
+        baseline_edits=scored_edit_digests(control,baseline["signed_patch_sha256"])|{baseline["signed_patch_sha256"]}
+        consequential=(held["signed_patch_sha256"]!=baseline["signed_patch_sha256"]
+                       or held["after"]!=baseline["after"])
+    distinct=(verified is not None and verified not in baseline_edits and different is not False)
+    tested=True if distinct else False if proposed is False or screened is False or different is False else None
+    consequential=consequential or (parent is not None and distinct)
     first=min((x for x in (divergence,first_report) if x is not None),
               key=lambda x:x["calls_before"],default=None)
     if first is not None:
         first=dict(first,remaining_calls=budget-first["calls_before"] if type(budget) is int else None)
     if tested is True:
         outcome="tested_lost" if won is False else "tested"
-    elif match is False or divergence is not None:
+    elif consequential or match is False or divergence is not None:
         outcome="behavior_changed"
-    elif match is match_requests is True and fallback and tested is False and first is None:
+    elif match is match_requests is True and (different is False or fallback and tested is False and first is None):
         outcome="untested"
     else:
         outcome="unknown"
@@ -139,7 +172,8 @@ def episode(identity, record, trajectory, event, *, control=None):
     return dict(identity=identity, entry="__main__.py", method=record["method"],
                 reported_solver=solver, execution=execution, eligible=event.get("eligible"),
                 eligibility_reason=event.get("eligibility_reason",event.get("status")),
-                proposed=proposed, screened=screened, proposal_scored=screened, won=won,
+                proposed=proposed, screened=screened, proposal_scored=tested, won=won,
+                verified_scored_edit_sha256=verified, consequential_intervention=consequential,
                 screening_decision=event.get("screening_decision",
                                              ("selected" if won else "rejected") if tested is True and type(won) is bool else None),
                 ranking_changed=ranking, different_proposal_scored=different,

@@ -25,11 +25,15 @@ with TemporaryDirectory() as tmp:
         target.mkdir(parents=True)
         write(target / "development.json", dict(
             status="ok", task_id=f"preview/{task}", method="moment", seed=seed, forward_passes=5,
+            rejected_requests=0,edited_params=1,
             experiment_sha256=archive, development_holdout=dict(
                 protocol="btw42-common-dev-v1", before=0, after=int(changed), split_sha256="2" * 64,
-                signed_patch_sha256=("3" if changed else "4") * 64)))
+                signed_patch_sha256=("3" if changed else "4") * 64,support=160,heldout=64)))
         write(target / "killreal_trajectory.jsonl",
-              dict(event="btw42_study", eligible=changed, proposed=changed, screened=changed))
+              dict(event="btw42_study", eligible=changed, proposed=changed, screened=changed,proposal_sha256="3"*64))
+        write(target/"tool_log.jsonl",dict(command="forward",ok=True,active_edit_sha256=("3" if changed else "4")*64,
+              request=dict(request=dict(type="evaluate",model="both"),
+                           summary=dict(paired=dict(difference_edited_minus_original=.1))),usage=dict(edited_params=1)))
     calls = []
 
     def bench(archive, tasks, seeds, dev, *, common):

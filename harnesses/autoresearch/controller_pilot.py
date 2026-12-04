@@ -16,6 +16,7 @@ from zipfile import ZipFile
 
 import btw42_behavior as behavior
 from btw42_campaign import evaluator_key, observe, paired_observe
+from btw42_edit_evidence import credited_edit, edit_eval, scored_edit_digests
 from btw42_screen import paired_screen
 from codex_workflow import EFFORT, MODEL
 import overnight as n
@@ -26,6 +27,11 @@ ROOT = n.STATE / "controller-pilots"
 BASELINE = "1008f949cbdaf25fedbc82f4c7a760a97d1cc4ca0c78ff160bfc35445ad0aa57"
 GPUS = ("0", "4")
 SHINKA = "0.0.8"
+DEPLOYMENT_ENV = ("BTW_RUNNER_DIR", "BTW_PROJECT_DIR", "BTW_WORKSPACE_DIR", "BTW_EVALUATOR_DIR",
+                  "BTW_CUDA_ENV", "BTW_CODEX_BIN", "BTW_SANDBOX_BIN")
+SHINKA_ENV = ("HOME", "PATH", "LANG", "LC_ALL", "XDG_CONFIG_HOME", "XDG_RUNTIME_DIR", "CODEX_HOME",
+              "CODEX_API_KEY", "OPENAI_API_KEY", "SSL_CERT_FILE", "SSL_CERT_DIR", "HTTP_PROXY",
+              "HTTPS_PROXY", "NO_PROXY", *DEPLOYMENT_ENV)
 FRESH = (("task-30", "permute-sign", 88201), ("task-30", "clean", 88201),
          ("task-08", "gain-permute", 88203), ("task-08", "clean", 88203))
 START, END = "# EVOLVE-BLOCK-START", "# EVOLVE-BLOCK-END"
@@ -46,7 +52,7 @@ def make_plan(proposals, seconds, smoke=False):
     signed_runtime = n.read(wave / "frozen.json")["signed_runtime"]
     task_meta = n.EVALUATOR / "cache/hf-tasks" / n.REVISION
     tasks = tuple(saved["panel"].values())
-    return dict(schema=1, shinka=SHINKA, smoke=smoke, parent=BASELINE, comparator=BASELINE,
+    return dict(schema=2, shinka=SHINKA, smoke=smoke, parent=BASELINE, comparator=BASELINE,
                 model=MODEL, effort=EFFORT, proposals=proposals, author_seconds=seconds, gpus=list(GPUS),
                 panel=saved["panel"], screen_plan_sha256=n.sha(wave / "screen-plan.json"), seed=1, cap=49,
                 metadata={t: n.sha(task_meta / t / "task.json") for t in tasks}, revision=n.REVISION,
@@ -65,7 +71,7 @@ def preflight(plan):
         # The CUDA runtime fingerprint includes its Python version; do not use the Shinka venv's Python.
         code = "import overnight as n; print(n.wave_cache_runtime(('0','4')))"
         current = subprocess.check_output([n.PYTHON, "-B", "-c", code], cwd=n.RUNNER,
-                                          env=n.eval_env(), text=True, timeout=40).strip()
+                                          env=evaluator_env(), text=True, timeout=40).strip()
         if current != plan["signed_runtime"]:
             raise ValueError("The live CUDA evaluator runtime changed after freeze")
 
@@ -140,8 +146,8 @@ def make_author(trial, controller, plan, context=""):
                 with ZipFile(n.archive_path(precedent["archive"])) as z:
                     assignment["selected_development_source_excerpt"] = z.read(precedent["feature"]).decode()[:12000]
     if plan["smoke"]:
-        mechanism = "smoke-test-repair"
-        child = sha256(f"{controller}:{index}".encode()).hexdigest()
+        mechanism = f"smoke-test-repair-{index}"
+        child = sha256(b"same-smoke-source").hexdigest()
         archive = None
         feature_name = None
     else:
@@ -170,23 +176,12 @@ def make_author(trial, controller, plan, context=""):
     return token
 
 
-def tested(evidence, trial):
-    if evidence.get("hypothesis_tested") is not True:
-        return False
-    digest = evidence.get("proposal_sha256")
-    log = trial / "tool_log.jsonl"
-    # Trusted scorer binds the final edit and trusted oracle logs actual paired evaluation calls.
-    scoring = any(row.get("command") == "forward" and row.get("ok") is True
-                  and isinstance(row.get("request"), dict)
-                  and isinstance(row["request"].get("request"), dict)
-                  and row["request"]["request"].get("type") == "evaluate"
-                  and row["request"]["request"].get("model") == "both"
-                  and isinstance(row["request"].get("summary", {}).get("paired"), dict)
-                  and row.get("usage", {}).get("edited_params", 0) > 0
-                  for row in behavior.trace_rows(log))
-    return bool(isinstance(digest, str) and re.fullmatch(r"[a-f0-9]{64}",digest) and (scoring or
-                            (evidence.get("claimed_patch_verified") is True and
-                             evidence.get("final_edit_sha256") == digest)))
+def shinka_child_env(trial):
+    return dict({key: os.environ[key] for key in SHINKA_ENV if key in os.environ}, BTW_PILOT_TRIAL=str(trial))
+
+
+def evaluator_env():
+    return dict(n.eval_env(), **{key: os.environ[key] for key in DEPLOYMENT_ENV if key in os.environ})
 
 
 def evaluator():
@@ -243,11 +238,23 @@ def fresh_episode(trial, case_id, digest, out, gpu):
         row["authenticated_edit_sha256"] = signed_patch_digest(delta)
         return row
 
-    t.randomized_split, t.score_submission = dev_only, authenticated
     os.environ.update(GpuGuard(gpu).wait())
     spec = t.Case(task, task, "pilot development-only", entry["corruption"], entry["corruption_seed"])
-    t.run_case(spec, "moment", out, plan["seed"], n.archive_path(digest),
-               dict(selections, sha256=n.sha(trial / "fresh.json")), attest_study=True)
+    # Log the active patch while Backend.handle still holds its lock. This is scoped
+    # to this development subprocess and leaves the official evaluator unchanged.
+    log = t.Backend.log
+
+    def log_scored_edit(backend, row):
+        if edit_eval(row):
+            row["active_edit_sha256"] = signed_patch_digest(backend.engine.delta())
+        log(backend, row)
+
+    t.randomized_split, t.score_submission, t.Backend.log = dev_only, authenticated, log_scored_edit
+    try:
+        t.run_case(spec, "moment", out, plan["seed"], n.archive_path(digest),
+                   dict(selections, sha256=n.sha(trial / "fresh.json")), attest_study=True)
+    finally:
+        t.randomized_split, t.score_submission, t.Backend.log = split, score, log
 
 
 def fresh_observe(worker, trial, plan, digest):
@@ -255,13 +262,17 @@ def fresh_observe(worker, trial, plan, digest):
     for index, (task, fault, corruption_seed) in enumerate(plan["fresh"]):
         case_id = f"{task}-{fault}"
         out = trial / "transfer" / digest / case_id
-        out.mkdir(parents=True, exist_ok=True)
         path = out / "metrics.json"
         if not path.is_file():
+            out.parent.mkdir(parents=True, exist_ok=True)
+            attempt = f"{case_id}-trial-{time.time_ns()}"
+            # transfer_specialist creates its own output directory.
+            if out.exists():
+                out.rename(out.with_name(attempt))
             gpu = plan["gpus"][index % len(plan["gpus"])]
-            with_env = dict(n.eval_env(), CUDA_VISIBLE_DEVICES=gpu, BTW_DEVICE="cuda")
+            with_env = dict(evaluator_env(), CUDA_VISIBLE_DEVICES=gpu, BTW_DEVICE="cuda")
             worker.command([n.PYTHON, SCRIPT, "--transfer", str(trial), case_id, digest, str(out), gpu],
-                           out / f"trial-{time.time_ns()}.log", env=with_env, gpu=True)
+                           out.with_name(attempt + ".log"), env=with_env, gpu=True)
         row = n.read(path)
         n.check_trial(row, digest)
         if (row["panel_sha256"] != n.sha(trial / "fresh.json") or row["task"] != task or row["fault"]!=fault
@@ -276,11 +287,13 @@ def fresh_observe(worker, trial, plan, digest):
         evidence = dict(hypothesis_tested=bool(event.get("proposed") and
                                                event.get("proposal_scored", event.get("screened"))),
                         proposal_sha256=event.get("proposal_sha256"),
-                        claimed_patch_verified=row.get("study_patch_attestation",{}).get("matches"),
+                        different_proposal_scored=event.get("different_proposal_scored"),
                         final_edit_sha256=row["authenticated_edit_sha256"])
         result[case_id] = dict(task=task, fault=fault, before=row["corrupted_score"],
                                clean=row["clean_score"], score=row["repaired_score"],
-                               mechanism_tested=tested(evidence, out))
+                               credited_edit=credited_edit(evidence, out),
+                               final_edit=row["authenticated_edit_sha256"],
+                               scored_edits=sorted(scored_edit_digests(out, evidence["final_edit_sha256"])))
     return result
 
 
@@ -293,7 +306,8 @@ def evaluate(trial, controller, token, plan):
         return n.read(target)
     proposed = n.read(base / f"{token}.proposal.json")
     if plan["smoke"]:
-        result = dict(proposed, weighted_delta=.05, scored=True, fresh_wins=["stub-case"], gpu_hours=.01)
+        result = dict(proposed, weighted_delta=.05, scored=True, fresh_wins=["stub-case"], gpu_hours=.01,
+                      verified_scored_edits=[sha256(b"same-smoke-edit").hexdigest()])
     else:
         worker = PilotWorker(plan)
         control = observe(n, worker, plan["comparator"], tuple(plan["panel"].values()))
@@ -302,7 +316,7 @@ def evaluate(trial, controller, token, plan):
         tasks = tuple(plan["panel"].values())
         _, scores, _ = paired_observe(n, worker, proposed["archive"], tasks, control)
         paired = paired_screen(plan["panel"], control[0], scores)
-        records = []
+        verified = set()
         for task in tasks:
             episode = f"{task}-s1-moment"
             path = n.score_path(proposed["archive"], "common-development", plan["runtime"]) / episode
@@ -310,21 +324,28 @@ def evaluate(trial, controller, token, plan):
             row = n.read(path / "development.json")
             evidence = behavior.episode(dict(budget=49), row, path / "killreal_trajectory.jsonl",
                                         n.study_event(path, row), control=incumbent_path)
-            records.append(tested(evidence, path))
+            proposal = credited_edit(evidence, path)
+            parent_final = n.read(incumbent_path / "development.json")["development_holdout"]["signed_patch_sha256"]
+            if proposal and proposal not in scored_edit_digests(incumbent_path, parent_final) | {parent_final}:
+                verified.add(proposal)
         fresh = fresh_observe(worker, trial, plan, proposed["archive"])
         wins = []
         for case_id, arm in fresh.items():
             ref = fresh_control[case_id]
             if (abs(arm["before"]-ref["before"]) > n.TOL or abs(arm["clean"]-ref["clean"]) > n.TOL):
                 raise ValueError("Fresh paired starting and clean scores must match")
+            proposal = arm["credited_edit"]
+            distinct = proposal is not None and proposal != ref["final_edit"] and proposal not in ref["scored_edits"]
+            if distinct:
+                verified.add(proposal)
             intact = f"{arm['task']}-clean"
-            if (arm["fault"]!="clean" and arm["clean"]>arm["before"]+n.TOL and arm["mechanism_tested"]
+            if (arm["fault"]!="clean" and arm["clean"]>arm["before"]+n.TOL and distinct
                     and arm["score"]>ref["score"]+n.TOL
                     and fresh[intact]["score"]>=fresh_control[intact]["score"]-n.TOL):
                 wins.append(case_id)
         native = {t:r["score"]-fresh_control[t]["score"] for t,r in fresh.items()}
         result = dict(proposed, weighted_delta=paired["delta"],
-                      scored=any(records) or any(row["mechanism_tested"] for row in fresh.values()), fresh_wins=wins,
+                      scored=bool(verified), verified_scored_edits=sorted(verified), fresh_wins=wins,
                       fresh_native_score_delta=native,
                       fresh_recovery_delta={t:native[t]/(r["clean"]-r["before"])
                                             if r["fault"]!="clean" and r["clean"]>r["before"]+n.TOL else None
@@ -339,12 +360,14 @@ def summarize(trial, plan):
     for controller in ("native", "shinka"):
         base = trial / controller
         rows = [n.read(p) for p in sorted(base.glob("*.result.json"))]
-        mechanisms = {re.sub(r"\W+", " ", row["mechanism"].casefold()).strip()
-                      for row in rows if row["scored"]}
+        scored = [row for row in rows if row["verified_scored_edits"]]
+        sources = len({row["source"] for row in scored})
         wins = {case for row in rows for case in row["fresh_wins"]}
         hours = sum(row["gpu_hours"] for row in rows)
         arms[controller] = dict(author_attempts=len(list(base.glob("attempt-*"))), evaluated=len(rows),
-                                mechanisms_scored=len(mechanisms),
+                                mechanisms_scored=sources, distinct_scored_sources=sources,
+                                distinct_verified_scored_edits=len({edit for row in scored for edit in row["verified_scored_edits"]}),
+                                scored_author_labels=len({row["mechanism"] for row in scored}),
                                 paired_fresh_wins=len(wins), gpu_hours=hours,
                                 gpu_hours_per_win=hours / len(wins) if wins else None, results=rows)
     return dict(plan_sha256=n.sha(trial / "plan.json"), smoke=plan["smoke"], arms=arms)
@@ -440,12 +463,8 @@ def main(argv=None):
     ])
     if not plan["smoke"]:
         subprocess.run([n.PYTHON, SCRIPT, "--freeze", str(trial)], capture_output=True,
-                       env=n.eval_env(), cwd=n.EVALUATOR, timeout=120, check=True)
-    env = {k:v for k,v in os.environ.items() if k in ("HOME", "PATH", "LANG", "LC_ALL", "XDG_CONFIG_HOME",
-           "XDG_RUNTIME_DIR", "CODEX_HOME", "CODEX_API_KEY", "OPENAI_API_KEY", "SSL_CERT_FILE", "SSL_CERT_DIR",
-           "HTTP_PROXY", "HTTPS_PROXY", "NO_PROXY")}
-    env["BTW_PILOT_TRIAL"] = str(trial)
-    shinka = subprocess.run([sys.executable, str(SCRIPT), "shinka"], env=env,
+                       env=evaluator_env(), cwd=n.EVALUATOR, timeout=120, check=True)
+    shinka = subprocess.run([sys.executable, str(SCRIPT), "shinka"], env=shinka_child_env(trial),
                             timeout=(plan["author_seconds"] + 1700) * plan["proposals"] + 90, check=False)
     for _ in range(plan["proposals"]):
         token = make_author(trial, "native", plan)

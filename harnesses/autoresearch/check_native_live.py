@@ -7,6 +7,7 @@ import re
 from author_native import author
 from btw42_campaign import evaluator_key
 from native_research import assignment, author_evidence, specialist_check
+from specialist_context import plan as specialist_plan
 import overnight as n
 
 
@@ -29,7 +30,8 @@ def run(folder):
     metadata = n.read(n.STATE/"r81-wave-policy.json")
     runtime = metadata["existing_dev_runtime"] if metadata["evaluator_key"]==settings["evaluator_key"] else settings["evaluator_key"]
     prior = dict(recent=[],routing_diagnosis=None,retained_for_composition=[])
-    stage = assignment(2,prior)
+    specialist = specialist_plan(settings["first_wave"])
+    stage = assignment(2,prior,specialist)
     cases = stage["compatible_cases"]
     plan = dict(parent=parent,source=source,assignment=stage,gpus=gpus,runtime=runtime,seed=1,cap=49,
                 signed_runtime=signed_runtime,metadata={t:n.sha(n.EVALUATOR/"cache/hf-tasks"/n.REVISION/t/"task.json")
@@ -52,7 +54,7 @@ def run(folder):
         worker.status("native-live-authoring", parent=parent[:12])
         print("Starting one fresh native GPT-6.2 Sol proposal on the specialist brief",flush=True)
         result = author(worker.command,folder,n.archive_path(parent),parent,"round-99714",stage,
-                        author_evidence(prior,True),timeout=600)
+                        author_evidence(prior,specialist),timeout=600)
         details = n.read(result.receipt)
         n.validate_archive(result.archive)
         digest = n.freeze_control(result.archive)
@@ -63,7 +65,7 @@ def run(folder):
         n.write(result_path,artifact)
     print("Candidate frozen. Waiting for a turn on the shared GPU lease",flush=True)
     worker.status("native-live-development", candidate=digest[:12], task=cases[0])
-    test = specialist_check(n,worker,folder,digest,parent,cases)
+    test = specialist_check(n,worker,folder,digest,parent,specialist)
     transfer = folder/"composition-evidence.json"
     result = dict(native_author_verified=True,artifact=artifact,case=cases[0],policy_delta_pp=100*test["delta"],
                   specialist_status=test["status"],proposal_scored=test["candidate"].get("proposal_scored"),

@@ -2,8 +2,8 @@
 
 This is the source for the native Codex author, the campaign supervisor, and the optional ShinkaEvolve comparison. Generated scores and round reports live separately in [research/autoresearch](../../research/autoresearch/README.md).
 
-- **Authoring.** `author_native.py` opens a fresh detached Git worktree at the frozen parent capsule. Codex returns a structured development proposal and Python feature module. The supervisor packages it with an exact parent fallback, then validates the archive and records its digest. Codex is not inside the scored solver.
-- **Campaign.** `btw42_campaign.py` and `native_research.py` define three authoring lanes, the rotating seven-domain screen, separate specialist checks, and the shortlist that can select no broad finalist. The supervisor uses the existing 49-call evaluator and only changes the signed incumbent after the prescribed full-suite verification. Paired development scores and evidence that a repair actually ran are separate.
+- **Authoring.** `author_native.py` opens a fresh detached Git worktree at the frozen parent capsule. Codex returns a structured development proposal and Python feature module. The supervisor packages it with an exact parent fallback, then binds the selected receipt and archive digest before staging either output. An interrupted checkpoint resumes the same receipt. Codex is not inside the scored solver.
+- **Campaign.** `btw42_campaign.py` and `native_research.py` define three authoring lanes, the rotating seven-domain screen, separate specialist checks, and the shortlist that can select no broad finalist. The supervisor uses the existing 49-call evaluator and only changes the signed incumbent after the prescribed full-suite verification. Every development row is identity-checked. A flat screen advances only with evidence of a distinct scored edit or a changed evaluator outcome. The scheduled rejection audit is separate. Targeted specialist cases rotate, and replicated candidates get a paired intact development control outside the representative panel.
 - **Comparison.** `controller_pilot.py` runs the optional native-versus-ShinkaEvolve pilot with the same sampler, solver budget, comparator and GPU lease. See the [pilot runbook](controller-pilot.md). The pilot does not promote a solver.
 
 ## Offline checks
@@ -13,11 +13,14 @@ From the repository root, run the tests without a Codex account, model files or 
 ```sh
 for check in check_author_native.py check_native_campaign.py check_controller_pilot.py \
     check_btw42_activation.py check_btw42_behavior.py check_btw42_campaign.py \
-    check_btw42_rotation.py check_btw42_screen.py check_btw42_wave.py check_fresh_admission.py; do
+    check_btw42_rotation.py check_btw42_screen.py check_btw42_wave.py check_fresh_admission.py \
+    check_intervention_gate.py check_specialist_context.py; do
   python3 -B "harnesses/autoresearch/$check" || exit
 done
 python3 -m pytest -q tests/test_codex_launcher.py
 ```
+
+Run the exact packaged R81 wrapper against a mock oracle with `python3 -B harnesses/autoresearch/check_btw42_shared_episode.py /path/to/frozen-r81.pyz`. This check needs NumPy and the immutable R81 archive, but no GPU or task data.
 
 ## Operator setup
 

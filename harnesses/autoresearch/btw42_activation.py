@@ -1,12 +1,34 @@
 """Preregister one matched specialist episode without touching the sealed split."""
 
 from inspect import signature
+import math
 import re
 
 import btw42_behavior as behavior
 
 
 CONTROL_TRACE = "control" in signature(behavior.episode).parameters
+
+
+def checked_development(n, record, archive, task, seed, budget):
+    def fingerprint(value):
+        return isinstance(value,str) and re.fullmatch(r"[0-9a-f]{64}",value)
+
+    if (not isinstance(record,dict) or record.get("status")!="ok" or record.get("experiment_sha256")!=archive
+            or record.get("task_id")!=f"preview/{task}" or type(record.get("seed")) is not int
+            or record["seed"]!=seed or record.get("method")!="moment"
+            or type(record.get("forward_passes")) is not int or not 0<=record["forward_passes"]<=budget
+            or type(record.get("edited_params")) is not int or record["edited_params"]<0
+            or type(record.get("rejected_requests")) is not int or record["rejected_requests"]!=0):
+        raise n.InvalidTrial(f"Invalid common-development record identity for {task}, seed {seed}")
+    held=record.get("development_holdout")
+    if (not isinstance(held,dict) or held.get("protocol")!="btw42-common-dev-v1"
+            or any(type(held.get(k)) is not int or held[k]<1 for k in ("support","heldout"))
+            or not all(fingerprint(held.get(k)) for k in ("split_sha256","signed_patch_sha256"))
+            or any(type(held.get(k)) not in (float,int) or not -math.inf<held[k]<math.inf for k in ("before","after"))
+            or not record["edited_params"] and held["before"]!=held["after"]):
+        raise n.InvalidTrial(f"Invalid common-development holdout for {task}, seed {seed}")
+    return held
 
 
 def sealed_failure(folder, failure):
@@ -51,12 +73,7 @@ def run(n, worker, folder, digest, comparator, focus):
         dev = worker.bench(archive, (focus,), (1,), True, common=True)
         trial = dev / f"{focus}-s1-moment"
         record = n.read(trial / "development.json")
-        n.check_trial(record, archive)
-        held = record["development_holdout"]
-        if (record["status"] != "ok" or record["seed"] != plan["seed"]
-                or record["method"] != "moment" or record["task_id"] != f"preview/{focus}"
-                or held["protocol"] != plan["protocol"] or record["forward_passes"] > plan["budget"]):
-            raise n.InvalidTrial("Invalid specialist development episode")
+        held = checked_development(n,record,archive,focus,plan["seed"],plan["budget"])
         identity = dict(archive=archive, task=focus, revision=plan["revision"],
                         runtime=plan["runtime"], corruption=plan["corruption"], seed=1,
                         budget=plan["budget"], reserved=held["split_sha256"])

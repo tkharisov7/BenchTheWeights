@@ -44,7 +44,8 @@ with TemporaryDirectory() as tmp:
     for task in n.ALL_TASKS:
         path = evaluator / "cache/hf-tasks" / n.REVISION / task
         path.mkdir(parents=True)
-        n.write(path / "task.json", dict(test_score_original_network=1.0, test_score_given_network=0.0))
+        n.write(path / "task.json", dict(test_score_original_network=1.0, test_score_given_network=0.0,
+                                         limits=dict(max_forward_passes=49)))
     directory = state / "domain-waves/wave-00002"
     signed_runtime = "f" * 64
     evaluations = []
@@ -110,7 +111,8 @@ with TemporaryDirectory() as tmp:
                 for seed in seeds:
                     episode = result / f"{task}-s{seed}-moment"
                     episode.mkdir(parents=True, exist_ok=True)
-                    row = dict(experiment_sha256=digest, forward_passes=40, rejected_requests=0, status="ok")
+                    row = dict(experiment_sha256=digest, forward_passes=40, rejected_requests=0, status="ok",
+                               task_id=f"preview/{task}", seed=seed, method="moment", edited_params=1)
                     if dev:
                         deltas = {
                             (candidates["round-00189"], panel["image classification"]): .85,
@@ -119,7 +121,9 @@ with TemporaryDirectory() as tmp:
                         }
                         gain = deltas.get((digest, task), 0)
                         row["development_holdout"] = dict(
-                            before=.10, after=.10+gain, split_sha256=sha256(task.encode()).hexdigest())
+                            before=.10, after=.10+gain, split_sha256=sha256(task.encode()).hexdigest(),
+                            signed_patch_sha256=sha256(digest.encode()).hexdigest(),
+                            protocol="btw42-common-dev-v1",support=160,heldout=64)
                         row["test_event"] = {"status": "screened"}
                         n.write(episode / "development.json", row)
                     else:
@@ -165,6 +169,25 @@ with TemporaryDirectory() as tmp:
         followup = campaign.experiment(n, worker, state / shortlisted["specialist"], config)
         assert followup["gate"] == "fresh" and followup["fresh"]["paired_followup"]
         assert len(evaluations) == 8 and generated.call_count == 1
+        task = "task-05"
+        cached = root/"wrong"
+        output = cached/f"{task}-s1-moment"
+        output.mkdir(parents=True)
+        base = dict(experiment_sha256=baseline, status="ok", task_id="preview/task-05", seed=1,
+                    method="moment", edited_params=1, forward_passes=4, rejected_requests=0,
+                    development_holdout=dict(protocol="btw42-common-dev-v1",support=4,heldout=4,
+                        before=0,after=.5,split_sha256="a"*64,signed_patch_sha256="b"*64))
+        for field,wrong in (("task_id","preview/task-42"),("status","error"),("seed",2),("method","joint"),
+                            ("development_holdout",dict(base["development_holdout"],protocol="bogus"))):
+            n.write(output/"development.json",dict(base,**{field:wrong}))
+            with patch.object(worker,"bench",return_value=cached),patch.object(n,"study_event") as event:
+                try:
+                    campaign.observe(n,worker,baseline,(task,))
+                except n.InvalidTrial:
+                    pass
+                else:
+                    raise AssertionError(f"Accepted wrong common-development {field}")
+                event.assert_not_called()
         archive_path = n.archive_path(candidates[first.name])
         archive_path.write_bytes(archive_path.read_bytes() + b"tampered")
         try:
