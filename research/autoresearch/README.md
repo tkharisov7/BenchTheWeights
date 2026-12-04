@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**239 finalized rounds** through round 00245. 3 kept, 158 discarded, 78 runner errors.
+**240 finalized rounds** through round 00246. 3 kept, 159 discarded, 78 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -73,6 +73,7 @@ Ablated minus frozen R81. Intact cases use a native score delta, not normalized 
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00246](rounds/00246.md) | Undo a signed gate and down swap on the same two lanes | +0.00 | — | — | — | discard at quick |
 | [00245](rounds/00245.md) | Route three corroborated repairs, with frozen-parent replay | +0.00 | — | — | — | discard at quick |
 | [00244](rounds/00244.md) | Does typical FFN activity rank sparse wiring repairs better than average activity? | +0.00 | — | — | — | discard at quick |
 | [00243](rounds/00243.md) | Can split-view norm matching recover a three-lane MLP miswire? | +0.00 | — | — | — | discard at quick |
