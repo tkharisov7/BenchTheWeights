@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**230 finalized rounds** through round 00236. 3 kept, 149 discarded, 78 runner errors.
+**233 finalized rounds** through round 00239. 3 kept, 152 discarded, 78 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -73,6 +73,9 @@ Ablated minus frozen R81. Intact cases use a native score delta, not normalized 
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00239](rounds/00239.md) | Route three sparse repairs with an exact trigger-off replay | +0.00 | — | — | — | discard at quick |
+| [00238](rounds/00238.md) | Does lane covariance identify the useful attention donor? | +0.00 | — | — | — | discard at quick |
+| [00237](rounds/00237.md) | Does a crossed attention signature identify the right donor? | +0.00 | — | — | — | discard at quick |
 | [00236](rounds/00236.md) | Restore a missing uniform coefficient in a Conv–BN stem | +0.00 | — | — | 10.54% | discard at full |
 | [00235](rounds/00235.md) | Keep other EnCodec edits only if they help after a gain swap | +0.00 | — | — | — | error at runner |
 | [00234](rounds/00234.md) | Trace a signed swap through a gated MLP | +0.00 | +0.00 | — | — | discard at development |
