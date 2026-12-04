@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**247 finalized rounds** through round 00253. 3 kept, 166 discarded, 78 runner errors.
+**251 finalized rounds** through round 00257. 3 kept, 170 discarded, 78 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -83,6 +83,10 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00257](rounds/00257.md) | Route a centered key gain, a synthesis phase exchange, or an RGB polarity reversal | +0.00 | — | — | — | discard at quick |
+| [00256](rounds/00256.md) | Does a live attention read earn its call when ranking two key-row repairs? | +0.00 | — | — | — | discard at quick |
+| [00255](rounds/00255.md) | Does the attention norm-product cue follow a relabeled key lane? | +0.00 | — | — | — | discard at quick |
+| [00254](rounds/00254.md) | Undo an exchanged pair of waveform decoder phases | +0.00 | — | — | — | discard at quick |
 | [00253](rounds/00253.md) | Trace a single RGB polarity reversal through the stem | +0.00 | — | — | — | discard at quick |
 | [00252](rounds/00252.md) | Repair two signed FFN outputs before they enter the residual stream | +0.00 | — | — | — | discard at quick |
 | [00251](rounds/00251.md) | Route one traced inverse or replay the frozen parent | +0.00 | — | — | — | discard at quick |
