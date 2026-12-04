@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**196 finalized rounds** through round 00202. 3 kept, 117 discarded, 76 runner errors.
+**197 finalized rounds** through round 00203. 3 kept, 118 discarded, 76 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -70,6 +70,7 @@ Ablated minus frozen R81. Intact cases use a native score delta, not normalized 
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00203](rounds/00203.md) | Admit a specialist only on a directly paired win over Moment | -1.68 | — | — | — | discard at quick |
 | [00202](rounds/00202.md) | Cap high-norm token leverage in Q/K repair ranking | -1.68 | — | — | — | discard at quick |
 | [00201](rounds/00201.md) | Undo a three-channel cycle at a feed-forward interface | -1.58 | — | — | — | error at runner |
 | [00200](rounds/00200.md) | Match Conv1d activation and filter magnitude before choosing a channel | +1.43 | -6.05 | — | 6.68% | discard at full |
