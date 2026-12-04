@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**251 finalized rounds** through round 00257. 3 kept, 170 discarded, 78 runner errors.
+**252 finalized rounds** through round 00258. 3 kept, 170 discarded, 79 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -83,6 +83,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00258](rounds/00258.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00257](rounds/00257.md) | Route a centered key gain, a synthesis phase exchange, or an RGB polarity reversal | +0.00 | — | — | — | discard at quick |
 | [00256](rounds/00256.md) | Does a live attention read earn its call when ranking two key-row repairs? | +0.00 | — | — | — | discard at quick |
 | [00255](rounds/00255.md) | Does the attention norm-product cue follow a relabeled key lane? | +0.00 | — | — | — | discard at quick |
