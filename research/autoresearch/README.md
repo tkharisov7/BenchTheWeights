@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**210 finalized rounds** through round 00216. 3 kept, 131 discarded, 76 runner errors.
+**212 finalized rounds** through round 00218. 3 kept, 133 discarded, 76 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -71,6 +71,8 @@ Ablated minus frozen R81. Intact cases use a native score delta, not normalized 
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00218](rounds/00218.md) | Does a Conv1d channel&#x27;s DC offset come from its bias? | -13.17 | — | — | — | discard at quick |
+| [00217](rounds/00217.md) | Does a neutral trunk repair reveal a different class-row swap? | -13.17 | — | — | — | discard at quick |
 | [00216](rounds/00216.md) | Open the R76 trace with an activation-only prefix | -13.17 | — | — | — | discard at quick |
 | [00215](rounds/00215.md) | Route only when Moment leaves room | -2.40 | — | — | — | discard at quick |
 | [00214](rounds/00214.md) | Do neighboring tokens rank Q/K repairs better? | -2.40 | — | — | — | discard at quick |
