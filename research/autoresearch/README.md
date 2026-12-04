@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**254 finalized rounds** through round 00260. 3 kept, 171 discarded, 80 runner errors.
+**255 finalized rounds** through round 00261. 3 kept, 171 discarded, 81 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -84,6 +84,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00261](rounds/00261.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00260](rounds/00260.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00259](rounds/00259.md) | Stage a sparse repair to one biased Linear row, then couple it to a bias correction that preserves the row&#x27;s output at the observed input mean. The first fit half selects and freez | +0.00 | — | — | — | discard at quick |
 | [00258](rounds/00258.md) | No frozen proposal | — | — | — | — | error at runner |
