@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**252 finalized rounds** through round 00258. 3 kept, 170 discarded, 79 runner errors.
+**253 finalized rounds** through round 00259. 3 kept, 171 discarded, 79 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -78,11 +78,13 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00241](rounds/00241.md) | +0.00 pp | untested (no proposal scored) |
 | [00247](rounds/00247.md) | -16.42 pp | untested (no proposal scored) |
 | [00253](rounds/00253.md) | +0.00 pp | untested (no proposal scored) |
+| [00259](rounds/00259.md) | -2.24 pp | unknown |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00259](rounds/00259.md) | Stage a sparse repair to one biased Linear row, then couple it to a bias correction that preserves the row&#x27;s output at the observed input mean. The first fit half selects and freez | +0.00 | — | — | — | discard at quick |
 | [00258](rounds/00258.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00257](rounds/00257.md) | Route a centered key gain, a synthesis phase exchange, or an RGB polarity reversal | +0.00 | — | — | — | discard at quick |
 | [00256](rounds/00256.md) | Does a live attention read earn its call when ranking two key-row repairs? | +0.00 | — | — | — | discard at quick |
