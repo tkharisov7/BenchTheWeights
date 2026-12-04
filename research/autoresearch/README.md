@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**262 finalized rounds** through round 00268. 3 kept, 177 discarded, 82 runner errors.
+**263 finalized rounds** through round 00269. 3 kept, 178 discarded, 82 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -87,6 +87,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00269](rounds/00269.md) | Nominate a sparse coefficient reconstruction, not another affine target ranking. Apply a fixed two-way Tukey median polish to received parameter tensors, with the first axis as row | +0.00 | — | — | — | discard at quick |
 | [00268](rounds/00268.md) | Keep one provisional affine weight repair based on an internal weight-range invariant. In a biased Linear layer, shrink up to eight coefficients in one row whose magnitudes are at | +0.00 | — | — | — | discard at quick |
 | [00267](rounds/00267.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00266](rounds/00266.md) | Apply a sparse bias-only counterterm at one affine consumer. When one input channel has a large, stable mean offset on two fit splits, subtract half of its implied output offset fr | +0.00 | — | — | — | discard at quick |
