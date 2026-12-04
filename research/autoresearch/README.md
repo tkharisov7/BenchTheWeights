@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**209 finalized rounds** through round 00215. 3 kept, 130 discarded, 76 runner errors.
+**210 finalized rounds** through round 00216. 3 kept, 131 discarded, 76 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -71,6 +71,7 @@ Ablated minus frozen R81. Intact cases use a native score delta, not normalized 
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00216](rounds/00216.md) | Open the R76 trace with an activation-only prefix | -13.17 | — | — | — | discard at quick |
 | [00215](rounds/00215.md) | Route only when Moment leaves room | -2.40 | — | — | — | discard at quick |
 | [00214](rounds/00214.md) | Do neighboring tokens rank Q/K repairs better? | -2.40 | — | — | — | discard at quick |
 | [00213](rounds/00213.md) | Undo reciprocal leakage between query and key rows | -2.40 | -3.18 | -9.53 | 8.33% | discard at full |
