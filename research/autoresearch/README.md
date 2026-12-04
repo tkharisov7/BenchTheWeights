@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**255 finalized rounds** through round 00261. 3 kept, 171 discarded, 81 runner errors.
+**256 finalized rounds** through round 00262. 3 kept, 172 discarded, 81 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -79,11 +79,13 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00247](rounds/00247.md) | -16.42 pp | untested (no proposal scored) |
 | [00253](rounds/00253.md) | +0.00 pp | untested (no proposal scored) |
 | [00259](rounds/00259.md) | -2.24 pp | unknown |
+| [00262](rounds/00262.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00262](rounds/00262.md) | Reserve a three-call switch to sparse producer-row de-mixing when the center-preserving BN affine family has no admissible diagnostic at a suspected locus. The recorded unsupported | +0.00 | — | — | — | discard at quick |
 | [00261](rounds/00261.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00260](rounds/00260.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00259](rounds/00259.md) | Stage a sparse repair to one biased Linear row, then couple it to a bias correction that preserves the row&#x27;s output at the observed input mean. The first fit half selects and freez | +0.00 | — | — | — | discard at quick |
