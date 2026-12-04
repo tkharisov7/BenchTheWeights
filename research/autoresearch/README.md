@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**216 finalized rounds** through round 00222. 3 kept, 137 discarded, 76 runner errors.
+**219 finalized rounds** through round 00225. 3 kept, 140 discarded, 76 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -71,6 +71,9 @@ Ablated minus frozen R81. Intact cases use a native score delta, not normalized 
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00225](rounds/00225.md) | Does a query-bias spike steer attention toward the wrong keys? | -3.36 | — | -0.83 | — | discard at fresh |
+| [00224](rounds/00224.md) | Does one aligned Conv1d tap explain the channel outlier? | -9.59 | — | — | — | discard at quick |
+| [00223](rounds/00223.md) | Re-read the classifier after a LayerNorm sign repair | -9.59 | — | — | — | discard at quick |
 | [00222](rounds/00222.md) | Rank the downstream response to a staged repair | -9.59 | — | — | — | discard at quick |
 | [00221](rounds/00221.md) | Route on a live affine fault signature | -12.99 | — | — | — | discard at quick |
 | [00220](rounds/00220.md) | Rank class-row swaps before top-1 hides the evidence | -12.99 | — | — | — | discard at quick |
