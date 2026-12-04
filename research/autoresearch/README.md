@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**215 finalized rounds** through round 00221. 3 kept, 136 discarded, 76 runner errors.
+**216 finalized rounds** through round 00222. 3 kept, 137 discarded, 76 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -71,6 +71,7 @@ Ablated minus frozen R81. Intact cases use a native score delta, not normalized 
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00222](rounds/00222.md) | Rank the downstream response to a staged repair | -9.59 | — | — | — | discard at quick |
 | [00221](rounds/00221.md) | Route on a live affine fault signature | -12.99 | — | — | — | discard at quick |
 | [00220](rounds/00220.md) | Rank class-row swaps before top-1 hides the evidence | -12.99 | — | — | — | discard at quick |
 | [00219](rounds/00219.md) | Undo a crossed pair of absolute position rows | -12.99 | -3.18 | — | — | discard at development |
