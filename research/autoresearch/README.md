@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**224 finalized rounds** through round 00230. 3 kept, 144 discarded, 77 runner errors.
+**227 finalized rounds** through round 00233. 3 kept, 147 discarded, 77 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -72,6 +72,9 @@ Ablated minus frozen R81. Intact cases use a native score delta, not normalized 
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00233](rounds/00233.md) | Route a value/output swap or a replicated Conv1d bias repair | +0.00 | — | — | — | discard at quick |
+| [00232](rounds/00232.md) | Rank the same attention repairs by live value spread or weight norm | +0.00 | — | — | — | discard at quick |
+| [00231](rounds/00231.md) | Test a value/output swap against a function-preserving relabel | +0.00 | — | — | — | discard at quick |
 | [00230](rounds/00230.md) | Reconstruct one missing temporal phase in a waveform decoder | +0.00 | — | — | — | discard at quick |
 | [00229](rounds/00229.md) | Undo a reciprocal EnCodec gain exchange | +0.00 | — | — | — | error at runner |
 | [00228](rounds/00228.md) | Trace a signed channel swap into the next residual boundary | +0.00 | +0.00 | — | — | discard at development |
