@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**261 finalized rounds** through round 00267. 3 kept, 176 discarded, 82 runner errors.
+**262 finalized rounds** through round 00268. 3 kept, 177 discarded, 82 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -81,11 +81,13 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00259](rounds/00259.md) | -2.24 pp | unknown |
 | [00262](rounds/00262.md) | +0.00 pp | untested (no proposal scored) |
 | [00265](rounds/00265.md) | +0.00 pp | untested (no proposal scored) |
+| [00268](rounds/00268.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00268](rounds/00268.md) | Keep one provisional affine weight repair based on an internal weight-range invariant. In a biased Linear layer, shrink up to eight coefficients in one row whose magnitudes are at | +0.00 | — | — | — | discard at quick |
 | [00267](rounds/00267.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00266](rounds/00266.md) | Apply a sparse bias-only counterterm at one affine consumer. When one input channel has a large, stable mean offset on two fit splits, subtract half of its implied output offset fr | +0.00 | — | — | — | discard at quick |
 | [00265](rounds/00265.md) | Localize a consumer-side gain fault before considering a producer edit. Find a plausible affine consumer and its next channel-aligned affine stage. On two disjoint fit batches, loo | +0.00 | — | — | — | discard at quick |
