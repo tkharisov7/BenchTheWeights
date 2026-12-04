@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**203 finalized rounds** through round 00209. 3 kept, 124 discarded, 76 runner errors.
+**204 finalized rounds** through round 00210. 3 kept, 125 discarded, 76 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -70,6 +70,7 @@ Ablated minus frozen R81. Intact cases use a native score delta, not normalized 
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00210](rounds/00210.md) | Hold the activation read fixed when crossing rank and staging | -4.45 | — | — | — | discard at quick |
 | [00209](rounds/00209.md) | Freeze Moment first and spend specialist calls only on a weight cue | -5.77 | — | — | — | discard at quick |
 | [00208](rounds/00208.md) | Remove sequence offsets before ranking signed Q/K repairs | -5.77 | — | — | — | discard at quick |
 | [00207](rounds/00207.md) | Reverse a crossed input-channel fingerprint in one attention projection | -5.77 | — | +0.00 | — | discard at fresh |
