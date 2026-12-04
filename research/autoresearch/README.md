@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**229 finalized rounds** through round 00235. 3 kept, 148 discarded, 78 runner errors.
+**230 finalized rounds** through round 00236. 3 kept, 149 discarded, 78 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -23,6 +23,7 @@ Mean-first incumbent [00188](rounds/00188.md). Solve-first signed champion [0018
 | 00200 | [00200](rounds/00200.md) | 00081 | 00188 | 0/42 | 0/42 | 0/84 | 6.68% | -0.76 | -3.86 |
 | 00213 | [00213](rounds/00213.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 8.33% | +0.89 | -2.20 |
 | 00227 | [00227](rounds/00227.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 8.49% | +1.05 | -2.05 |
+| 00236 | [00236](rounds/00236.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.54% | +3.10 | +0.00 |
 
 ## Wave 2 matched R81 reference
 
@@ -72,6 +73,7 @@ Ablated minus frozen R81. Intact cases use a native score delta, not normalized 
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00236](rounds/00236.md) | Restore a missing uniform coefficient in a Conv–BN stem | +0.00 | — | — | 10.54% | discard at full |
 | [00235](rounds/00235.md) | Keep other EnCodec edits only if they help after a gain swap | +0.00 | — | — | — | error at runner |
 | [00234](rounds/00234.md) | Trace a signed swap through a gated MLP | +0.00 | +0.00 | — | — | discard at development |
 | [00233](rounds/00233.md) | Route a value/output swap or a replicated Conv1d bias repair | +0.00 | — | — | — | discard at quick |
