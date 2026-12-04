@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**221 finalized rounds** through round 00227. 3 kept, 142 discarded, 76 runner errors.
+**222 finalized rounds** through round 00228. 3 kept, 143 discarded, 76 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -72,6 +72,7 @@ Ablated minus frozen R81. Intact cases use a native score delta, not normalized 
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00228](rounds/00228.md) | Trace a signed channel swap into the next residual boundary | +0.00 | +0.00 | — | — | discard at development |
 | [00227](rounds/00227.md) | Route two affine repairs and keep Moment on a tie | -3.21 | -3.41 | — | 8.49% | discard at full |
 | [00226](rounds/00226.md) | Does a dominant input direction hide a Q/K row repair? | -3.36 | — | — | — | discard at quick |
 | [00225](rounds/00225.md) | Does a query-bias spike steer attention toward the wrong keys? | -3.36 | — | -0.83 | — | discard at fresh |
