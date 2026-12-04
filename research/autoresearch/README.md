@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**233 finalized rounds** through round 00239. 3 kept, 152 discarded, 78 runner errors.
+**234 finalized rounds** through round 00240. 3 kept, 153 discarded, 78 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -73,6 +73,7 @@ Ablated minus frozen R81. Intact cases use a native score delta, not normalized 
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00240](rounds/00240.md) | Repair crossed up rows and down columns together | +0.00 | — | — | — | discard at quick |
 | [00239](rounds/00239.md) | Route three sparse repairs with an exact trigger-off replay | +0.00 | — | — | — | discard at quick |
 | [00238](rounds/00238.md) | Does lane covariance identify the useful attention donor? | +0.00 | — | — | — | discard at quick |
 | [00237](rounds/00237.md) | Does a crossed attention signature identify the right donor? | +0.00 | — | — | — | discard at quick |
