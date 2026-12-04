@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**241 finalized rounds** through round 00247. 3 kept, 160 discarded, 78 runner errors.
+**245 finalized rounds** through round 00251. 3 kept, 164 discarded, 78 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -73,6 +73,10 @@ Ablated minus frozen R81. Intact cases use a native score delta, not normalized 
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00251](rounds/00251.md) | Route one traced inverse or replay the frozen parent | +0.00 | — | — | — | discard at quick |
+| [00250](rounds/00250.md) | Do coactive FFN lanes make a swap look useful when it does nothing? | +0.00 | — | — | — | discard at quick |
+| [00249](rounds/00249.md) | Distinguish attention gain damage from a harmless change of basis | +0.00 | — | — | — | discard at quick |
+| [00248](rounds/00248.md) | Undo one reflected RGB stencil without changing its gain | +0.00 | — | — | — | discard at quick |
 | [00247](rounds/00247.md) | Trace one reversed GELU discriminator lane to its logit | +0.00 | — | — | — | discard at quick |
 | [00246](rounds/00246.md) | Undo a signed gate and down swap on the same two lanes | +0.00 | — | — | — | discard at quick |
 | [00245](rounds/00245.md) | Route three corroborated repairs, with frozen-parent replay | +0.00 | — | — | — | discard at quick |
