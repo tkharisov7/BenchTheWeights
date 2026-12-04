@@ -69,6 +69,15 @@ Ablated minus frozen R81. Intact cases use a native score delta, not normalized 
 | bert-qk-head-swap | recovery | +0.0000 | 20864/20864 | 49/49 |
 | bert-clean | repaired_score | +0.0000 | 0/0 | 49/49 |
 
+## Specialist development checks
+
+The policy delta compares the routed solver with its incumbent on one matched development case. Repair effect concerns whether a proposal was actually scored, not whether the policy improved.
+
+| Round | Policy recovery delta | Repair effect |
+| --- | ---: | --- |
+| [00241](rounds/00241.md) | +0.00 pp | untested (no proposal scored) |
+| [00247](rounds/00247.md) | -16.42 pp | untested (no proposal scored) |
+
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
