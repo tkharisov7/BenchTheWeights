@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**257 finalized rounds** through round 00263. 3 kept, 173 discarded, 81 runner errors.
+**258 finalized rounds** through round 00264. 3 kept, 174 discarded, 81 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -85,6 +85,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00264](rounds/00264.md) | Extend R81&#x27;s Stage 2 weight-block repair with one standalone, donor-free shrinkage direction. Instead of filling missing coefficients from another producer, cap a sparse set of alr | +0.00 | — | — | — | discard at quick |
 | [00263](rounds/00263.md) | Inpaint isolated weight coefficients from matching rows or filters. Find coefficients that are at least 10 robust scales from both their row center and the corresponding coordinate | +0.00 | — | — | — | discard at quick |
 | [00262](rounds/00262.md) | Reserve a three-call switch to sparse producer-row de-mixing when the center-preserving BN affine family has no admissible diagnostic at a suspected locus. The recorded unsupported | +0.00 | — | — | — | discard at quick |
 | [00261](rounds/00261.md) | No frozen proposal | — | — | — | — | error at runner |
