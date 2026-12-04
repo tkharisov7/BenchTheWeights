@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**219 finalized rounds** through round 00225. 3 kept, 140 discarded, 76 runner errors.
+**220 finalized rounds** through round 00226. 3 kept, 141 discarded, 76 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -71,6 +71,7 @@ Ablated minus frozen R81. Intact cases use a native score delta, not normalized 
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00226](rounds/00226.md) | Does a dominant input direction hide a Q/K row repair? | -3.36 | — | — | — | discard at quick |
 | [00225](rounds/00225.md) | Does a query-bias spike steer attention toward the wrong keys? | -3.36 | — | -0.83 | — | discard at fresh |
 | [00224](rounds/00224.md) | Does one aligned Conv1d tap explain the channel outlier? | -9.59 | — | — | — | discard at quick |
 | [00223](rounds/00223.md) | Re-read the classifier after a LayerNorm sign repair | -9.59 | — | — | — | discard at quick |
