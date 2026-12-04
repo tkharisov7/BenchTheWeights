@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**186 finalized rounds** through round 00192. 3 kept, 108 discarded, 75 runner errors.
+**189 finalized rounds** through round 00195. 3 kept, 111 discarded, 75 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -69,6 +69,9 @@ Ablated minus frozen R81. Intact cases use a native score delta, not normalized 
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00195](rounds/00195.md) | Return exchanged key/value rows to their original roles | +2.79 | — | -22.12 | — | discard at fresh |
+| [00194](rounds/00194.md) | Separate Conv1d channel variation from constant offsets | -32.71 | — | — | — | discard at quick |
+| [00193](rounds/00193.md) | Does a neutral gain repair expose a second polarity fault? | -32.71 | — | — | — | discard at quick |
 | [00192](rounds/00192.md) | Does an activation-ranked Q/K repair reveal a second repair? | +2.79 | -1.74 | — | — | discard at development |
 | [00191](rounds/00191.md) | Route from the native nominee | -0.04 | — | — | — | discard at quick |
 | [00190](rounds/00190.md) | Make a specialist beat the fallback before routing | +0.00 | — | — | — | discard at quick |
