@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**198 finalized rounds** through round 00204. 3 kept, 119 discarded, 76 runner errors.
+**201 finalized rounds** through round 00207. 3 kept, 122 discarded, 76 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -70,6 +70,9 @@ Ablated minus frozen R81. Intact cases use a native score delta, not normalized 
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00207](rounds/00207.md) | Reverse a crossed input-channel fingerprint in one attention projection | -5.77 | — | +0.00 | — | discard at fresh |
+| [00206](rounds/00206.md) | Does a Conv1d gain outlier persist across audio windows? | -5.77 | — | — | — | discard at quick |
+| [00205](rounds/00205.md) | Does a muted feed-forward lane hide excess downstream gain? | -5.77 | — | — | — | discard at quick |
 | [00204](rounds/00204.md) | Cross rank and staging with one fixed prefix and one shared menu | -5.77 | -3.02 | — | — | discard at development |
 | [00203](rounds/00203.md) | Admit a specialist only on a directly paired win over Moment | -1.68 | — | — | — | discard at quick |
 | [00202](rounds/00202.md) | Cap high-norm token leverage in Q/K repair ranking | -1.68 | — | — | — | discard at quick |
