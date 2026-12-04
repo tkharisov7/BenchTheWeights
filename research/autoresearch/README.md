@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**246 finalized rounds** through round 00252. 3 kept, 165 discarded, 78 runner errors.
+**247 finalized rounds** through round 00253. 3 kept, 166 discarded, 78 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -77,11 +77,13 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | --- | ---: | --- |
 | [00241](rounds/00241.md) | +0.00 pp | untested (no proposal scored) |
 | [00247](rounds/00247.md) | -16.42 pp | untested (no proposal scored) |
+| [00253](rounds/00253.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00253](rounds/00253.md) | Trace a single RGB polarity reversal through the stem | +0.00 | — | — | — | discard at quick |
 | [00252](rounds/00252.md) | Repair two signed FFN outputs before they enter the residual stream | +0.00 | — | — | — | discard at quick |
 | [00251](rounds/00251.md) | Route one traced inverse or replay the frozen parent | +0.00 | — | — | — | discard at quick |
 | [00250](rounds/00250.md) | Do coactive FFN lanes make a swap look useful when it does nothing? | +0.00 | — | — | — | discard at quick |
