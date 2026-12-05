@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**315 finalized rounds** through round 00321. 3 kept, 220 discarded, 92 runner errors.
+**317 finalized rounds** through round 00323. 3 kept, 222 discarded, 92 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -101,11 +101,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00313](rounds/00313.md) | +0.00 pp | untested (no proposal scored) |
 | [00316](rounds/00316.md) | +0.00 pp | untested (no proposal scored) |
 | [00319](rounds/00319.md) | +0.00 pp | tested (proposal scored) |
+| [00322](rounds/00322.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00323](rounds/00323.md) | Remove one anomalous query bias that makes an attention head favor the same key across otherwise different queries. Attention Is All You Need gives the scaled dot-product rule. In | +0.00 | — | — | — | discard at quick |
+| [00322](rounds/00322.md) | Stage one repair to an anomalous contrast channel in a Linear layer, then score only the coupled two-coefficient patch. SparseGPT: Massive Language Models Can Be Accurately Pruned | +0.00 | — | — | — | discard at quick |
 | [00321](rounds/00321.md) | Extend only frozen R81’s standalone Stage 2 localization with one discrete repair candidate. Git Re-Basin: Merging Models modulo Permutation Symmetries shows why adjacent layers mu | +0.00 | — | — | — | discard at quick |
 | [00320](rounds/00320.md) | Nominate one sparse spectral repair instead of fitting another screen-driven quadratic. Robust Principal Component Analysis? motivated separating sparse corruption from low-rank st | +0.00 | — | — | 10.53% | discard at full |
 | [00319](rounds/00319.md) | Test whether one affine consumer is amplifying an abnormally large intermediate channel. SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models sh | +0.00 | — | — | — | discard at quick |
