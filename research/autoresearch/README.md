@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**279 finalized rounds** through round 00285. 3 kept, 190 discarded, 86 runner errors.
+**280 finalized rounds** through round 00286. 3 kept, 191 discarded, 86 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -87,11 +87,13 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00274](rounds/00274.md) | +0.00 pp | unknown |
 | [00277](rounds/00277.md) | -2.24 pp | unknown |
 | [00283](rounds/00283.md) | +0.00 pp | untested (no proposal scored) |
+| [00286](rounds/00286.md) | -2.24 pp | unknown |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00286](rounds/00286.md) | Retain one provisional half-shrink of an FFN contraction column based on a replicated input-variance outlier, without asking whether the shrink helps on its own. Couple it to a bia | +0.00 | — | — | — | discard at quick |
 | [00285](rounds/00285.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00284](rounds/00284.md) | Winsorize individual FFN down-projection weights whose magnitudes are abnormal in both their row and column and whose centered activation-weighted contributions dominate the same o | -0.91 | — | — | — | discard at quick |
 | [00283](rounds/00283.md) | Localize a persistent FFN residual offset to the next block&#x27;s query projection, then halve one input column of that projection. Measure the residual step directly at architecture-m | +0.00 | — | — | — | discard at quick |
