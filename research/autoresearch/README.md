@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**309 finalized rounds** through round 00315. 3 kept, 215 discarded, 91 runner errors.
+**311 finalized rounds** through round 00317. 3 kept, 217 discarded, 91 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -98,11 +98,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00307](rounds/00307.md) | +0.00 pp | untested (no proposal scored) |
 | [00310](rounds/00310.md) | +0.00 pp | untested (no proposal scored) |
 | [00313](rounds/00313.md) | +0.00 pp | untested (no proposal scored) |
+| [00316](rounds/00316.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00317](rounds/00317.md) | Sparse CUR inpainting for isolated coefficient corruption. Flatten a Linear or Conv kernel into output rows, normalize magnitudes by robust row and column scales, and identify isol | +0.00 | — | — | — | discard at quick |
+| [00316](rounds/00316.md) | Reserve three calls for additive weight repair when a local signed-gain repair stalls. The probe first checks, without a forward pass, whether any signed row gain can bring an anom | +0.00 | — | — | — | discard at quick |
 | [00315](rounds/00315.md) | Extend only R81 Stage 2. Instead of applying a scalar landmark to a whole tensor, use split-fit input channel variances to locate a small set of output rows with excess gain, then | +0.00 | — | — | — | discard at quick |
 | [00314](rounds/00314.md) | Treat isolated extreme weight entries as erasures and reconstruct them by gappy projection. A small orthogonal basis comes from unflagged rows of the same received tensor. The surv | +0.00 | — | — | — | discard at quick |
 | [00313](rounds/00313.md) | Keep one provisional BatchNorm sign repair based on the dominant sign of ordinary-magnitude gains in the same layer. Do not require it to improve the task score on its own. If two | +0.00 | — | — | — | discard at quick |
