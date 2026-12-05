@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**281 finalized rounds** through round 00287. 3 kept, 192 discarded, 86 runner errors.
+**282 finalized rounds** through round 00288. 3 kept, 193 discarded, 86 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -93,6 +93,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00288](rounds/00288.md) | Extend only R81’s measured standalone Stage 2 FFN repair. Test whether a centered contraction that cannot fit as a dense edit can reach screening as a sparse one. Use two original- | +0.00 | — | — | — | discard at quick |
 | [00287](rounds/00287.md) | Remove a suspected additive stripe from the weights of one linear projection. For a small minority of rows with unusually large signed means, subtract each row’s mean excess over t | +0.00 | — | — | — | discard at quick |
 | [00286](rounds/00286.md) | Retain one provisional half-shrink of an FFN contraction column based on a replicated input-variance outlier, without asking whether the shrink helps on its own. Couple it to a bia | +0.00 | — | — | — | discard at quick |
 | [00285](rounds/00285.md) | No frozen proposal | — | — | — | — | error at runner |
