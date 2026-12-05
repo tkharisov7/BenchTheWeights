@@ -15,4 +15,6 @@ When the exact frozen R81 is the parent, `return fallback.shared_episode(probe)`
 
 Unpack a read as `summary, arrays = ctx.read(request, ids)`. For a read with `outputs=True`, use `arrays["outputs"]`. For a named module the keys are `<name>:out` and, with `module_inputs=True`, `<name>:in`. With `reduce="channel_stats"`, use keys such as `<name>:in:mean` and `<name>:in:var`. Check key presence and shapes before using optional activations. Read the fit labels at the same example IDs as the returned rows.
 
+When subsampling a Python list of tensor names with an array of integer indices, gather names with `[names[i] for i in indices]`. Include an input longer than the sampling cap in the proposed local test so the subsampling branch runs.
+
 Outside the shared controller, record runtime callable, eligibility and reason, whether a distinct proposal was scored, the screen decision, confirmation, and canonical saved patch digest in the `btw42_study` event. The shared controller already writes this event. A useful trace distinguishes a repair that never ran from a scored loss. Do not invoke tools or write to the working tree.

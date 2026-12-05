@@ -183,6 +183,8 @@ def primary_source_url(citation):
             value = markdown[1]
         elif value.startswith("<") and value.endswith(">"):
             value = value[1:-1]
+        elif annotated := re.fullmatch(r"(https://\S+)\s+[—–-]\s+\S.*", value, re.I):
+            value = annotated[1]
         elif reference := re.fullmatch(r".+?\s+(?:\((https://\S+)\)|(https://\S+))", value, re.I):
             value = reference[1] or reference[2]
     try:
@@ -218,6 +220,9 @@ def validate_proposal(path, assignment):
 
 
 def package(parent, path, parent_hash, name, source):
+    from feature_preflight import check_feature
+
+    check_feature(source)
     parent_module, feature_module = contract(parent_hash,name)
     with ZipFile(parent) as old:
         names = old.namelist()
@@ -244,6 +249,8 @@ def package(parent, path, parent_hash, name, source):
 
 def author(launch, folder, parent_archive, parent_sha256, round_name, assignment, evidence,
            *, model=MODEL, effort=EFFORT, timeout=1200):
+    from feature_preflight import FeaturePreflightError
+
     if not re.fullmatch(r"round-\d{5,}",round_name) or not re.fullmatch(r"[0-9a-f]{64}",parent_sha256):
         raise AuthorFailure("Author needs a valid round and parent digest")
     if digest(parent_archive)!=parent_sha256:
@@ -285,7 +292,17 @@ def author(launch, folder, parent_archive, parent_sha256, round_name, assignment
             data = validate_proposal(final,assignment)
             feature_source = data.pop("feature_source")
             archive, note = out/"solver.pyz", out/"proposal.md"
-            package(work/"solver.pyz",archive,parent_sha256,round_name,feature_source)
+            try:
+                package(work/"solver.pyz",archive,parent_sha256,round_name,feature_source)
+            except FeaturePreflightError as exc:
+                corrected = exc.corrected_source
+                if len(corrected.encode()) > MAX_SOURCE:
+                    raise AuthorFailure("Corrected feature exceeds the source limit") from exc
+                info["feature_correction"] = {
+                    "reason": str(exc), "original_source_sha256": sha256(feature_source.encode()).hexdigest(),
+                    "corrected_source_sha256": sha256(corrected.encode()).hexdigest(),
+                }
+                package(work/"solver.pyz",archive,parent_sha256,round_name,corrected)
             title = " ".join(data["mechanism"].splitlines())
             note.write_text(f"# {title}\n\n" + "\n\n".join(f"{k.replace('_',' ').capitalize()}\n{v}" for k,v in data.items()) + "\n")
             info.update(status="authored", proposal=data, archive_sha256=digest(archive), proposal_sha256=digest(note))

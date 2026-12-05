@@ -22,6 +22,8 @@ python3 -m pytest -q tests/test_codex_launcher.py
 
 Run the packaged R81 wrapper against a mock oracle with `python3 -B harnesses/autoresearch/check_btw42_shared_episode.py research/autoresearch/checkpoints/00081/solver.pyz`. This check uses NumPy and the frozen archive.
 
+Run `python3 -B harnesses/autoresearch/check_live_failure_fixtures.py` with NumPy to verify the [sanitized R308 and R311 regressions](live-failure-repros.md). The fixture reproduces the original list-indexing exception, checks the packager on the failing source and two corrected variants, and checks the exact rejected citation against its canonical URL.
+
 With the CPU runtime and test dependencies installed, the following check runs frozen R81 and a linear-head repair through the public backend, forward CLI and verifier. The fixture supplies a synthetic classification task with swapped output rows and a paired intact network. The probe selects its proposal using development examples. The test measures both solver seeds on held-out examples and keeps its results outside the campaign ledger.
 
 ```sh
