@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**313 finalized rounds** through round 00319. 3 kept, 218 discarded, 92 runner errors.
+**314 finalized rounds** through round 00320. 3 kept, 219 discarded, 92 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -26,6 +26,7 @@ Mean-first incumbent [00188](rounds/00188.md). Solve-first signed champion [0018
 | 00236 | [00236](rounds/00236.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.54% | +3.10 | +0.00 |
 | 00270 | [00270](rounds/00270.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.54% | +3.10 | +0.00 |
 | 00294 | [00294](rounds/00294.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.53% | +3.09 | -0.01 |
+| 00320 | [00320](rounds/00320.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.53% | +3.09 | -0.01 |
 
 ## Wave 2 matched R81 reference
 
@@ -105,6 +106,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00320](rounds/00320.md) | Nominate one sparse spectral repair instead of fitting another screen-driven quadratic. Robust Principal Component Analysis? motivated separating sparse corruption from low-rank st | +0.00 | — | — | 10.53% | discard at full |
 | [00319](rounds/00319.md) | Test whether one affine consumer is amplifying an abnormally large intermediate channel. SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models sh | +0.00 | — | — | — | discard at quick |
 | [00318](rounds/00318.md) | Extend only R81’s standalone Stage 2 localization with one sparse input-column repair. Reuse its target discovery, but check that a nonempty entry-level edit fits before buying dia | +0.00 | — | — | — | error at runner |
 | [00317](rounds/00317.md) | Sparse CUR inpainting for isolated coefficient corruption. Flatten a Linear or Conv kernel into output rows, normalize magnitudes by robust row and column scales, and identify isol | +0.00 | — | — | — | discard at quick |
