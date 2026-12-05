@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**287 finalized rounds** through round 00293. 3 kept, 197 discarded, 87 runner errors.
+**288 finalized rounds** through round 00294. 3 kept, 198 discarded, 87 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -25,6 +25,7 @@ Mean-first incumbent [00188](rounds/00188.md). Solve-first signed champion [0018
 | 00227 | [00227](rounds/00227.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 8.49% | +1.05 | -2.05 |
 | 00236 | [00236](rounds/00236.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.54% | +3.10 | +0.00 |
 | 00270 | [00270](rounds/00270.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.54% | +3.10 | +0.00 |
+| 00294 | [00294](rounds/00294.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.53% | +3.09 | -0.01 |
 
 ## Wave 2 matched R81 reference
 
@@ -95,6 +96,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00294](rounds/00294.md) | Extend only R81 Stage 2’s leverage-column support allocation. Use two fit reads to locate a replicated high-leverage input column in an R81-discovered contracting linear projection | +0.00 | — | — | 10.53% | discard at full |
 | [00293](rounds/00293.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00292](rounds/00292.md) | Treat the FFN down-projection as the consumer of a potentially abnormal intermediate, not as a tensor that must be replaced wholesale. On two disjoint fit halves, look for the same | +0.00 | — | — | — | discard at quick |
 | [00291](rounds/00291.md) | Extend only R81 Stage 2&#x27;s standalone residual-localization proposal family with one sparse weight-column repair. Reuse R81&#x27;s discovered targets and measure input-channel variance o | +0.00 | -0.05 | — | — | discard at development |
