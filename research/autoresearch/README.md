@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**275 finalized rounds** through round 00281. 3 kept, 187 discarded, 85 runner errors.
+**276 finalized rounds** through round 00282. 3 kept, 188 discarded, 85 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -91,6 +91,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00282](rounds/00282.md) | Extend the Stage 2 FFN mean-offset repair to biasless down-projections. The recorded no-biased-projection branch could not express its correction as a bias edit. For one FFN input | +0.00 | — | — | — | discard at quick |
 | [00281](rounds/00281.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00280](rounds/00280.md) | Reserve a bias-only FFN repair for a local column-contraction stall. On the first fit half, identify an unusually large column whose input is active and has a substantial mean. The | — | — | — | — | error at runner |
 | [00279](rounds/00279.md) | Extend only R81 Stage 2&#x27;s residual FFN contraction proposal stage. Test whether a channel rejected by a variance-based gate instead contributes a large, replicated mean offset. Sub | +0.00 | — | — | — | discard at quick |
