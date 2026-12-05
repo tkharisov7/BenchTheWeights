@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**266 finalized rounds** through round 00272. 3 kept, 180 discarded, 83 runner errors.
+**267 finalized rounds** through round 00273. 3 kept, 181 discarded, 83 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -89,6 +89,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00273](rounds/00273.md) | Extend only R81 Stage 2 localization with one input-column attenuation on an existing Stage 2 Linear target. An isolated-spike detector can miss a column whose excess weight energy | +0.00 | — | — | — | discard at quick |
 | [00272](rounds/00272.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00271](rounds/00271.md) | Reserve two calls for a different repair family when the local single-coordinate impulse diagnostic produces no defensible proposal. On an anomalous 4×4 affine-weight tile, compute | +0.00 | — | — | — | discard at quick |
 | [00270](rounds/00270.md) | Extend only R81 Stage 2 standalone allocation. Replay its lean, static localization and block allocator on the received weights. If that path leaves an isolated Linear weight spike | +0.00 | — | — | 10.54% | discard at full |
