@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**297 finalized rounds** through round 00303. 3 kept, 206 discarded, 88 runner errors.
+**299 finalized rounds** through round 00305. 3 kept, 208 discarded, 88 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -94,11 +94,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00295](rounds/00295.md) | -2.24 pp | unknown |
 | [00298](rounds/00298.md) | +0.00 pp | untested (no proposal scored) |
 | [00301](rounds/00301.md) | +0.00 pp | unknown |
+| [00304](rounds/00304.md) | -2.24 pp | unknown |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00305](rounds/00305.md) | Winsorize sparse coefficient spikes that are extreme relative to both their row and their column. Each selected coefficient is clipped to the more permissive of the two six-MAD bou | +0.00 | — | — | — | discard at quick |
+| [00304](rounds/00304.md) | Stage a sparse weight repair in memory by clipping isolated coefficient spikes to a robust row-and-column envelope. Keep that provisional repair without a standalone score gate. Th | +0.00 | — | — | — | discard at quick |
 | [00303](rounds/00303.md) | Extend only R81 Stage 2&#x27;s standalone residual gain repair with one row-group proposal. Reuse its module discovery and two fit-half input-moment reads. Instead of requiring a winnin | +0.00 | — | — | — | discard at quick |
 | [00302](rounds/00302.md) | Replace spike-driven contributions in one bias-free or biased linear projection with a two-coordinate compensated edit. For up to 16 output rows, zero the coefficient on a replicat | +0.00 | — | — | — | discard at quick |
 | [00301](rounds/00301.md) | Repair the consumer, not the producer. Find an input coordinate with unusually high variance on two disjoint fit halves. At each candidate consumer, use low-exposure output rows to | +0.00 | — | — | — | discard at quick |
