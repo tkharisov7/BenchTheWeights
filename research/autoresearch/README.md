@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**267 finalized rounds** through round 00273. 3 kept, 181 discarded, 83 runner errors.
+**269 finalized rounds** through round 00275. 3 kept, 183 discarded, 83 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -84,11 +84,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00265](rounds/00265.md) | +0.00 pp | untested (no proposal scored) |
 | [00268](rounds/00268.md) | +0.00 pp | untested (no proposal scored) |
 | [00271](rounds/00271.md) | +0.00 pp | untested (no proposal scored) |
+| [00274](rounds/00274.md) | +0.00 pp | unknown |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00275](rounds/00275.md) | Subtract a replicated additive offset from a small set of input columns in one Linear, convolution, or Embedding weight tensor. Estimate the offsets independently on two halves of | +0.00 | — | — | — | discard at quick |
+| [00274](rounds/00274.md) | Localize a replicated activation excess to a specific affine fan-in path before changing any weights. Use the next width-compatible module&#x27;s input statistics to check whether the e | +0.00 | — | — | — | discard at quick |
 | [00273](rounds/00273.md) | Extend only R81 Stage 2 localization with one input-column attenuation on an existing Stage 2 Linear target. An isolated-spike detector can miss a column whose excess weight energy | +0.00 | — | — | — | discard at quick |
 | [00272](rounds/00272.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00271](rounds/00271.md) | Reserve two calls for a different repair family when the local single-coordinate impulse diagnostic produces no defensible proposal. On an anomalous 4×4 affine-weight tile, compute | +0.00 | — | — | — | discard at quick |
