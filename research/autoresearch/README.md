@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**284 finalized rounds** through round 00290. 3 kept, 195 discarded, 86 runner errors.
+**285 finalized rounds** through round 00291. 3 kept, 196 discarded, 86 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -94,6 +94,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00291](rounds/00291.md) | Extend only R81 Stage 2&#x27;s standalone residual-localization proposal family with one sparse weight-column repair. Reuse R81&#x27;s discovered targets and measure input-channel variance o | +0.00 | -0.05 | — | — | discard at development |
 | [00290](rounds/00290.md) | Repair isolated weight impulses by replacing individual coefficients with a signed two-way median estimate from the received projection. This is a different edit from joint FFN con | +0.00 | — | — | — | discard at quick |
 | [00289](rounds/00289.md) | Reserve three nonfinal calls for a second local repair family if the first cannot nominate an edit. The first family looks for a rare, replicated DC offset at an FFN output and cha | +0.00 | — | — | — | discard at quick |
 | [00288](rounds/00288.md) | Extend only R81’s measured standalone Stage 2 FFN repair. Test whether a centered contraction that cannot fit as a dense edit can reach screening as a sparse one. Use two original- | +0.00 | — | — | — | discard at quick |
