@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**296 finalized rounds** through round 00302. 3 kept, 205 discarded, 88 runner errors.
+**297 finalized rounds** through round 00303. 3 kept, 206 discarded, 88 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -99,6 +99,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00303](rounds/00303.md) | Extend only R81 Stage 2&#x27;s standalone residual gain repair with one row-group proposal. Reuse its module discovery and two fit-half input-moment reads. Instead of requiring a winnin | +0.00 | — | — | — | discard at quick |
 | [00302](rounds/00302.md) | Replace spike-driven contributions in one bias-free or biased linear projection with a two-coordinate compensated edit. For up to 16 output rows, zero the coefficient on a replicat | +0.00 | — | — | — | discard at quick |
 | [00301](rounds/00301.md) | Repair the consumer, not the producer. Find an input coordinate with unusually high variance on two disjoint fit halves. At each candidate consumer, use low-exposure output rows to | +0.00 | — | — | — | discard at quick |
 | [00300](rounds/00300.md) | Extend R81 Stage 2&#x27;s standalone static block allocation with one row-energy projection. When a Linear input column dominates across two disjoint sets of output rows, bound each aff | +0.00 | — | — | — | discard at quick |
