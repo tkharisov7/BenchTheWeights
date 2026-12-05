@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**293 finalized rounds** through round 00299. 3 kept, 202 discarded, 88 runner errors.
+**294 finalized rounds** through round 00300. 3 kept, 203 discarded, 88 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -98,6 +98,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00300](rounds/00300.md) | Extend R81 Stage 2&#x27;s standalone static block allocation with one row-energy projection. When a Linear input column dominates across two disjoint sets of output rows, bound each aff | +0.00 | — | — | — | discard at quick |
 | [00299](rounds/00299.md) | Replace the magnitude distribution of one abnormally broad input column in a single biased affine layer. Normalize by each output row&#x27;s typical weight magnitude, map the suspect co | +0.00 | — | — | — | discard at quick |
 | [00298](rounds/00298.md) | Reserve three calls for bias recentering after a local coefficient-tail repair stalls. The recorded diagnosis found replicated leverage but no feasible tail, and two other branches | +0.00 | — | — | — | discard at quick |
 | [00297](rounds/00297.md) | Extend only R81 Stage 2&#x27;s input-channel leverage repair. The recorded branch found replicated leverage but produced no feasible tail. Instead of requiring a pre-existing tail mask, | -0.31 | — | — | — | discard at quick |
