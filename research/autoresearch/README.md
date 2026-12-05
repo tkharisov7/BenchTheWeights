@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**306 finalized rounds** through round 00312. 3 kept, 212 discarded, 91 runner errors.
+**308 finalized rounds** through round 00314. 3 kept, 214 discarded, 91 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -97,11 +97,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00304](rounds/00304.md) | -2.24 pp | unknown |
 | [00307](rounds/00307.md) | +0.00 pp | untested (no proposal scored) |
 | [00310](rounds/00310.md) | +0.00 pp | untested (no proposal scored) |
+| [00313](rounds/00313.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00314](rounds/00314.md) | Treat isolated extreme weight entries as erasures and reconstruct them by gappy projection. A small orthogonal basis comes from unflagged rows of the same received tensor. The surv | +0.00 | — | — | — | discard at quick |
+| [00313](rounds/00313.md) | Keep one provisional BatchNorm sign repair based on the dominant sign of ordinary-magnitude gains in the same layer. Do not require it to improve the task score on its own. If two | +0.00 | — | — | — | discard at quick |
 | [00312](rounds/00312.md) | Extend only R81 Stage 2’s standalone multiplicative repair with one scalar-support attenuation trial. Stage 2 can exit before scoring when the static floor fails or the block alloc | +0.00 | — | — | — | discard at quick |
 | [00311](rounds/00311.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00310](rounds/00310.md) | Localize a residual-return projection that consumes an abnormal intermediate channel. Read the projection input and the residual inputs at the current and next blocks. Nominate one | +0.00 | — | — | — | discard at quick |
