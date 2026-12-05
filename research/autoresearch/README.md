@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**303 finalized rounds** through round 00309. 3 kept, 210 discarded, 90 runner errors.
+**304 finalized rounds** through round 00310. 3 kept, 211 discarded, 90 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -96,11 +96,13 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00301](rounds/00301.md) | +0.00 pp | unknown |
 | [00304](rounds/00304.md) | -2.24 pp | unknown |
 | [00307](rounds/00307.md) | +0.00 pp | untested (no proposal scored) |
+| [00310](rounds/00310.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00310](rounds/00310.md) | Localize a residual-return projection that consumes an abnormal intermediate channel. Read the projection input and the residual inputs at the current and next blocks. Nominate one | +0.00 | — | — | — | discard at quick |
 | [00309](rounds/00309.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00308](rounds/00308.md) | Screen one symmetric two-row demixing edit in a feed-forward weight matrix. If two rows carry unusually strong, diffuse copies of each other, subtract a signed fraction of each row | — | — | — | — | error at runner |
 | [00307](rounds/00307.md) | Reserve three calls for one cross-row FFN repair after a local row-gain diagnosis stalls. A victim row must lack a replicated extreme RMS gain on two coordinate folds, yet contain | +0.00 | — | — | — | discard at quick |
