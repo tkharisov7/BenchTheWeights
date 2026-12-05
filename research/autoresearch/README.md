@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**314 finalized rounds** through round 00320. 3 kept, 219 discarded, 92 runner errors.
+**315 finalized rounds** through round 00321. 3 kept, 220 discarded, 92 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -106,6 +106,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00321](rounds/00321.md) | Extend only frozen R81’s standalone Stage 2 localization with one discrete repair candidate. Git Re-Basin: Merging Models modulo Permutation Symmetries shows why adjacent layers mu | +0.00 | — | — | — | discard at quick |
 | [00320](rounds/00320.md) | Nominate one sparse spectral repair instead of fitting another screen-driven quadratic. Robust Principal Component Analysis? motivated separating sparse corruption from low-rank st | +0.00 | — | — | 10.53% | discard at full |
 | [00319](rounds/00319.md) | Test whether one affine consumer is amplifying an abnormally large intermediate channel. SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models sh | +0.00 | — | — | — | discard at quick |
 | [00318](rounds/00318.md) | Extend only R81’s standalone Stage 2 localization with one sparse input-column repair. Reuse its target discovery, but check that a nonempty entry-level edit fits before buying dia | +0.00 | — | — | — | error at runner |
