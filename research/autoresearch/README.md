@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**278 finalized rounds** through round 00284. 3 kept, 190 discarded, 85 runner errors.
+**279 finalized rounds** through round 00285. 3 kept, 190 discarded, 86 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -92,6 +92,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00285](rounds/00285.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00284](rounds/00284.md) | Winsorize individual FFN down-projection weights whose magnitudes are abnormal in both their row and column and whose centered activation-weighted contributions dominate the same o | -0.91 | — | — | — | discard at quick |
 | [00283](rounds/00283.md) | Localize a persistent FFN residual offset to the next block&#x27;s query projection, then halve one input column of that projection. Measure the residual step directly at architecture-m | +0.00 | — | — | — | discard at quick |
 | [00282](rounds/00282.md) | Extend the Stage 2 FFN mean-offset repair to biasless down-projections. The recorded no-biased-projection branch could not express its correction as a bias edit. For one FFN input | +0.00 | — | — | — | discard at quick |
