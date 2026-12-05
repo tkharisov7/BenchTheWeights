@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**290 finalized rounds** through round 00296. 3 kept, 199 discarded, 88 runner errors.
+**291 finalized rounds** through round 00297. 3 kept, 200 discarded, 88 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -97,6 +97,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00297](rounds/00297.md) | Extend only R81 Stage 2&#x27;s input-channel leverage repair. The recorded branch found replicated leverage but produced no feasible tail. Instead of requiring a pre-existing tail mask, | -0.31 | — | — | — | discard at quick |
 | [00296](rounds/00296.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00295](rounds/00295.md) | Keep one provisional feed-forward repair on the strength of an internal invariant. Halve the contracting weights on selected high-energy rows of one anomalous input column, then of | +0.00 | — | — | — | discard at quick |
 | [00294](rounds/00294.md) | Extend only R81 Stage 2’s leverage-column support allocation. Use two fit reads to locate a replicated high-leverage input column in an R81-discovered contracting linear projection | +0.00 | — | — | 10.53% | discard at full |
