@@ -27,6 +27,8 @@ TypeError: only integer scalar arrays can be converted to a scalar index
 
 Line 121 calls `_spread(targets, 16)`. The candidate builds `targets` as a Python list of tensor names. With more than 16 targets, the unchanged helper in the fixture tries to index that list with a NumPy array. The fixture uses 17 synthetic names to reach precisely that branch. [Public R308 round record](../../research/autoresearch/rounds/00308.md)
 
+The native packager detects this list-and-array indexing pattern before writing a solver archive. The campaign author then replaces only the offending subscript with a scalar gather for Python lists and runs the packager again. The receipt records the original and corrected source hashes. This uses no extra Codex turn or evaluator calls. The regression checks the original exception, the corrected helper and two independently valid ways of writing the sampler.
+
 ## R311 author validation failure
 
 The exact rejected `primary_source` value from the authored JSON was
@@ -41,4 +43,4 @@ The production validator raised `AuthorFailure` with this exact message.
 The proposal needs a primary research source URL
 ```
 
-The validator requires a bare HTTPS URL without whitespace. The fixture sends the exact rejected string to the public validator, then sends the URL alone as a passing control. No raw logs, full proposal, candidate archive, or machine-local configuration are included. [Public R311 round record](../../research/autoresearch/rounds/00311.md)
+At the time of R311, the validator required a bare HTTPS URL without whitespace. The current validator extracts the single URL from the uploaded citation. The regression requires the annotated citation and the bare URL to produce identical validated proposals. The accompanying native-author checks cover ambiguous citations containing two URLs. [Public R311 round record](../../research/autoresearch/rounds/00311.md)

@@ -10,7 +10,27 @@ import author_native as author
 from native_workflow import capsule_commit, git
 
 
+def check_source_citations():
+    url = "https://arxiv.org/abs/1512.00809v2"
+    for citation in (url, f" <{url}> ", f"[paper]({url})", f"Paper title ({url})",
+                     f"Paper title, {url}", "arXiv:1512.00809v2"):
+        assert author.primary_source_url(citation) == url
+    assert author.primary_source_url("doi:10.1000/example(1)") == "https://doi.org/10.1000/example(1)"
+    for citation in ("local notebook", "relative/paper", "http://example.com/paper",
+                     f"{url} https://example.com/paper", f"{url} — alternative https://example.com/paper",
+                     f"{url} — or http://example.com/paper", f"{url} trailing unmarked text",
+                     "https://user:pass@example.com/paper",
+                     "https://["):
+        try:
+            author.primary_source_url(citation)
+        except author.AuthorFailure:
+            pass
+        else:
+            raise AssertionError(f"Accepted ambiguous or invalid primary source {citation!r}")
+
+
 def check():
+    check_source_citations()
     with TemporaryDirectory() as directory:
         root=Path(directory)
         original, repo = root/"parent.pyz",root/"capsules.git"
@@ -48,8 +68,13 @@ def check():
                                  [{"observed_trace_event":"public trace present","signed":"HIDDEN_METRIC"}])
 
         with patch.object(author,"SOURCE_REPO",repo):
-            first, second = run(fake),run(fake)
+            first = run(fake)
+            primary = answer["primary_source"]
+            answer["primary_source"] = f"[original paper]({primary})"
+            second = run(fake)
             assert first.archive.read_bytes()==second.archive.read_bytes()
+            assert first.proposal.read_bytes()==second.proposal.read_bytes()
+            assert json.loads(second.receipt.read_text())["proposal"]["primary_source"]==primary
             assert json.loads(first.receipt.read_text())["parent_commit"]==commit
             import subprocess,sys
             output=subprocess.check_output([sys.executable,first.archive],text=True)
@@ -77,6 +102,29 @@ def check():
                 raise AssertionError("Tool-using author was admitted")
             assert len(list(root.glob("round-00301/native-author/*/solver.pyz")))==2
             assert all(not path.exists() for path in calls)
+
+            original_feature = """import numpy as np
+def sample(a, n):
+    return a if len(a) <= n else a[np.linspace(0, len(a)-1, n, dtype=int)]
+def main(fallback):
+    targets = [str(i) for i in range(17)]
+    sample(targets, 16)
+    return fallback()
+"""
+            answer["feature_source"] = original_feature
+            before = len(calls)
+            fixed = run(fake)
+            assert len(calls) == before + 1
+            receipt = json.loads(fixed.receipt.read_text())
+            correction = receipt["feature_correction"]
+            assert correction["original_source_sha256"] == author.sha256(original_feature.encode()).hexdigest()
+            assert receipt["proposal"]["mechanism"] == answer["mechanism"]
+            assert receipt["proposal"]["compatible_cases"] == ["task-30"]
+            with ZipFile(fixed.archive) as z:
+                source = z.read("_btw_feature_00301.py")
+                assert correction["corrected_source_sha256"] == author.sha256(source).hexdigest()
+                assert source.partition(b"def main(")[2] == original_feature.encode().partition(b"def main(")[2]
+            assert len(list(root.glob("round-00301/native-author/*/solver.pyz"))) == 3
     print("Fresh pinned capsules, structured proposals, exact fallback, and invalid-output/tool failures passed.")
 
 

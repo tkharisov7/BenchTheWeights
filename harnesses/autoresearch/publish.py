@@ -118,6 +118,36 @@ def specialist_development(entry):
     return f"{float(delta):+.2f} pp", effect
 
 
+def failure_summary(entry):
+    if entry.get("disposition") != "error":
+        return ""
+    # Report a known validation stage without copying the submitted value or private log.
+    if entry.get("reason") in (
+        "Native author did not deliver a proposal: primary_source needs one explicit HTTPS URL, arXiv ID or DOI",
+        "Native author did not deliver a proposal: Invalid proposal field primary_source",
+        "Native author did not deliver a proposal: The proposal needs a primary research source URL",
+    ):
+        return "The native author's primary source failed validation before the solver was frozen."
+    failure = entry.get("batch_failure")
+    if not isinstance(failure, dict):
+        return ""
+    stage, code, trials = (failure.get(k) for k in ("stage", "exit_code", "unverified"))
+    if (stage not in ("development", "common-development", "release") or type(code) is not int
+            or not isinstance(trials, list) or len(trials) > 2 * len(runner.ALL_TASKS)):
+        return ""
+    labels = []
+    for trial in trials:
+        if (not isinstance(trial, dict) or trial.get("task") not in runner.ALL_TASKS
+                or type(trial.get("seed")) is not int or trial["seed"] not in (1, 2)):
+            return ""
+        labels.append(f"{trial['task']} seed {trial['seed']}")
+    noun = "trial" if len(labels) == 1 else "trials"
+    summary = f"The **{stage}** evaluator exited with code {code} and left {len(labels)} unverified {noun}."
+    if stage != "release" and labels:
+        summary += " Affected development cases include " + ", ".join(labels) + "."
+    return summary
+
+
 def export_row(out, folder, entry, scores, previous):
     number = folder.name[6:]
     if entry["disposition"] not in ("keep", "discard", "error") or entry["gate"] not in (*STAGES, "runner", "quota"):
@@ -145,11 +175,14 @@ def export_row(out, folder, entry, scores, previous):
     specialist = specialist_development(entry)
     specialist_line = (f"Separate specialist development check. Policy recovery delta **{specialist[0]}**. "
                        f"Repair effect **{specialist[1]}**. It does not affect the representative score.") if specialist else ""
+    failure_line = failure_summary(entry)
     if previous:
         keys = ["status", "last_stage", "finished_at", *[k for k in row if k.endswith(("_pp", "_pct", "_wins"))]]
         if all(row[k] == previous.get(k) for k in keys):
             path = out / row["record"]
-            if not specialist_line or (path.is_file() and specialist_line in path.read_text()):
+            required_lines = [line for line in (specialist_line, failure_line) if line]
+            existing = path.read_text() if required_lines and path.is_file() else ""
+            if all(line in existing for line in required_lines):
                 return previous, ""
             row = previous
     body = [f"# Round {number} — {html.escape(title)}", "",
@@ -166,6 +199,8 @@ def export_row(out, folder, entry, scores, previous):
         body[5:] = ["No validated stage score was recorded."]
     if not row["signed_recovery_pct"]:
         body.extend(("", "No signed 42-task score for this candidate."))
+    if failure_line:
+        body.extend(("", failure_line))
     if row["status"] == "error" and "measurable corruption damage" in entry.get("reason", ""):
         body.extend(("", "The transfer panel had too few families with measurable corruption damage."))
     if entry.get("rechecked_after_manifest_error"):

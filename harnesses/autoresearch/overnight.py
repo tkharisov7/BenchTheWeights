@@ -57,6 +57,21 @@ class InvalidTrial(ValueError):
     pass
 
 
+class BatchFailure(InvalidTrial):
+    def __init__(self, stage, exit_code, log, pending):
+        super().__init__(f"Evaluator {stage} batch exited {exit_code}, "
+                         f"{len(pending)} unverified trial(s). Inspect {log.name}")
+        self.details = dict(stage=stage, exit_code=exit_code,
+                            unverified=[{"task": task, "seed": seed} for task, seed in pending])
+
+
+def failure_details(exc):
+    result = {"reason": str(exc)}
+    if isinstance(exc, BatchFailure):
+        result["batch_failure"] = exc.details
+    return result
+
+
 def stamp():
     return datetime.now().astimezone().isoformat(timespec="seconds")
 
@@ -668,8 +683,21 @@ class Night:
         required = "development.json" if dev else "metrics.json"
 
         checks = {"common": True} if common else {}
-        if all(completed_trial(target / f"{task}-s{seed}-moment" / required, digest, "moment", task, seed, dev, **checks)
-               for task in tasks for seed in seeds):
+
+        def unverified():
+            pending = []
+            for task in tasks:
+                for seed in seeds:
+                    path = target / f"{task}-s{seed}-moment" / required
+                    try:
+                        valid = completed_trial(path, digest, "moment", task, seed, dev, **checks)
+                    except (FileNotFoundError, ValueError, TypeError, KeyError):
+                        valid = False
+                    if not valid:
+                        pending.append((task, seed))
+            return pending
+
+        if not unverified():
             return target
         flags = ["--development-only"] if dev else ["--anchors", ANCHORS]
         if common:
@@ -679,14 +707,13 @@ class Night:
         args = [PYTHON, launcher, "--retry-incomplete", "--method", "moment",
                 "--solver-archive", archive_path(digest), "--out", target,
                 "--gpus", ",".join(self.gpus), "--tasks", *ordered, "--seeds", *seeds, *flags]
-        for attempt in range(2 if self.runtime else 1):
-            try:
-                self.command(args, target / f"batch-{time.time_ns()}.log", gpu=True)
-                break
-            except InvalidTrial:
-                if attempt or not self.runtime:
-                    raise
-        return target
+        for _ in range(2 if self.runtime else 1):
+            log = target / f"batch-{time.time_ns()}.log"
+            exit_code = self.command(args, log, gpu=True, check=False)
+            pending = unverified()
+            if exit_code == 0 and not pending:
+                return target
+        raise BatchFailure(name, exit_code, log, pending)
 
     def development(self, digest, tasks, seeds):
         target = self.bench(digest, tasks, seeds, True)
@@ -1305,7 +1332,7 @@ Commit using mcp_btw_research_autoresearch_benchmark(action="checkpoint", round_
                 result = self.experiment(folder)
             except (OSError, ValueError, KeyError, TimeoutError) as exc:
                 retry_file = folder/"signed-retry.json"
-                transient = isinstance(exc,(OSError,TimeoutError)) or str(exc).startswith("Exit ")
+                transient = isinstance(exc,(OSError,TimeoutError,BatchFailure)) or str(exc).startswith("Exit ")
                 if transient and (folder/"signed-plan.json").is_file():
                     attempts=read(retry_file)["attempts"] if retry_file.is_file() else 0
                     if attempts<2:
@@ -1316,7 +1343,7 @@ Commit using mcp_btw_research_autoresearch_benchmark(action="checkpoint", round_
                             time.sleep(5)
                         continue
                 result = read(folder / "round.json") if (folder / "round.json").is_file() else {"round": folder.name}
-                result.update(disposition="error", gate="runner", reason=str(exc))
+                result.update(disposition="error", gate="runner", **failure_details(exc))
                 for stage in ("quick", "development", "fresh"):
                     saved = folder / f"{stage}.json"
                     if saved.is_file():

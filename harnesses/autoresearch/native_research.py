@@ -5,6 +5,8 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from atomic_replace import replace
+from btw42_behavior import confirmed_proposal
+from btw42_screen import DOMAIN_TASKS
 
 
 LANES = (
@@ -16,7 +18,36 @@ TRACE = dict(source="https://arxiv.org/html/2611.37936v1#S5.F13", agent="GPT-6.2
              event="Reconsidered the apparently faulty producer, localized the consuming stage, then verified its edit with an independent signal from the next block.")
 
 
-def briefing(n, wave_dir):
+def independent_focus(wave, development_cases):
+    """Rotate domains and cover every task, starting with named development architectures."""
+    cycle, index = divmod(wave - 1, len(DOMAIN_TASKS))
+    domain = tuple(DOMAIN_TASKS)[index]
+    tasks = sorted(DOMAIN_TASKS[domain], key=lambda task: task not in development_cases)
+    task = tasks[cycle % len(tasks)]
+    return dict(domain=domain, task=task, family=development_cases.get(task, {}).get("family"))
+
+
+def screen_feedback(n, folder, shortlist):
+    # Both the deltas and the intervention counts were frozen at the seven-task screen.
+    # behavior.json may subsequently be replaced by a 42-task development run.
+    quick = folder / "quick.json"
+    if folder.name not in shortlist.get("eligible", []) or not quick.is_file():
+        return None
+    score = n.read(quick)
+    note = folder / "proposal.md"
+    title = ""
+    if note.is_file():
+        with note.open() as stream:
+            title = stream.readline(1500).lstrip("# ").strip()
+    deltas = [f"{domain} ({case['task']}) {100 * case['delta']:+.2f} pp"
+              for domain, case in score["domains"].items()]
+    counts = shortlist.get("interventions", {}).get(folder.name, {})
+    return dict(round=folder.name, stage="seven-domain development", hypothesis=title,
+                quick_delta_pp=100 * score["delta"], outcome=", ".join(f"{v} {k}" for k, v in sorted(counts.items())),
+                lesson=", ".join(deltas))
+
+
+def briefing(n, wave_dir, *, include_screen_feedback=False):
     older = sorted(p for p in wave_dir.parent.glob("wave-*/shortlist.json") if p.parent < wave_dir)
     if not older:
         return {"recent":[],"routing_diagnosis":None}
@@ -24,12 +55,21 @@ def briefing(n, wave_dir):
     roster = n.read(previous/"intake.json")["members"]
     reasons = Counter()
     scored = trials = 0
-    recent, retained = [], []
+    recent, retained, screens = [], [], []
+    shortlist = n.read(previous / "shortlist.json") if include_screen_feedback else {}
+    screen_plan = previous / "screen-plan.json"
+    panel = set(n.read(screen_plan)["panel"].values()) if include_screen_feedback and screen_plan.is_file() else None
     for name in roster:
         folder = n.STATE/name
+        if include_screen_feedback:
+            summary = screen_feedback(n, folder, shortlist)
+            if summary is not None:
+                screens.append(summary)
         behavior = folder/"behavior.json"
         if behavior.is_file():
-            for event in n.read(behavior).values():
+            for task, event in n.read(behavior).items():
+                if panel is not None and task not in panel:
+                    continue
                 trials += 1
                 scored += int(event.get("proposal_scored") is True and event.get("different_proposal_scored") is not False)
                 if reason := event.get("eligibility_reason"):
@@ -42,25 +82,35 @@ def briefing(n, wave_dir):
             scored += int(candidate.get("proposal_scored") is True and candidate.get("different_proposal_scored") is not False)
             recent.append(dict(source_round=name,dev_case=episode["plan"]["task"],delta=episode["delta"],
                                status=episode["status"],proposal_scored=candidate.get("proposal_scored")))
-        if (composition:=folder/"composition-evidence.json").is_file():
+        if (composition:=folder/"composition-evidence.json").is_file() and check.is_file():
             evidence = n.read(composition)
-            if evidence.get("reproducible_development_gain") is True:
+            transfer = folder / "specialist-transfer/specialist-development.json"
+            if (evidence.get("reproducible_development_gain") is True
+                    and (evidence.get("intact_control") or {}).get("passes") is True and measured_win(episode)
+                    and transfer.is_file() and measured_win(n.read(transfer))):
                 retained.append(evidence)
     note = None if scored or not trials else dict(previous=previous.name, development_results=trials,
         scored_distinct_proposals=0, main_reasons=dict(reasons.most_common(5)),
         action="Diagnose a compatible no-proposal branch before proposing another router. Require an edit to reach screening.")
     if note is not None:
         n.write(wave_dir/"routing-diagnosis.json",note)
-    return dict(recent=recent,retained_for_composition=retained,routing_diagnosis=note)
+    return dict(recent=recent,retained_for_composition=retained,routing_diagnosis=note,screen_feedback=screens)
 
 
-def assignment(slot, prior, specialist):
+def assignment(slot, prior, specialist, independent=None):
     lane, cases, direction = LANES[slot-1]
     diagnostic = prior["routing_diagnosis"]
     if diagnostic and slot==1:
         direction = diagnostic["action"] + " " + direction
     brief=dict(lane=lane,targets=list(cases),compatible_cases=list(cases),intervention=direction,
                require_trace=(lane=="specialist"),call_limit=49)
+    if lane == "independent-mechanism" and independent:
+        example = independent.get("family") or independent["task"]
+        brief.update(targets=[independent["task"]], compatible_cases=[independent["task"]],
+                     intervention=(f"Design a distinct repair for the {independent['domain']} domain, using "
+                                   f"{example} as a development example. Describe how the edit "
+                                   "differs from the preceding wave's proposals and how the solver would recognize "
+                                   "a compatible case from observable tensors. Never route on task IDs."))
     if brief["require_trace"]:
         brief.update(targets=specialist["cases"],compatible_cases=specialist["cases"],
                      intervention=specialist.get("intervention",direction), specialist_context=specialist)
@@ -79,6 +129,7 @@ def author_evidence(prior, specialist):
     if specialist:
         rows.append(specialist.get("trace") or dict(
             source=TRACE["source"],mechanism=TRACE["agent"],observed_trace_event=TRACE["event"]))
+    rows.extend(prior.get("screen_feedback", []))
     return rows
 
 
@@ -158,16 +209,21 @@ def design(n, worker, folder, parent, stage, prior):
         return digest
 
 
+def measured_win(row):
+    c = row["candidate"]
+    # Earlier cached episodes can carry a parent confirmation in the specialist field.
+    return (row["delta"] > 0 and c.get("proposal_scored") is True
+            and c.get("won") is not False
+            and confirmed_proposal(c.get("confirmed"), c.get("proposal_sha256"),
+                                   c.get("verified_scored_edit_sha256"), c.get("final_edit_sha256")) is True)
+
+
 def specialist_check(n,worker,folder,digest,comparator,specialist):
     from btw42_activation import run
     from specialist_context import intact_control
 
     cases=specialist["cases"]
     primary = run(n,worker,folder,digest,comparator,cases[0])
-    def measured_win(row):
-        c = row["candidate"]
-        return row["delta"]>0 and c.get("proposal_scored") is True and c.get("confirmed") is True
-
     if measured_win(primary):
         transfer = folder/"specialist-transfer"
         transfer.mkdir(mode=0o700,exist_ok=True)

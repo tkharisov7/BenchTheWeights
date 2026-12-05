@@ -1,10 +1,15 @@
-"""One real native proposal and matched development check, outside the live wave ledger."""
+"""Run an isolated, opt-in matched development check on the campaign GPU lease."""
 
 import argparse
 import fcntl
+from hashlib import sha256
+from pathlib import Path
 import re
+from tempfile import TemporaryDirectory
 
-from author_native import author
+from author_native import author, package
+from btw42_activation import run as matched_development
+from btw42_shared_build import R81_SHA
 from btw42_campaign import evaluator_key
 from native_research import assignment, author_evidence, specialist_check
 from specialist_context import plan as specialist_plan
@@ -18,7 +23,7 @@ class NextLeaseWorker(n.Night):
         self.ensure_time()
 
 
-def run(folder):
+def deployment():
     settings = n.read(n.STATE/"native-author-policy.json")
     gpus = settings["gpus"]
     if gpus != ["0","4"] or (n.STATE/"stop").exists() or not n.service_active():
@@ -26,9 +31,31 @@ def run(folder):
     signed_runtime = n.wave_cache_runtime(gpus)
     if (signed_runtime != settings["signed_runtime"] or evaluator_key(n,signed_runtime) != settings["evaluator_key"]):
         raise n.InvalidTrial("Scoring runtime changed since migration")
-    parent, source = n.incumbent()
     metadata = n.read(n.STATE/"r81-wave-policy.json")
     runtime = metadata["existing_dev_runtime"] if metadata["evaluator_key"]==settings["evaluator_key"] else settings["evaluator_key"]
+    return settings, signed_runtime, runtime
+
+
+def freeze_plan(folder, plan):
+    path = folder / "plan.json"
+    if path.is_file():
+        if n.read(path) != plan:
+            raise n.InvalidTrial("The test's frozen parent or development plan changed")
+    else:
+        n.write(path, plan)
+
+
+def live_worker(folder, gpus, runtime):
+    worker = NextLeaseWorker(None, ",".join(gpus), None, "codex")
+    worker.runtime = runtime
+    worker.status_path = folder / "status.json"
+    return worker
+
+
+def run(folder):
+    settings, signed_runtime, runtime = deployment()
+    gpus = settings["gpus"]
+    parent, source = n.incumbent()
     prior = dict(recent=[],routing_diagnosis=None,retained_for_composition=[])
     specialist = specialist_plan(settings["first_wave"])
     stage = assignment(2,prior,specialist)
@@ -36,13 +63,8 @@ def run(folder):
     plan = dict(parent=parent,source=source,assignment=stage,gpus=gpus,runtime=runtime,seed=1,cap=49,
                 signed_runtime=signed_runtime,metadata={t:n.sha(n.EVALUATOR/"cache/hf-tasks"/n.REVISION/t/"task.json")
                                                          for t in cases})
-    path = folder/"plan.json"
-    if path.is_file() and n.read(path)!=plan:
-        raise n.InvalidTrial("The test's frozen parent or development plan changed")
-    n.write(path,plan)
-    worker = NextLeaseWorker(None,",".join(gpus),None,"codex")
-    worker.runtime = runtime
-    worker.status_path = folder/"status.json"
+    freeze_plan(folder, plan)
+    worker = live_worker(folder, gpus, runtime)
     worker.wait_for_quota()
     result_path = folder/"authored.json"
     if result_path.is_file():
@@ -77,9 +99,68 @@ def run(folder):
     print(folder/"report.json",flush=True)
 
 
+def run_linear_head(folder):
+    settings, signed_runtime, runtime = deployment()
+    parent = n.archive_path(R81_SHA)
+    if n.sha(parent) != R81_SHA:
+        raise n.InvalidTrial("The pinned R81 parent bytes changed")
+    code = (Path(__file__).with_name("controls") / "linear_head_swap.py").read_bytes()
+    task = "task-05"
+    metadata = n.EVALUATOR / "cache/hf-tasks" / n.REVISION / task / "task.json"
+    worker = live_worker(folder, settings["gpus"], runtime)
+    with TemporaryDirectory(dir=folder) as temp:
+        scratch = Path(temp)
+        child = scratch / "solver.pyz"
+        package(parent, child, R81_SHA, "round-00991", code.decode())
+        digest = n.sha(child)
+        plan = dict(mode="linear-head-control", parent=R81_SHA, candidate=digest,
+                    source_sha256=sha256(code).hexdigest(), task=task, seed=1, cap=49,
+                    revision=n.REVISION, metadata_sha256=n.sha(metadata), protocol="btw42-common-dev-v1",
+                    gpus=settings["gpus"], runtime=runtime, evaluator=settings["evaluator_key"],
+                    signed_runtime=signed_runtime)
+        freeze_plan(folder, plan)
+        if n.freeze_control(child) != digest:
+            raise n.InvalidTrial("The registered control differs from the packaged solver")
+        # Rebuild the small summary on each invocation. Night.bench validates and
+        # resumes the digest-keyed evaluator trials, including a lone completed arm.
+        test = matched_development(n, worker, scratch, digest, R81_SHA, task)
+    candidate = test["candidate"]
+    result = dict(mode=plan["mode"], task=task, seed=1, parent=R81_SHA, candidate=digest,
+                  incumbent_recovery=test["incumbent"]["recovery"], candidate_recovery=candidate["recovery"],
+                  policy_delta_pp=100 * test["delta"], status=test["status"], trace_reason=candidate["eligibility_reason"],
+                  incumbent_calls=test["incumbent"]["calls"], candidate_calls=candidate["calls"],
+                  proposed=candidate["proposed"], proposal_scored=candidate["proposal_scored"],
+                  confirmed=candidate["confirmed"], proposal_sha256=candidate["proposal_sha256"],
+                  verified_scored_edit_sha256=candidate["verified_scored_edit_sha256"],
+                  final_edit_sha256=candidate["final_edit_sha256"], reserved=candidate["identity"]["reserved"])
+    out = folder / "report.json"
+    if out.is_file() and n.read(out) != result:
+        raise n.InvalidTrial("The saved report disagrees with the matched development records")
+    n.write(out, result)
+    worker.status("linear-head-control-complete", delta_pp=result["policy_delta_pp"], task=task)
+    print(out, flush=True)
+
+
+def dispatch(folder, linear_head_control):
+    path, report = folder / "plan.json", folder / "report.json"
+    mode = "linear-head-control" if linear_head_control else "native-author"
+    if path.is_file() and n.read(path).get("mode", "native-author") != mode:
+        raise n.InvalidTrial("This check name belongs to another mode")
+    if report.is_file() and not path.is_file():
+        raise n.InvalidTrial("Missing frozen plan for an existing report")
+    if linear_head_control:
+        run_linear_head(folder)
+    elif not report.is_file():
+        run(folder)
+    else:
+        print(report, flush=True)
+
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("name")
+    parser.add_argument("--linear-head-control", action="store_true",
+                        help="Evaluate frozen R81 and its published CPU-control feature on task-05 development")
     args=parser.parse_args()
     if not re.fullmatch(r"[a-z0-9-]+",args.name):
         parser.error("Use a lowercase test name")
@@ -87,5 +168,4 @@ if __name__=="__main__":
     folder.mkdir(mode=0o700,parents=True,exist_ok=True)
     with (folder/"check.lock").open("ab") as lock:
         fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
-        if not (folder/"report.json").is_file():
-            run(folder)
+        dispatch(folder, args.linear_head_control)

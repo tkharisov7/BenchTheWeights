@@ -67,6 +67,7 @@ def intake(n, folder, config):
             plan["specialist"] = dict(round=ids[1], focus=focus, mode="compatible-development")
         if native_author:
             plan["native_author"] = True
+            plan["independent_focus"] = native_research.independent_focus(wave,n.read(n.DEV_PANEL)["cases"])
             plan["specialist"] = dict(specialist_context.plan(wave),round=ids[1],mode="compatible-development")
         n.write(directory / "intake.json", plan)
         return directory, plan
@@ -80,7 +81,8 @@ def freeze(n, worker, directory, plan, signed_runtime, dev_runtime):
             raise n.InvalidTrial("Seven-domain cohort runtime changed after freeze")
         return frozen
     archives, errors, mechanisms = {}, {}, {}
-    prior = native_research.briefing(n,directory) if plan.get("native_author") else None
+    prior = (native_research.briefing(n,directory,include_screen_feedback="independent_focus" in plan)
+             if plan.get("native_author") else None)
     for slot, name in enumerate(plan["members"], 1):
         worker.ensure_time()
         f = n.STATE / name
@@ -143,7 +145,7 @@ def freeze(n, worker, directory, plan, signed_runtime, dev_runtime):
                     "event at the first actual search change with stage, calls_before, and runtime_callable. "
                     "Ranking changes and a different proposal actually being scored are separate events.")
         if plan.get("native_author"):
-            stage.update(native_research.assignment(slot,prior,plan["specialist"]))
+            stage.update(native_research.assignment(slot,prior,plan["specialist"],plan.get("independent_focus")))
             stage["parent_contract"] = (
                 "Return a feature module exposing main(fallback). The supervisor packages the exact parent; "
                 "spend no calls before an ordinary fallback. A charged probe must share the parent's episode "
@@ -293,7 +295,7 @@ def select(n, worker, directory, plan, frozen, panel):
                         consequential[name]=any(row["consequential_intervention"] for row in episodes.values())
                 valid[name] = score
             except FAILURES as exc:
-                errors[name] = dict(reason=str(exc), disposition="error")
+                errors[name] = dict(disposition="error", **n.failure_details(exc))
     ordinary = ({name: score for name,score in valid.items() if ordinary_eligible(score,consequential[name])}
                 if plan.get("intervention_policy") else valid)
     chosen = screen.shortlist(ordinary, mechanisms, mean_first=bool(plan.get("policy")))

@@ -6,7 +6,7 @@ import json
 from itertools import zip_longest
 from zipfile import ZipFile
 
-from btw42_edit_evidence import scored_edit_digests
+from btw42_edit_evidence import digest, scored_edit_digests
 
 from btw42_shared_build import R81_SHA, members as shared_members
 
@@ -105,6 +105,15 @@ def parent_comparison(record, trajectory, control):
     return parent.get("experiment_sha256"),match,match_requests,divergence
 
 
+def confirmed_proposal(reported, claimed, scored, final):
+    """A confirmation refers to the nominated edit only when its bytes survived to the verifier."""
+    if reported is False or (digest(claimed) and digest(final) and claimed != final):
+        return False
+    if reported is True and digest(claimed) and claimed == scored == final:
+        return True
+    return None
+
+
 def episode(identity, record, trajectory, event, *, control=None):
     summary={}
     first_report=None
@@ -177,7 +186,8 @@ def episode(identity, record, trajectory, event, *, control=None):
                 screening_decision=event.get("screening_decision",
                                              ("selected" if won else "rejected") if tested is True and type(won) is bool else None),
                 ranking_changed=ranking, different_proposal_scored=different,
-                confirmed=confirmed, proposal_sha256=event.get("proposal_sha256"),
+                confirmed=confirmed_proposal(confirmed,claim,verified,held["signed_patch_sha256"]),
+                proposal_sha256=claim,
                 final_edit_sha256=held["signed_patch_sha256"], claimed_patch_verified=attestation.get("matches"),
                 hypothesis_tested=tested, mechanism_outcome=outcome, first_intervention=first,
                 matches_parent_result=match,matches_parent_requests=match_requests,
