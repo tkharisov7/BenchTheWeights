@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**270 finalized rounds** through round 00276. 3 kept, 184 discarded, 83 runner errors.
+**272 finalized rounds** through round 00278. 3 kept, 186 discarded, 83 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -85,11 +85,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00268](rounds/00268.md) | +0.00 pp | untested (no proposal scored) |
 | [00271](rounds/00271.md) | +0.00 pp | untested (no proposal scored) |
 | [00274](rounds/00274.md) | +0.00 pp | unknown |
+| [00277](rounds/00277.md) | -2.24 pp | unknown |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00278](rounds/00278.md) | Repair a suspect linear fan-in column by clipping only its out-of-envelope coefficients to row-specific robust bounds. Fold the removed mean contribution into the consumer bias usi | +0.00 | — | — | — | discard at quick |
+| [00277](rounds/00277.md) | Keep one provisional attenuation of a diffuse FFN contraction column, then couple it to a bias correction. If the column changes by Δw and its mean on the first fit split is μ, set | +0.00 | — | — | — | discard at quick |
 | [00276](rounds/00276.md) | Extend only R81 Stage 2 diffuse-column repair with a single tail-clipping candidate. The recorded sparse-offset branch returned no proposal. A specific alternative is that a feed-f | +0.00 | — | — | — | discard at quick |
 | [00275](rounds/00275.md) | Subtract a replicated additive offset from a small set of input columns in one Linear, convolution, or Embedding weight tensor. Estimate the offsets independently on two halves of | +0.00 | — | — | — | discard at quick |
 | [00274](rounds/00274.md) | Localize a replicated activation excess to a specific affine fan-in path before changing any weights. Use the next width-compatible module&#x27;s input statistics to check whether the e | +0.00 | — | — | — | discard at quick |
