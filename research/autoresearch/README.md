@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**308 finalized rounds** through round 00314. 3 kept, 214 discarded, 91 runner errors.
+**309 finalized rounds** through round 00315. 3 kept, 215 discarded, 91 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -103,6 +103,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00315](rounds/00315.md) | Extend only R81 Stage 2. Instead of applying a scalar landmark to a whole tensor, use split-fit input channel variances to locate a small set of output rows with excess gain, then | +0.00 | — | — | — | discard at quick |
 | [00314](rounds/00314.md) | Treat isolated extreme weight entries as erasures and reconstruct them by gappy projection. A small orthogonal basis comes from unflagged rows of the same received tensor. The surv | +0.00 | — | — | — | discard at quick |
 | [00313](rounds/00313.md) | Keep one provisional BatchNorm sign repair based on the dominant sign of ordinary-magnitude gains in the same layer. Do not require it to improve the task score on its own. If two | +0.00 | — | — | — | discard at quick |
 | [00312](rounds/00312.md) | Extend only R81 Stage 2’s standalone multiplicative repair with one scalar-support attenuation trial. Stage 2 can exit before scoring when the static floor fails or the block alloc | +0.00 | — | — | — | discard at quick |
