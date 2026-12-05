@@ -290,7 +290,7 @@ def author(launch, folder, parent_archive, parent_sha256, round_name, assignment
             text = prompt_for(work/"solver.pyz",round_name,assignment,evidence,feature)
             info["prompt_sha256"] = sha256(text.encode()).hexdigest()
             prompt.write_text(text)
-            env = {key: os.environ[key] for key in ("HOME","PATH","LANG","LC_ALL","XDG_CONFIG_HOME","XDG_RUNTIME_DIR",
+            env = {key: os.environ[key] for key in ("HOME","PATH","LANG","LC_ALL","TMPDIR","XDG_CONFIG_HOME","XDG_RUNTIME_DIR",
                                                       "CODEX_HOME","CODEX_API_KEY","OPENAI_API_KEY","SSL_CERT_FILE",
                                                       "SSL_CERT_DIR","HTTP_PROXY","HTTPS_PROXY","NO_PROXY") if key in os.environ}
             env.setdefault("HOME",str(ACCOUNT))
