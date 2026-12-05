@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**299 finalized rounds** through round 00305. 3 kept, 208 discarded, 88 runner errors.
+**300 finalized rounds** through round 00306. 3 kept, 209 discarded, 88 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -100,6 +100,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00306](rounds/00306.md) | Extend only R81 Stage 2&#x27;s residual localization with one bias-only repair direction. Use two original-model reads of the input to a repeated feed-forward closing projection. If one | +0.00 | — | — | — | discard at quick |
 | [00305](rounds/00305.md) | Winsorize sparse coefficient spikes that are extreme relative to both their row and their column. Each selected coefficient is clipped to the more permissive of the two six-MAD bou | +0.00 | — | — | — | discard at quick |
 | [00304](rounds/00304.md) | Stage a sparse weight repair in memory by clipping isolated coefficient spikes to a robust row-and-column envelope. Keep that provisional repair without a standalone score gate. Th | +0.00 | — | — | — | discard at quick |
 | [00303](rounds/00303.md) | Extend only R81 Stage 2&#x27;s standalone residual gain repair with one row-group proposal. Reuse its module discovery and two fit-half input-moment reads. Instead of requiring a winnin | +0.00 | — | — | — | discard at quick |
