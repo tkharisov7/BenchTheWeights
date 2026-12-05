@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**305 finalized rounds** through round 00311. 3 kept, 211 discarded, 91 runner errors.
+**306 finalized rounds** through round 00312. 3 kept, 212 discarded, 91 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -102,6 +102,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00312](rounds/00312.md) | Extend only R81 Stage 2’s standalone multiplicative repair with one scalar-support attenuation trial. Stage 2 can exit before scoring when the static floor fails or the block alloc | +0.00 | — | — | — | discard at quick |
 | [00311](rounds/00311.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00310](rounds/00310.md) | Localize a residual-return projection that consumes an abnormal intermediate channel. Read the projection input and the residual inputs at the current and next blocks. Nominate one | +0.00 | — | — | — | discard at quick |
 | [00309](rounds/00309.md) | No frozen proposal | — | — | — | — | error at runner |
