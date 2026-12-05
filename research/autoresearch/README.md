@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**263 finalized rounds** through round 00269. 3 kept, 178 discarded, 82 runner errors.
+**264 finalized rounds** through round 00270. 3 kept, 179 discarded, 82 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -24,6 +24,7 @@ Mean-first incumbent [00188](rounds/00188.md). Solve-first signed champion [0018
 | 00213 | [00213](rounds/00213.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 8.33% | +0.89 | -2.20 |
 | 00227 | [00227](rounds/00227.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 8.49% | +1.05 | -2.05 |
 | 00236 | [00236](rounds/00236.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.54% | +3.10 | +0.00 |
+| 00270 | [00270](rounds/00270.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.54% | +3.10 | +0.00 |
 
 ## Wave 2 matched R81 reference
 
@@ -87,6 +88,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00270](rounds/00270.md) | Extend only R81 Stage 2 standalone allocation. Replay its lean, static localization and block allocator on the received weights. If that path leaves an isolated Linear weight spike | +0.00 | — | — | 10.54% | discard at full |
 | [00269](rounds/00269.md) | Nominate a sparse coefficient reconstruction, not another affine target ranking. Apply a fixed two-way Tukey median polish to received parameter tensors, with the first axis as row | +0.00 | — | — | — | discard at quick |
 | [00268](rounds/00268.md) | Keep one provisional affine weight repair based on an internal weight-range invariant. In a biased Linear layer, shrink up to eight coefficients in one row whose magnitudes are at | +0.00 | — | — | — | discard at quick |
 | [00267](rounds/00267.md) | No frozen proposal | — | — | — | — | error at runner |
