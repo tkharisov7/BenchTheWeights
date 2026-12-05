@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**312 finalized rounds** through round 00318. 3 kept, 217 discarded, 92 runner errors.
+**313 finalized rounds** through round 00319. 3 kept, 218 discarded, 92 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -99,11 +99,13 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00310](rounds/00310.md) | +0.00 pp | untested (no proposal scored) |
 | [00313](rounds/00313.md) | +0.00 pp | untested (no proposal scored) |
 | [00316](rounds/00316.md) | +0.00 pp | untested (no proposal scored) |
+| [00319](rounds/00319.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00319](rounds/00319.md) | Test whether one affine consumer is amplifying an abnormally large intermediate channel. SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models sh | +0.00 | — | — | — | discard at quick |
 | [00318](rounds/00318.md) | Extend only R81’s standalone Stage 2 localization with one sparse input-column repair. Reuse its target discovery, but check that a nonempty entry-level edit fits before buying dia | +0.00 | — | — | — | error at runner |
 | [00317](rounds/00317.md) | Sparse CUR inpainting for isolated coefficient corruption. Flatten a Linear or Conv kernel into output rows, normalize magnitudes by robust row and column scales, and identify isol | +0.00 | — | — | — | discard at quick |
 | [00316](rounds/00316.md) | Reserve three calls for additive weight repair when a local signed-gain repair stalls. The probe first checks, without a forward pass, whether any signed row gain can bring an anom | +0.00 | — | — | — | discard at quick |
