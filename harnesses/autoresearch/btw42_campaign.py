@@ -151,7 +151,8 @@ def freeze(n, worker, directory, plan, signed_runtime, dev_runtime):
                 "spend no calls before an ordinary fallback. A charged probe must share the parent's episode "
                 "and fixed cap, with no probed examples in the final confirmation. Emit intervention, proposal "
                 "and final-confirmation telemetry; unknown values stay null.")
-        if not (f / "study-plan.json").is_file():
+            stage = native_research.freeze_assignment(n, f, stage)
+        elif not (f / "study-plan.json").is_file():
             n.write(f / "study-plan.json", stage)
         record = f / "round.json"
         if not record.is_file():

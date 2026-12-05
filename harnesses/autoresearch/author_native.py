@@ -277,6 +277,8 @@ def author(launch, folder, parent_archive, parent_sha256, round_name, assignment
     receipt = out/"receipt.json"
     info = dict(engine="codex-exec", model=model, effort=effort, round=round_name, parent_sha256=parent_sha256,
                 skill_sha256=digest(SKILL), event_log=log.name)
+    if assignment.get("operator_guidance"):
+        info["operator_guidance_sha256"] = sha256(assignment["operator_guidance"].encode()).hexdigest()
     try:
         with TemporaryDirectory(prefix="btw-codex-author-") as storage:
             root = Path(storage)

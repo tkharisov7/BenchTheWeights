@@ -1,6 +1,7 @@
 """Exercise the native worker with a disposable capsule and a fake CLI."""
 
 from pathlib import Path
+from hashlib import sha256
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 from zipfile import ZipFile
@@ -47,6 +48,7 @@ def check():
                   "local_test":"exercise exact fallback","feature_source":"def main(fallback):\n    fallback()\n",
                   "compatible_cases":["task-30"],"max_calls":0}
         calls=[]
+        guidance="Preregister a quadratic refinement comparison."
 
         def fake(args, log, *, cwd, env, timeout, check, stdin):
             assert cwd not in calls
@@ -57,6 +59,7 @@ def check():
             assert not any("mcp_servers" in arg for arg in args)
             body=stdin.read()
             assert "public trace present" in body and "HIDDEN_METRIC" not in body and "Sealed score must" not in body
+            assert json.dumps({"operator_guidance":guidance})[1:-1] in body
             Path(args[args.index("--output-last-message")+1]).write_text(json.dumps(answer))
             events=[{"type":"thread.started","thread_id":"test-thread"},{"type":"turn.completed","usage":{}}]
             log.write_text("\n".join(map(json.dumps,events)))
@@ -64,7 +67,7 @@ def check():
 
         def run(launch):
             return author.author(launch,root/"round-00301",original,digest,"round-00301",
-                                 {"lane":"specialist","compatible_cases":["task-30"]},
+                                 {"lane":"specialist","compatible_cases":["task-30"],"operator_guidance":guidance},
                                  [{"observed_trace_event":"public trace present","signed":"HIDDEN_METRIC"}])
 
         with patch.object(author,"SOURCE_REPO",repo):
@@ -76,6 +79,7 @@ def check():
             assert first.proposal.read_bytes()==second.proposal.read_bytes()
             assert json.loads(second.receipt.read_text())["proposal"]["primary_source"]==primary
             assert json.loads(first.receipt.read_text())["parent_commit"]==commit
+            assert json.loads(first.receipt.read_text())["operator_guidance_sha256"]==sha256(guidance.encode()).hexdigest()
             import subprocess,sys
             output=subprocess.check_output([sys.executable,first.archive],text=True)
             assert output=="reference\n"

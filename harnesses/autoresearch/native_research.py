@@ -133,6 +133,20 @@ def author_evidence(prior, specialist):
     return rows
 
 
+def freeze_assignment(n, folder, stage):
+    path = folder / "study-plan.json"
+    with (n.STATE / "queue.lock").open("ab") as lock:
+        n.fcntl.flock(lock, n.fcntl.LOCK_EX)
+        if path.is_file():
+            return n.read(path)
+        selection = n.selected_conversation() or {}
+        guidance = selection.get("instructions", {}).get(folder.name)
+        if guidance:
+            stage = {**stage, "operator_guidance": guidance}
+        n.write(path, stage)
+        return stage
+
+
 def author_receipt(n,worker,folder,parent,stage,prior):
     from author_native import AuthorFailure, author
 

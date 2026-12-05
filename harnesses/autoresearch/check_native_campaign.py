@@ -57,6 +57,18 @@ with TemporaryDirectory() as tmp:
         assert (where/"routing-diagnosis.json").is_file() and "sealed-test-sentinel" not in str(packet)
         assert research.assignment(3,packet,plan["specialist"])["targets"] == ["task-31"]
         briefs = [research.assignment(i,packet,plan["specialist"],focus) for i in (1,2,3)]
+        selection = state/"selected-conversation.json"
+        n.write(selection,dict(first_round=current.name,instructions={}))
+        target = n.queue_hint("Preregister a quadratic refinement comparison.")
+        assert target == plan["members"][1]
+        guided = state/target
+        guided.mkdir()
+        frozen_brief = research.freeze_assignment(n, guided, briefs[1])
+        message = n.read(selection)["instructions"][target]
+        assert frozen_brief == {**briefs[1], "operator_guidance":message}
+        n.write(selection,dict(first_round=current.name,instructions={target:"different after restart"}))
+        assert research.freeze_assignment(n, guided, briefs[2]) == frozen_brief
+        assert research.freeze_assignment(n, current, briefs[0]) == briefs[0]
         assert briefs[2]["targets"] == [focus["task"]]
         assert (focus["family"] or focus["task"]) in briefs[2]["intervention"]
         assert len({b["lane"] for b in briefs})==3
@@ -73,7 +85,7 @@ with TemporaryDirectory() as tmp:
             assert f"science ({panel['science']}) +10.00 pp" in prior_screen["lesson"]
             assert all(marker not in str(evidence) for marker in ("sealed-test-sentinel","outside-screen-sentinel","ignored note body"))
         specialist = state/plan["specialist"]["round"]
-        specialist.mkdir()
+        specialist.mkdir(exist_ok=True)
         worker = SimpleNamespace()
         failed = dict(delta=0,candidate=dict(proposal_scored=False,confirmed=False))
         with patch.object(activation,"run",return_value=failed) as run:
