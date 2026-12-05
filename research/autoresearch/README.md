@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**273 finalized rounds** through round 00279. 3 kept, 187 discarded, 83 runner errors.
+**275 finalized rounds** through round 00281. 3 kept, 187 discarded, 85 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -91,6 +91,8 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00281](rounds/00281.md) | No frozen proposal | — | — | — | — | error at runner |
+| [00280](rounds/00280.md) | Reserve a bias-only FFN repair for a local column-contraction stall. On the first fit half, identify an unusually large column whose input is active and has a substantial mean. The | — | — | — | — | error at runner |
 | [00279](rounds/00279.md) | Extend only R81 Stage 2&#x27;s residual FFN contraction proposal stage. Test whether a channel rejected by a variance-based gate instead contributes a large, replicated mean offset. Sub | +0.00 | — | — | — | discard at quick |
 | [00278](rounds/00278.md) | Repair a suspect linear fan-in column by clipping only its out-of-envelope coefficients to row-specific robust bounds. Fold the removed mean contribution into the consumer bias usi | +0.00 | — | — | — | discard at quick |
 | [00277](rounds/00277.md) | Keep one provisional attenuation of a diffuse FFN contraction column, then couple it to a bias correction. If the column changes by Δw and its mean on the first fit split is μ, set | +0.00 | — | — | — | discard at quick |
