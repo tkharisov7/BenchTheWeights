@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**269 finalized rounds** through round 00275. 3 kept, 183 discarded, 83 runner errors.
+**270 finalized rounds** through round 00276. 3 kept, 184 discarded, 83 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -90,6 +90,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00276](rounds/00276.md) | Extend only R81 Stage 2 diffuse-column repair with a single tail-clipping candidate. The recorded sparse-offset branch returned no proposal. A specific alternative is that a feed-f | +0.00 | — | — | — | discard at quick |
 | [00275](rounds/00275.md) | Subtract a replicated additive offset from a small set of input columns in one Linear, convolution, or Embedding weight tensor. Estimate the offsets independently on two halves of | +0.00 | — | — | — | discard at quick |
 | [00274](rounds/00274.md) | Localize a replicated activation excess to a specific affine fan-in path before changing any weights. Use the next width-compatible module&#x27;s input statistics to check whether the e | +0.00 | — | — | — | discard at quick |
 | [00273](rounds/00273.md) | Extend only R81 Stage 2 localization with one input-column attenuation on an existing Stage 2 Linear target. An isolated-spike detector can miss a column whose excess weight energy | +0.00 | — | — | — | discard at quick |
