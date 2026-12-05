@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**282 finalized rounds** through round 00288. 3 kept, 193 discarded, 86 runner errors.
+**284 finalized rounds** through round 00290. 3 kept, 195 discarded, 86 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -88,11 +88,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00277](rounds/00277.md) | -2.24 pp | unknown |
 | [00283](rounds/00283.md) | +0.00 pp | untested (no proposal scored) |
 | [00286](rounds/00286.md) | -2.24 pp | unknown |
+| [00289](rounds/00289.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00290](rounds/00290.md) | Repair isolated weight impulses by replacing individual coefficients with a signed two-way median estimate from the received projection. This is a different edit from joint FFN con | +0.00 | — | — | — | discard at quick |
+| [00289](rounds/00289.md) | Reserve three nonfinal calls for a second local repair family if the first cannot nominate an edit. The first family looks for a rare, replicated DC offset at an FFN output and cha | +0.00 | — | — | — | discard at quick |
 | [00288](rounds/00288.md) | Extend only R81’s measured standalone Stage 2 FFN repair. Test whether a centered contraction that cannot fit as a dense edit can reach screening as a sparse one. Use two original- | +0.00 | — | — | — | discard at quick |
 | [00287](rounds/00287.md) | Remove a suspected additive stripe from the weights of one linear projection. For a small minority of rows with unusually large signed means, subtract each row’s mean excess over t | +0.00 | — | — | — | discard at quick |
 | [00286](rounds/00286.md) | Retain one provisional half-shrink of an FFN contraction column based on a replicated input-variance outlier, without asking whether the shrink helps on its own. Couple it to a bia | +0.00 | — | — | — | discard at quick |
