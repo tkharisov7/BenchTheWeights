@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**288 finalized rounds** through round 00294. 3 kept, 198 discarded, 87 runner errors.
+**290 finalized rounds** through round 00296. 3 kept, 199 discarded, 88 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -91,11 +91,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00286](rounds/00286.md) | -2.24 pp | unknown |
 | [00289](rounds/00289.md) | +0.00 pp | untested (no proposal scored) |
 | [00292](rounds/00292.md) | +0.00 pp | untested (no proposal scored) |
+| [00295](rounds/00295.md) | -2.24 pp | unknown |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00296](rounds/00296.md) | No frozen proposal | — | — | — | — | error at runner |
+| [00295](rounds/00295.md) | Keep one provisional feed-forward repair on the strength of an internal invariant. Halve the contracting weights on selected high-energy rows of one anomalous input column, then of | +0.00 | — | — | — | discard at quick |
 | [00294](rounds/00294.md) | Extend only R81 Stage 2’s leverage-column support allocation. Use two fit reads to locate a replicated high-leverage input column in an R81-discovered contracting linear projection | +0.00 | — | — | 10.53% | discard at full |
 | [00293](rounds/00293.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00292](rounds/00292.md) | Treat the FFN down-projection as the consumer of a potentially abnormal intermediate, not as a tensor that must be replaced wholesale. On two disjoint fit halves, look for the same | +0.00 | — | — | — | discard at quick |
