@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**304 finalized rounds** through round 00310. 3 kept, 211 discarded, 90 runner errors.
+**305 finalized rounds** through round 00311. 3 kept, 211 discarded, 91 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -102,6 +102,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00311](rounds/00311.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00310](rounds/00310.md) | Localize a residual-return projection that consumes an abnormal intermediate channel. Read the projection input and the residual inputs at the current and next blocks. Nominate one | +0.00 | — | — | — | discard at quick |
 | [00309](rounds/00309.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00308](rounds/00308.md) | Screen one symmetric two-row demixing edit in a feed-forward weight matrix. If two rows carry unusually strong, diffuse copies of each other, subtract a signed fraction of each row | — | — | — | — | error at runner |
