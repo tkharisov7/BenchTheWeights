@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**294 finalized rounds** through round 00300. 3 kept, 203 discarded, 88 runner errors.
+**296 finalized rounds** through round 00302. 3 kept, 205 discarded, 88 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -93,11 +93,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00292](rounds/00292.md) | +0.00 pp | untested (no proposal scored) |
 | [00295](rounds/00295.md) | -2.24 pp | unknown |
 | [00298](rounds/00298.md) | +0.00 pp | untested (no proposal scored) |
+| [00301](rounds/00301.md) | +0.00 pp | unknown |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00302](rounds/00302.md) | Replace spike-driven contributions in one bias-free or biased linear projection with a two-coordinate compensated edit. For up to 16 output rows, zero the coefficient on a replicat | +0.00 | — | — | — | discard at quick |
+| [00301](rounds/00301.md) | Repair the consumer, not the producer. Find an input coordinate with unusually high variance on two disjoint fit halves. At each candidate consumer, use low-exposure output rows to | +0.00 | — | — | — | discard at quick |
 | [00300](rounds/00300.md) | Extend R81 Stage 2&#x27;s standalone static block allocation with one row-energy projection. When a Linear input column dominates across two disjoint sets of output rows, bound each aff | +0.00 | — | — | — | discard at quick |
 | [00299](rounds/00299.md) | Replace the magnitude distribution of one abnormally broad input column in a single biased affine layer. Normalize by each output row&#x27;s typical weight magnitude, map the suspect co | +0.00 | — | — | — | discard at quick |
 | [00298](rounds/00298.md) | Reserve three calls for bias recentering after a local coefficient-tail repair stalls. The recorded diagnosis found replicated leverage but no feasible tail, and two other branches | +0.00 | — | — | — | discard at quick |
