@@ -43,4 +43,16 @@ The production validator raised `AuthorFailure` with this exact message.
 The proposal needs a primary research source URL
 ```
 
-At the time of R311, the validator required a bare HTTPS URL without whitespace. The current validator extracts the single URL from the uploaded citation. The regression requires the annotated citation and the bare URL to produce identical validated proposals. The accompanying native-author checks cover ambiguous citations containing two URLs. [Public R311 round record](../../research/autoresearch/rounds/00311.md)
+At the time of R311, the validator required a bare HTTPS URL without whitespace. The current validator extracts the single URL from the uploaded citation. The regression verifies the canonical URL and preserves the author’s explanation in the proposal and receipt. The accompanying native-author checks cover ambiguous citations containing two URLs. [Public R311 round record](../../research/autoresearch/rounds/00311.md)
+
+## Matched Hebbian checks after the repairs, 5 December 2026
+
+Each pair used seed 1, a common reserved development split and a 49-call ceiling. The R308 child changed the failing sampler in the frozen candidate. The linear-head child ran from the frozen CPU-control feature against the same R81 parent.
+
+| Candidate | Task | R81 recovery | Candidate recovery | Calls (R81 / candidate) |
+|---|---|---:|---:|---:|
+| Repaired R308 | task-21 | 0.0000% | 0.0000% | 49 / 49 |
+| Repaired R308 | task-31 | 0.0000% | 0.0000% | 48 / 49 |
+| Linear-head repair | task-05 | 29.5323% | 29.5323% | 48 / 48 |
+
+The evaluator authenticated the R308 proposal at its charged forward pass on both tasks. Both proposals lost during search or final confirmation. The task-05 feature abstained because its two development subsets did not agree on an improving swap. All three paired recovery deltas were zero. The signed 42-task reference for these debugging runs is R81 at 10.5362% mean recovery and 2/84 solved trials.

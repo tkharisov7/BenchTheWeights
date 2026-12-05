@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-from author_native import SCHEMA_TEXT, validate_proposal
+from author_native import AuthorFailure, SCHEMA_TEXT, validate_proposal
 
 R311_PRIMARY_SOURCE = (
     "https://arxiv.org/abs/0805.4471 — Candès and Recht, Exact Matrix Completion via Convex Optimization. "
@@ -97,11 +97,21 @@ def check_r311():
         proposal = Path(tmp) / "proposal.json"
         proposal.write_text(json.dumps(data), encoding="utf-8")
         validated = validate_proposal(proposal, {})
+        assert validated.pop("primary_source_note") == R311_PRIMARY_SOURCE.split(" — ", 1)[1]
         data["primary_source"] = "https://arxiv.org/abs/0805.4471"
         assert validated == data
         proposal.write_text(json.dumps(data), encoding="utf-8")
         assert validate_proposal(proposal, {}) == validated
-        print("R311 annotated citation and bare URL produce the same validated proposal.")
+        for host in ("arxiv.org:bad", "arxiv.org:", "arxiv.org:99999", "user@arxiv.org"):
+            data["primary_source"] = R311_PRIMARY_SOURCE.replace("arxiv.org", host, 1)
+            proposal.write_text(json.dumps(data), encoding="utf-8")
+            try:
+                validate_proposal(proposal, {})
+            except AuthorFailure:
+                pass
+            else:
+                raise AssertionError(f"Accepted malformed source authority {host}")
+        print("R311 extracts the same URL as the bare citation, retains its explanatory note and rejects malformed URLs.")
 
 
 if __name__ == "__main__":

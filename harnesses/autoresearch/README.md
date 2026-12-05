@@ -38,6 +38,8 @@ On a prepared Hebbian evaluator, run the same frozen child against R81 on task-0
 python3 -B harnesses/autoresearch/check_native_live.py r81-linear-head-task05 --linear-head-control
 ```
 
+Add `--while-paused` to the linear-head command to run this bounded comparison with the campaign stopped. The worker checks the pause marker and acquires the same GPU lease.
+
 New native waves give authors the previous seven-task development results by mechanism and rotate the independent proposal across the seven domains. The intake records its development focus before the panel draw. Each domain cycles through all its tasks. A specialist earns a composition follow-up when the nominated edit matches both the scored and final patch on two development cases and the intact control passes.
 
 ## Operator setup
@@ -57,4 +59,6 @@ Set the paths for your installation before launching any worker.
 | `BTW_SANDBOX_BIN` | Installed solver isolation launcher. |
 | `BTW_PUBLISH_REMOTE` | Explicit Git remote for the optional report publisher. It is not needed for authoring or scoring. |
 
-Use the existing operator-provisioned baseline and wave plans. Keep the 0/4 GPU lease and the incumbent checks intact. The signed evaluator fingerprints its runtime, so verify a new installation before reusing any signed cache. The optional live check and pilot refuse to run on a paused campaign. They write isolated results, not production decisions.
+For a prepared evaluator, apply `harnesses/autoresearch/common-development-edit-evidence.patch` from its repository root. The patch records a digest of the active edit on each successful charged evaluation of edited weights. Validate it with the evaluator Python environment and `check_development_edit_evidence.py /path/to/evaluator/baselines/zo/evaluation/run_common.py`. Use the resulting development runtime fingerprint for both comparison arms. Earlier logs only support attribution when their terminal edit can be independently verified.
+
+Use the existing operator-provisioned baseline and wave plans. Keep the 0/4 GPU lease and the incumbent checks intact. The signed evaluator fingerprints its runtime, so verify a new installation before reusing any signed cache. The live author and controller pilot require an active campaign. The bounded linear-head check supports explicit paused operation and writes an isolated report.

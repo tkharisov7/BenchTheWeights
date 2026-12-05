@@ -48,8 +48,8 @@ def make_plan(proposals, seconds, smoke=False):
     parent = n.archive_path(BASELINE)
     if saved["comparator"] != BASELINE or n.sha(parent) != BASELINE:
         raise ValueError("The frozen R81 source changed")
-    runtime = n.read(wave / "frozen.json")["dev_runtime"]
     signed_runtime = n.read(wave / "frozen.json")["signed_runtime"]
+    runtime = evaluator_key(n, signed_runtime)
     task_meta = n.EVALUATOR / "cache/hf-tasks" / n.REVISION
     tasks = tuple(saved["panel"].values())
     return dict(schema=2, shinka=SHINKA, smoke=smoke, parent=BASELINE, comparator=BASELINE,
@@ -57,7 +57,7 @@ def make_plan(proposals, seconds, smoke=False):
                 panel=saved["panel"], screen_plan_sha256=n.sha(wave / "screen-plan.json"), seed=1, cap=49,
                 metadata={t: n.sha(task_meta / t / "task.json") for t in tasks}, revision=n.REVISION,
                 fresh=[list(spec) for spec in FRESH],
-                runtime=runtime, signed_runtime=signed_runtime, evaluator=evaluator_key(n, signed_runtime),
+                runtime=runtime, signed_runtime=signed_runtime, evaluator=runtime,
                 fresh_evaluator={name: n.sha(n.TRANSFER.with_name(name)) for name in
                                  ("transfer_specialist.py", "fresh_panel_specialist.py")})
 

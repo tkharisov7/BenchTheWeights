@@ -13,7 +13,7 @@ from native_workflow import capsule_commit, git
 def check_source_citations():
     url = "https://arxiv.org/abs/1512.00809v2"
     for citation in (url, f" <{url}> ", f"[paper]({url})", f"Paper title ({url})",
-                     f"Paper title, {url}", "arXiv:1512.00809v2"):
+                     f"Paper title, {url}", f"Paper title, {url}. The candidate adapts this result.", "arXiv:1512.00809v2"):
         assert author.primary_source_url(citation) == url
     assert author.primary_source_url("doi:10.1000/example(1)") == "https://doi.org/10.1000/example(1)"
     for citation in ("local notebook", "relative/paper", "http://example.com/paper",

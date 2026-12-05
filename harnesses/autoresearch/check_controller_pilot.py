@@ -31,6 +31,15 @@ def frozen_plan(root):
             patch.object(n, "archive_path", return_value=source):
         plan = pilot.make_plan(2, 30, smoke=True)
         pilot.preflight(plan)
+        assert plan["runtime"] == plan["evaluator"] != "development"
+        (evaluator / "run_common.py").write_text("# new evaluator version\n")
+        assert pilot.make_plan(2, 30, smoke=True)["runtime"] != plan["runtime"]
+        try:
+            pilot.preflight(plan)
+        except ValueError as exc:
+            assert "changed after freeze" in str(exc)
+        else:
+            raise AssertionError("Pilot reused a cache after the scoped development evaluator changed")
         (state / "stop").touch()
         live = pilot.make_plan(1, 30)
         try:

@@ -40,6 +40,8 @@ DEV_FIELDS = {"round", "task", "mechanism", "outcome", "mechanism_outcome", "rep
               "decision", "archetype", "family", "compatible_case", "intact", "tested", "paired_gain_pp", "lesson"}
 TOOL_ITEMS = {"command_execution", "file_change", "mcp_tool_call", "web_search", "dynamic_tool_call", "collab_tool_call"}
 MAX_SOURCE = 120_000
+ANNOTATED_SOURCE = re.compile(r"(https://\S+)\s+[—–-]\s+(\S.*)", re.I)
+SENTENCE_SOURCE = re.compile(r".+?,\s+(https://[^\s<>]+?)\.\s+\S.*", re.I)
 R81_SOURCE = ("https://github.com/tkharisov7/BenchTheWeights/blob/"
               "e4e77eaf63882f07e8ed3c6e1e799ddb9a5139fc/research/autoresearch/"
               "checkpoints/00081/source/round_00081_symps_zo.py")
@@ -183,13 +185,16 @@ def primary_source_url(citation):
             value = markdown[1]
         elif value.startswith("<") and value.endswith(">"):
             value = value[1:-1]
-        elif annotated := re.fullmatch(r"(https://\S+)\s+[—–-]\s+\S.*", value, re.I):
+        elif annotated := ANNOTATED_SOURCE.fullmatch(value):
             value = annotated[1]
+        elif sentence := SENTENCE_SOURCE.fullmatch(value):
+            value = sentence[1]
         elif reference := re.fullmatch(r".+?\s+(?:\((https://\S+)\)|(https://\S+))", value, re.I):
             value = reference[1] or reference[2]
     try:
         source = urlparse(value)
         if (source.scheme == "https" and source.hostname and source.username is None
+                and source.port != 0 and not source.netloc.endswith(":")
                 and not re.search(r'[\s<>\x00-\x1f\x7f\\"]', value)
                 and len(re.findall(r"https?://", citation, re.I)) <= 1):
             return "https://" + value[len("https://"):]
@@ -211,7 +216,12 @@ def validate_proposal(path, assignment):
             raise AuthorFailure(f"Invalid proposal field {key}")
     if (assignment.get("require_trace") or assignment.get("lane")=="specialist") and not data["observed_trace_event"].strip():
         raise AuthorFailure("A specialist must cite an observed trace event")
-    data["primary_source"] = primary_source_url(data["primary_source"])
+    citation = data["primary_source"].strip()
+    data["primary_source"] = primary_source_url(citation)
+    if annotated := ANNOTATED_SOURCE.fullmatch(citation):
+        data["primary_source_note"] = annotated[2]
+    elif SENTENCE_SOURCE.fullmatch(citation):
+        data["primary_source_note"] = citation
     if type(data["max_calls"]) is not int or not 0<=data["max_calls"]<=49:
         raise AuthorFailure("The proposal exceeds the common 49-call budget")
     if data["compatible_cases"] != assignment.get("compatible_cases",[]):

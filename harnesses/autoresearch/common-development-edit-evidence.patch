@@ -1,0 +1,30 @@
+--- a/baselines/zo/evaluation/run_common.py
++++ b/baselines/zo/evaluation/run_common.py
+@@ -88,6 +88,17 @@
+     return digest.hexdigest()
+
+
++class DevelopmentBackend(Backend):
++    def log(self, row):
++        # Backend.handle holds its lock through this call, so no later save/drop can
++        # change the bytes associated with this charged evaluation.
++        if row.get("command") == "forward" and row["ok"] and row["usage"]["edited_params"]:
++            request = row["request"]["request"]
++            if request.get("type") == "evaluate" and request.get("model", "edited") in ("edited", "both"):
++                row["active_edit_sha256"] = signed_patch_digest(self.engine.delta())
++        super().log(row)
++
++
+ def task34_development_split(source, visible):
+     data = torch.load(source, map_location="cpu", weights_only=True)
+     n = len(data["labels"])
+@@ -344,7 +355,8 @@
+             (splits / "dev.pt").symlink_to(folder / "dev.pt")
+         episode_path = scratch / "episode.json"
+         episode_path.write_text(json.dumps(episode))
+-        backend = Backend(episode_path, scratch / "export")
++        backend_type = DevelopmentBackend if args.common_development else Backend
++        backend = backend_type(episode_path, scratch / "export")
+
+         experiment_hash = run_solver(backend, scratch / "solver-work", args.out, args.seed, args.method, args.solver_archive)
+         backend.export(final=True)

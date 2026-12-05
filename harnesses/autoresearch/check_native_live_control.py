@@ -63,6 +63,11 @@ def check(parent):
               patch.object(live, "author", side_effect=AssertionError("unexpected Codex invocation"))):
             (root / "stop").touch()
             rejected(lambda:live.dispatch(folder,True), "Resume the campaign")
+            rejected(lambda:live.dispatch(folder,False,True), "requires --linear-head-control")
+            rejected(lambda:live.dispatch(folder,True,True), "inactive campaign")
+            with patch.object(n, "service_active", return_value=False):
+                live.dispatch(folder,True,True)
+            assert (root / "stop").is_file() and generated == [R81_SHA,n.read(folder/"plan.json")["candidate"]]
             (root / "stop").unlink()
             live.dispatch(folder,True)
             plan, report = n.read(folder / "plan.json"), n.read(folder / "report.json")
