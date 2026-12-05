@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**276 finalized rounds** through round 00282. 3 kept, 188 discarded, 85 runner errors.
+**278 finalized rounds** through round 00284. 3 kept, 190 discarded, 85 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -86,11 +86,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00271](rounds/00271.md) | +0.00 pp | untested (no proposal scored) |
 | [00274](rounds/00274.md) | +0.00 pp | unknown |
 | [00277](rounds/00277.md) | -2.24 pp | unknown |
+| [00283](rounds/00283.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00284](rounds/00284.md) | Winsorize individual FFN down-projection weights whose magnitudes are abnormal in both their row and column and whose centered activation-weighted contributions dominate the same o | -0.91 | — | — | — | discard at quick |
+| [00283](rounds/00283.md) | Localize a persistent FFN residual offset to the next block&#x27;s query projection, then halve one input column of that projection. Measure the residual step directly at architecture-m | +0.00 | — | — | — | discard at quick |
 | [00282](rounds/00282.md) | Extend the Stage 2 FFN mean-offset repair to biasless down-projections. The recorded no-biased-projection branch could not express its correction as a bias edit. For one FFN input | +0.00 | — | — | — | discard at quick |
 | [00281](rounds/00281.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00280](rounds/00280.md) | Reserve a bias-only FFN repair for a local column-contraction stall. On the first fit half, identify an unusually large column whose input is active and has a substantial mean. The | — | — | — | — | error at runner |
