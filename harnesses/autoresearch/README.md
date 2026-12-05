@@ -22,12 +22,20 @@ python3 -m pytest -q tests/test_codex_launcher.py
 
 Run the packaged R81 wrapper against a mock oracle with `python3 -B harnesses/autoresearch/check_btw42_shared_episode.py research/autoresearch/checkpoints/00081/solver.pyz`. This check uses NumPy and the frozen archive.
 
+Run `python3 -B harnesses/autoresearch/check_native_live_control.py` to exercise the task-05 launcher and its restart checks with a simulated evaluator and the frozen R81 archive.
+
 Run `python3 -B harnesses/autoresearch/check_live_failure_fixtures.py` with NumPy to verify the [sanitized R308 and R311 regressions](live-failure-repros.md). The fixture reproduces the original list-indexing exception, checks the packager on the failing source and two corrected variants, and checks the exact rejected citation against its canonical URL.
 
 With the CPU runtime and test dependencies installed, the following check runs frozen R81 and a linear-head repair through the public backend, forward CLI and verifier. The fixture supplies a synthetic classification task with swapped output rows and a paired intact network. The probe selects its proposal using development examples. The test measures both solver seeds on held-out examples and keeps its results outside the campaign ledger.
 
 ```sh
 PYTHONPATH=src python -m pytest -q -s tests/check_autoresearch_positive_control.py
+```
+
+On a prepared Hebbian evaluator, run the same frozen child against R81 on task-05 (ResNet-18/CIFAR-10) with the command below. It uses seed 1, the common reserved development examples, the campaign GPU lease and a shared limit of 49 calls per solver. The isolated report records both recoveries, call counts and whether the nominated edit was scored and retained. Reuse the check name to resume.
+
+```sh
+python3 -B harnesses/autoresearch/check_native_live.py r81-linear-head-task05 --linear-head-control
 ```
 
 New native waves give authors the previous seven-task development results by mechanism and rotate the independent proposal across the seven domains. The intake records its development focus before the panel draw. Each domain cycles through all its tasks. A specialist earns a composition follow-up when the nominated edit matches both the scored and final patch on two development cases and the intact control passes.
