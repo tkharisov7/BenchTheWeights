@@ -19,10 +19,18 @@ with TemporaryDirectory() as tmp:
     previous.mkdir(parents=True)
     old = {"wave":13,"members":["round-00252"]}
     n.write(previous/"intake.json",old)
-    n.write(previous/"shortlist.json",{"finalist":None})
+    panel = {domain: tasks[0] for domain, tasks in campaign.screen.DOMAIN_TASKS.items()}
+    n.write(previous/"screen-plan.json",{"panel":panel})
+    n.write(previous/"shortlist.json",{"finalist":None,"eligible":["round-00252"],
+            "interventions":{"round-00252":{"untested":7}}})
     prior = state/"round-00252"
     prior.mkdir()
-    n.write(prior/"behavior.json",{"task-05":{"proposal_scored":False,"eligibility_reason":"unsupported_architecture"}})
+    n.write(prior/"behavior.json",{"task-05":{"proposal_scored":False,"eligibility_reason":"unsupported_architecture"},
+                                  "task-42":{"proposal_scored":True,"eligibility_reason":"outside-screen-sentinel"}})
+    before = dict.fromkeys(panel.values(), 0.)
+    quick = campaign.screen.paired_screen(panel,before,{**before,panel["science"]:.1})
+    n.write(prior/"quick.json",quick)
+    (prior/"proposal.md").write_text("# Downstream-centering proposal\nignored note body\n")
     n.write(prior/"decision.json",{"disposition":"discard","full":{"sealed-test-sentinel":True}})
     for form,start in (("behavior-policy",9),("shortlist-policy",11),("r81-wave-policy",3),("native-author-policy",14)):
         n.write(state/f"{form}.json",{"first_wave":start})
@@ -33,16 +41,37 @@ with TemporaryDirectory() as tmp:
         where, plan = campaign.intake(n,current,{"first_wave":2,"recovery":[]})
         assert plan["wave"]==14 and plan["native_author"] and plan["intervention_policy"]
         assert plan["members"]==["round-00258","round-00259","round-00260"]
-        packet = research.briefing(n,where)
+        assert "independent_focus" not in old
+        focus = plan["independent_focus"]
+        cases = n.read(n.DEV_PANEL)["cases"]
+        cycle = [research.independent_focus(wave,cases) for wave in range(14,21)]
+        assert {row["domain"] for row in cycle} == set(campaign.screen.DOMAIN_TASKS)
+        assert all(cases.get(row["task"], {}).get("family") == row["family"] for row in cycle)
+        domains = campaign.screen.DOMAIN_TASKS
+        all_focus = {research.independent_focus(w, cases)["task"]
+                     for w in range(1, 1 + len(domains) * max(map(len, domains.values())))}
+        assert all_focus == {task for tasks in domains.values() for task in tasks}
+        assert campaign.intake(n,current,{"first_wave":2,"recovery":[]})[1]["independent_focus"] == focus
+        packet = research.briefing(n,where,include_screen_feedback=True)
         assert packet["routing_diagnosis"]["main_reasons"]=={"unsupported_architecture":1}
         assert (where/"routing-diagnosis.json").is_file() and "sealed-test-sentinel" not in str(packet)
-        briefs = [research.assignment(i,packet,plan["specialist"]) for i in (1,2,3)]
+        assert research.assignment(3,packet,plan["specialist"])["targets"] == ["task-31"]
+        briefs = [research.assignment(i,packet,plan["specialist"],focus) for i in (1,2,3)]
+        assert briefs[2]["targets"] == [focus["task"]]
+        assert (focus["family"] or focus["task"]) in briefs[2]["intervention"]
         assert len({b["lane"] for b in briefs})==3
         assert briefs[1]["require_trace"] and briefs[1]["compatible_cases"]==plan["specialist"]["cases"]
         assert "Diagnose" in briefs[0]["intervention"] and all(b["call_limit"]==49 for b in briefs)
         allowed = author_native.evidence_packet(research.author_evidence(packet,plan["specialist"]))
         assert {entry.get("stage") for entry in allowed} >= {"routing-diagnosis"}
         assert any(entry.get("observed_trace_event") for entry in allowed)
+        for lane_specialist in (plan["specialist"],None):
+            evidence = author_native.evidence_packet(research.author_evidence(packet,lane_specialist))
+            prior_screen, = [row for row in evidence if row.get("stage") == "seven-domain development"]
+            assert prior_screen["round"] == prior.name and prior_screen["hypothesis"] == "Downstream-centering proposal"
+            assert prior_screen["quick_delta_pp"] == 100 * quick["delta"] and prior_screen["outcome"] == "7 untested"
+            assert f"science ({panel['science']}) +10.00 pp" in prior_screen["lesson"]
+            assert all(marker not in str(evidence) for marker in ("sealed-test-sentinel","outside-screen-sentinel","ignored note body"))
         specialist = state/plan["specialist"]["round"]
         specialist.mkdir()
         worker = SimpleNamespace()
@@ -50,13 +79,29 @@ with TemporaryDirectory() as tmp:
         with patch.object(activation,"run",return_value=failed) as run:
             assert research.specialist_check(n,worker,specialist,"b"*64,"a"*64,plan["specialist"])==failed
             assert run.call_count==1 and not (specialist/"composition-evidence.json").is_file()
-        winner = dict(delta=.1,candidate=dict(proposal_scored=True,confirmed=True))
+        patch_hash = "c"*64
+        winner = dict(delta=.1,candidate=dict(proposal_scored=True,confirmed=True,proposal_sha256=patch_hash,
+                                              verified_scored_edit_sha256=patch_hash,final_edit_sha256=patch_hash))
+        stale = dict(winner, candidate=dict(winner["candidate"],final_edit_sha256="d"*64))
+        with patch.object(activation,"run",return_value=stale) as run:
+            research.specialist_check(n,worker,specialist,"b"*64,"a"*64,plan["specialist"])
+            assert run.call_count==1 and not (specialist/"composition-evidence.json").is_file()
         with (patch.object(activation,"run",return_value=winner) as run,
               patch.object(specialist_context,"intact_control",return_value={"passes":True}) as intact):
             research.specialist_check(n,worker,specialist,"b"*64,"a"*64,plan["specialist"])
             assert [call.args[-1] for call in run.call_args_list]==plan["specialist"]["cases"]
             intact.assert_called_once_with(n,worker,specialist,"b"*64,"a"*64,plan["specialist"])
             assert n.read(specialist/"composition-evidence.json")["reproducible_development_gain"]
+        # A previously retained pair is eligible for future authors only with the paired evidence.
+        composition = n.read(specialist/"composition-evidence.json")
+        n.write(prior/"composition-evidence.json", composition)
+        n.write(prior/"specialist-development.json", dict(winner,plan={"task":"task-05"},status="mechanism-tested"))
+        transfer = prior/"specialist-transfer"
+        transfer.mkdir()
+        n.write(transfer/"specialist-development.json", stale)
+        assert research.briefing(n,where)["retained_for_composition"] == []
+        n.write(transfer/"specialist-development.json", winner)
+        assert research.briefing(n,where)["retained_for_composition"] == [composition]
         for p in (state/"candidates",state/"research"):
             p.mkdir()
         design_worker = SimpleNamespace(acquire_lock=lambda _:None,wait_for_quota=lambda:None,

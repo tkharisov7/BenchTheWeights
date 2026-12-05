@@ -40,10 +40,15 @@ with TemporaryDirectory() as tmp:
     assert choice["finalist"] is None
     assert policy.pick_signed(policy.schedule(10,3),choice,{name:tie},{name:candidate},set(),"a"*64)==(name,"uniform valid rejection")
 
-    event.update(proposed=True,screened=True,proposal_sha256=other)
+    event.update(proposed=True,screened=True,proposal_sha256=other,confirmed=True)
     unrelated=behavior.episode({},base,probe/"killreal_trajectory.jsonl",event,control=control)
     assert unrelated["proposal_scored"] is None and unrelated["consequential_intervention"] is False
     (probe/"tool_log.jsonl").write_text(json.dumps(dict(paired,active_edit_sha256=other))+"\n")
     distinct=behavior.episode({},base,probe/"killreal_trajectory.jsonl",event,control=control)
     assert distinct["verified_scored_edit_sha256"]==other and distinct["consequential_intervention"] is True
+    assert distinct["hypothesis_tested"] is True and distinct["confirmed"] is False
+    saved = dict(base, development_holdout=dict(base["development_holdout"], signed_patch_sha256=other))
+    assert behavior.episode({},saved,probe/"killreal_trajectory.jsonl",event,control=control)["confirmed"] is True
+    (probe/"tool_log.jsonl").unlink()
+    assert behavior.episode({},saved,probe/"killreal_trajectory.jsonl",event,control=control)["confirmed"] is None
 print("Same nominee and unrelated comparisons are not eligible, distinct edits qualify, and scheduled rejection audits remain.")

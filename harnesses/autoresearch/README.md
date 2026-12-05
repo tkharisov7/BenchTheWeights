@@ -14,13 +14,21 @@ From the repository root, run the tests without a Codex account, model files or 
 for check in check_author_native.py check_native_campaign.py check_controller_pilot.py \
     check_btw42_activation.py check_btw42_behavior.py check_btw42_campaign.py \
     check_btw42_rotation.py check_btw42_screen.py check_btw42_wave.py check_fresh_admission.py \
-    check_intervention_gate.py check_specialist_context.py; do
+    check_intervention_gate.py check_specialist_context.py check_batch_completion.py; do
   python3 -B "harnesses/autoresearch/$check" || exit
 done
 python3 -m pytest -q tests/test_codex_launcher.py
 ```
 
-Run the exact packaged R81 wrapper against a mock oracle with `python3 -B harnesses/autoresearch/check_btw42_shared_episode.py /path/to/frozen-r81.pyz`. This check needs NumPy and the immutable R81 archive, but no GPU or task data.
+Run the packaged R81 wrapper against a mock oracle with `python3 -B harnesses/autoresearch/check_btw42_shared_episode.py research/autoresearch/checkpoints/00081/solver.pyz`. This check uses NumPy and the frozen archive.
+
+With the CPU runtime and test dependencies installed, the following check runs frozen R81 and a linear-head repair through the public backend, forward CLI and verifier. The fixture supplies a synthetic classification task with swapped output rows and a paired intact network. The probe selects its proposal using development examples. The test measures both solver seeds on held-out examples and keeps its results outside the campaign ledger.
+
+```sh
+PYTHONPATH=src python -m pytest -q -s tests/check_autoresearch_positive_control.py
+```
+
+New native waves give authors the previous seven-task development results by mechanism and rotate the independent proposal across the seven domains. The intake records its development focus before the panel draw. Each domain cycles through all its tasks. A specialist earns a composition follow-up when the nominated edit matches both the scored and final patch on two development cases and the intact control passes.
 
 ## Operator setup
 

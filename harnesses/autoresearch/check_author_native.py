@@ -10,7 +10,25 @@ import author_native as author
 from native_workflow import capsule_commit, git
 
 
+def check_source_citations():
+    url = "https://arxiv.org/abs/1512.00809v2"
+    for citation in (url, f" <{url}> ", f"[paper]({url})", f"Paper title ({url})",
+                     f"Paper title, {url}", "arXiv:1512.00809v2"):
+        assert author.primary_source_url(citation) == url
+    assert author.primary_source_url("doi:10.1000/example(1)") == "https://doi.org/10.1000/example(1)"
+    for citation in ("local notebook", "relative/paper", "http://example.com/paper",
+                     f"{url} https://example.com/paper", "https://user:pass@example.com/paper",
+                     "https://["):
+        try:
+            author.primary_source_url(citation)
+        except author.AuthorFailure:
+            pass
+        else:
+            raise AssertionError(f"Accepted ambiguous or invalid primary source {citation!r}")
+
+
 def check():
+    check_source_citations()
     with TemporaryDirectory() as directory:
         root=Path(directory)
         original, repo = root/"parent.pyz",root/"capsules.git"
@@ -48,8 +66,13 @@ def check():
                                  [{"observed_trace_event":"public trace present","signed":"HIDDEN_METRIC"}])
 
         with patch.object(author,"SOURCE_REPO",repo):
-            first, second = run(fake),run(fake)
+            first = run(fake)
+            primary = answer["primary_source"]
+            answer["primary_source"] = f"[original paper]({primary})"
+            second = run(fake)
             assert first.archive.read_bytes()==second.archive.read_bytes()
+            assert first.proposal.read_bytes()==second.proposal.read_bytes()
+            assert json.loads(second.receipt.read_text())["proposal"]["primary_source"]==primary
             assert json.loads(first.receipt.read_text())["parent_commit"]==commit
             import subprocess,sys
             output=subprocess.check_output([sys.executable,first.archive],text=True)
