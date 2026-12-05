@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**302 finalized rounds** through round 00308. 3 kept, 210 discarded, 89 runner errors.
+**303 finalized rounds** through round 00309. 3 kept, 210 discarded, 90 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -101,6 +101,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00309](rounds/00309.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00308](rounds/00308.md) | Screen one symmetric two-row demixing edit in a feed-forward weight matrix. If two rows carry unusually strong, diffuse copies of each other, subtract a signed fraction of each row | — | — | — | — | error at runner |
 | [00307](rounds/00307.md) | Reserve three calls for one cross-row FFN repair after a local row-gain diagnosis stalls. A victim row must lack a replicated extreme RMS gain on two coordinate folds, yet contain | +0.00 | — | — | — | discard at quick |
 | [00306](rounds/00306.md) | Extend only R81 Stage 2&#x27;s residual localization with one bias-only repair direction. Use two original-model reads of the input to a repeated feed-forward closing projection. If one | +0.00 | — | — | — | discard at quick |
