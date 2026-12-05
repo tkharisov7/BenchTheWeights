@@ -27,6 +27,11 @@ with TemporaryDirectory() as tmp:
     prior.mkdir()
     n.write(prior/"behavior.json",{"task-05":{"proposal_scored":False,"eligibility_reason":"unsupported_architecture"},
                                   "task-42":{"proposal_scored":True,"eligibility_reason":"outside-screen-sentinel"}})
+    target_path = prior/"specialist-development.json"
+    untested = dict(delta=0, plan={"task":"task-30"}, status="behavior-changed",
+                    candidate=dict(proposal_scored=False, eligibility_reason="no_common_direction_cancellation",
+                                   screening_decision="not_screened"))
+    n.write(target_path, untested)
     before = dict.fromkeys(panel.values(), 0.)
     quick = campaign.screen.paired_screen(panel,before,{**before,panel["science"]:.1})
     n.write(prior/"quick.json",quick)
@@ -77,6 +82,15 @@ with TemporaryDirectory() as tmp:
         allowed = author_native.evidence_packet(research.author_evidence(packet,plan["specialist"]))
         assert {entry.get("stage") for entry in allowed} >= {"routing-diagnosis"}
         assert any(entry.get("observed_trace_event") for entry in allowed)
+        targeted, = [row for row in allowed if row.get("stage") == "targeted specialist development"]
+        assert targeted["status"] == "behavior-changed" and targeted["proposal_scored"] is False
+        assert targeted["eligibility_reason"] == "no_common_direction_cancellation"
+        assert targeted["screening_decision"] == "not_screened"
+        n.write(target_path, {**untested, "candidate":{"proposal_scored":False,
+               "eligibility_reason":"sealed-test-sentinel", "screening_decision":"untrusted_tag"}})
+        unknown = author_native.evidence_packet(research.author_evidence(research.briefing(n,where), None))
+        assert "sealed-test-sentinel" not in str(unknown) and "untrusted_tag" not in str(unknown)
+        n.write(target_path, untested)
         for lane_specialist in (plan["specialist"],None):
             evidence = author_native.evidence_packet(research.author_evidence(packet,lane_specialist))
             prior_screen, = [row for row in evidence if row.get("stage") == "seven-domain development"]

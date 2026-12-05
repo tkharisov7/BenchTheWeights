@@ -16,6 +16,15 @@ LANES = (
 )
 TRACE = dict(source="https://arxiv.org/html/2611.37936v1#S5.F13", agent="GPT-6.2 Astra",
              event="Reconsidered the apparently faulty producer, localized the consuming stage, then verified its edit with an independent signal from the next block.")
+TARGET_REASONS = frozenset({
+    "unsupported_architecture", "insufficient_shared_calls", "insufficient_edit_budget",
+    "invalid_fit_partition", "no_opposed_linear_coefficients", "missing_first_interface",
+    "inactive_common_direction", "no_common_direction_cancellation", "provisional_contrast_not_supported",
+    "companion_not_representable", "rounded_pair_breaks_first_invariant",
+    "insufficient_calls_for_replication_and_screen", "frozen_pair_not_replicated", "probe_budget_stop",
+})
+TARGET_SCREENS = frozenset({"selected", "lost", "rejected", "invalid", "not_screened", "budget_stop",
+                            "empty_or_out_of_budget"})
 
 
 def independent_focus(wave, development_cases):
@@ -81,7 +90,9 @@ def briefing(n, wave_dir, *, include_screen_feedback=False):
             candidate = episode["candidate"]
             scored += int(candidate.get("proposal_scored") is True and candidate.get("different_proposal_scored") is not False)
             recent.append(dict(source_round=name,dev_case=episode["plan"]["task"],delta=episode["delta"],
-                               status=episode["status"],proposal_scored=candidate.get("proposal_scored")))
+                               status=episode["status"],proposal_scored=candidate.get("proposal_scored"),
+                               eligibility_reason=candidate.get("eligibility_reason"),
+                               screening_decision=candidate.get("screening_decision")))
         if (composition:=folder/"composition-evidence.json").is_file() and check.is_file():
             evidence = n.read(composition)
             transfer = folder / "specialist-transfer/specialist-development.json"
@@ -118,8 +129,15 @@ def assignment(slot, prior, specialist, independent=None):
 
 
 def author_evidence(prior, specialist):
-    rows = [dict(round=item["source_round"],task=item["dev_case"],policy_delta_pp=100*item["delta"],
-                 status=item["status"],proposal_scored=item["proposal_scored"]) for item in prior["recent"]]
+    rows = []
+    for item in prior["recent"]:
+        row = dict(round=item["source_round"], task=item["dev_case"], policy_delta_pp=100*item["delta"],
+                   stage="targeted specialist development", status=item["status"], proposal_scored=item["proposal_scored"])
+        # Candidate-defined labels are not free text in an author brief.
+        for key, allowed in (("eligibility_reason", TARGET_REASONS), ("screening_decision", TARGET_SCREENS)):
+            if isinstance(value := item.get(key), str) and value in allowed:
+                row[key] = value
+        rows.append(row)
     if diagnostic:=prior["routing_diagnosis"]:
         rows.append(dict(stage="routing-diagnosis",lesson=diagnostic["action"],
                          reason=", ".join(f"{key} ({count})" for key,count in diagnostic["main_reasons"].items())))

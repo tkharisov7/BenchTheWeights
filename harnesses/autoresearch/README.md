@@ -14,7 +14,7 @@ From the repository root, run the tests without a Codex account, model files or 
 for check in check_author_native.py check_native_campaign.py check_controller_pilot.py \
     check_btw42_activation.py check_btw42_behavior.py check_btw42_campaign.py \
     check_btw42_rotation.py check_btw42_screen.py check_btw42_wave.py check_fresh_admission.py \
-    check_intervention_gate.py check_specialist_context.py check_batch_completion.py; do
+    check_intervention_gate.py check_specialist_context.py check_batch_completion.py check_publish_retry.py; do
   python3 -B "harnesses/autoresearch/$check" || exit
 done
 python3 -m pytest -q tests/test_codex_launcher.py
@@ -66,6 +66,8 @@ The frozen development child was `8dc4c8dd04dd1201379d5dd22e37a75c20cacba94f86c8
 
 Both EnCodec edits passed final confirmation. Damaged DeBERTa rejected both edits. The low-budget case produced identical charged requests, final edit, confirmation and score. On intact DeBERTa, both arms retained 89.0625% native accuracy with zero edited parameters (36 versus 40 calls). No solve changed. These results closed the diagnostic without a signed submission. The operator queued the measured losses with the guidance for R320.
 
+The version 2 diagnostic (`quadratic_candidate.py --version 2`) nominates the highest-scoring point that clears R81’s uncertainty guard at the final screen-call count. The default version reproduces the original pilot archive. The regression and the four historical outcomes are documented in the [debugging notes](live-failure-repros.md#quadratic-screen-winner).
+
 ## Operator setup
 
 The supervisor is intended for a **prepared isolated evaluator**, not a fresh checkout by itself. The evaluator, fetched weights and data, signed cache, capsule history, machine-local service units, credentials and run state are not distributed here. The legacy MCP authoring deployment is not bundled. Keep the evaluator and signed scorer separate from the author worktree. Do not overwrite a running installation with this checkout.
@@ -81,6 +83,7 @@ Set the paths for your installation before launching any worker.
 | `BTW_CUDA_ENV` | Trusted Python environment used by the evaluator. |
 | `BTW_CODEX_BIN` | Installed Codex CLI. |
 | `BTW_SANDBOX_BIN` | Installed solver isolation launcher. |
+| `BTW_EVAL_TMPDIR` | Private evaluator scratch on a filesystem with room for activations. Defaults to `~/.cache/btw-eval`. Choose a short path for the oracle socket. |
 | `BTW_PUBLISH_REMOTE` | Explicit Git remote for the optional report publisher. It is not needed for authoring or scoring. |
 
 For a prepared evaluator, apply `harnesses/autoresearch/common-development-edit-evidence.patch` from its repository root. The patch records a digest of the active edit on each successful charged evaluation of edited weights. Validate it with the evaluator Python environment and `check_development_edit_evidence.py /path/to/evaluator/baselines/zo/evaluation/run_common.py`. Use the resulting development runtime fingerprint for both comparison arms. Earlier logs only support attribution when their terminal edit can be independently verified.

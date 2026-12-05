@@ -1,6 +1,7 @@
 """Exercise batch completion and public error diagnostics without evaluator data."""
 
 import json
+import os
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -45,6 +46,24 @@ def check(target, results):
 
 with TemporaryDirectory() as tmp:
     root = Path(tmp)
+    scratch = root / "private"
+    with patch.dict(os.environ, BTW_EVAL_TMPDIR=str(scratch)):
+        assert n.eval_env()["TMPDIR"] == str(scratch) and scratch.stat().st_mode & 0o777 == 0o700
+        scratch.chmod(0o755)
+        try:
+            n.eval_env()
+        except n.InvalidTrial as exc:
+            assert "private directory" in str(exc)
+        else:
+            raise AssertionError("Evaluator accepted shared scratch")
+    for task, reason in (("task-14", "OSError: Not enough free space to write 134217728 bytes"),
+                         ("task-31", "OSError: [Errno 28] No space left on device")):
+        trial = root / f"{task}-s1-moment"
+        trial.mkdir()
+        (trial / "solver_output.txt").write_text("JSONDecodeError: Expecting value\n" + reason)
+        trial.with_suffix(".log").write_text("subprocess.CalledProcessError: non-zero exit 1")
+    nested = n.BatchFailure("common-development", 1, root / "batch.log", [("task-14", 1), ("task-31", 1)])
+    assert all(row["error_class"] == "scratch-out-of-space" for row in nested.details["unverified"])
     failed = check(root / "missing", [(0, ["task-06"]), (0, [])])
     assert isinstance(failed, n.BatchFailure)
     entry = dict(disposition="error", **n.failure_details(failed))

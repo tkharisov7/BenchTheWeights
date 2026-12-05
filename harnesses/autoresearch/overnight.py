@@ -63,6 +63,19 @@ class BatchFailure(InvalidTrial):
                          f"{len(pending)} unverified trial(s). Inspect {log.name}")
         self.details = dict(stage=stage, exit_code=exit_code,
                             unverified=[{"task": task, "seed": seed} for task, seed in pending])
+        for item in self.details["unverified"]:
+            trial = log.parent / f"{item['task']}-s{item['seed']}-moment"
+            for source in (trial / "solver_output.txt", trial.with_suffix(".log")):
+                try:
+                    with source.open("rb") as stream:
+                        stream.seek(max(0, os.fstat(stream.fileno()).st_size - 8192))
+                        tail = stream.read(8192)
+                except OSError:
+                    continue
+                if (b"[Errno 28] No space left on device" in tail
+                        or b"OSError: Not enough free space to write " in tail):
+                    item["error_class"] = "scratch-out-of-space"
+                    break
 
 
 def failure_details(exc):
@@ -272,7 +285,14 @@ def family_means(cases, values, families):
 
 
 def eval_env():
-    env = tool_env(Path("/tmp"))
+    scratch = Path(os.environ.get("BTW_EVAL_TMPDIR", ACCOUNT / ".cache/btw-eval")).expanduser().absolute()
+    scratch.mkdir(mode=0o700, parents=True, exist_ok=True)
+    info = scratch.lstat()
+    if not stat.S_ISDIR(info.st_mode) or info.st_uid != os.getuid() or info.st_mode & 0o077:
+        raise InvalidTrial("BTW_EVAL_TMPDIR must be a private directory owned by the evaluator account")
+    if len(os.fsencode(scratch / "btw-research-12345678/oracle.sock")) >= 108:
+        raise InvalidTrial("BTW_EVAL_TMPDIR path is too long for the oracle Unix socket")
+    env = tool_env(scratch)
     env.update(PYTHONPATH=str(EVALUATOR / "src"), BTW_CACHE=str(EVALUATOR / "cache"),
                HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", HF_DATASETS_OFFLINE="1", BTW_THREADS="2")
     return env

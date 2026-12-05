@@ -10,7 +10,7 @@ import numpy as np
 
 from btw42_behavior import contract, verify_parent
 from btw42_shared_build import R81_SHA
-from quadratic_candidate import NAME, build
+from quadratic_candidate import GUARDED_NAME, NAME, build
 
 
 class Episode:
@@ -21,6 +21,7 @@ class Episode:
     def __init__(self, passes):
         self.passes = passes
         self.calls, self.events = [], []
+        self.leader, self.best, self.best_se = {}, (0.,), 0.
 
     def install(self, edits):
         self.edits = edits
@@ -79,6 +80,7 @@ def exercise(feature, r81):
     assert feature.ranked_axes(composed, False) == [0, composed.core_idx]
     assert feature.ranked_axes(composed, True) == [0]
     flat = FlatEpisode(36)
+    flat.leader, flat.best = base_edits, (0.25,)
     composed_opts = {**opts, "f_init": 0.25}
     unchanged = feature.main(lambda: r81._low_dof_eb_nws_search(flat, composed, **composed_opts))
     assert r81.edits_digest(unchanged["edits"]) == r81.edits_digest(base_edits)
@@ -93,22 +95,76 @@ def exercise(feature, r81):
         assert actual["gain"] == expected["gain"] and actual["stats"] == expected["stats"]
 
 
+def guard_regression(v1, v2):
+    class TwelveScores(Episode):
+        def call(self, request, ids, *, reserve):
+            result, data = super().call(request, ids, reserve=reserve)
+            index = len(self.calls) - 1
+            if index < 7:
+                result["paired"]["difference_edited_minus_original"] *= 0.01
+            else:
+                # The middle edit additionally passes at n=1 but fails at the actual n=12.
+                gain, se = [(0.14, 0.06), (0.19965, 0.12), (0.198, 0.08),
+                            (0.18717, 0.00010), (0.175, 0.00010)][index - 7]
+                result["paired"] = {"difference_edited_minus_original": gain, "standard_error": se}
+            return result, data
+
+    r81 = v2.r81
+    orig = {str(i): np.ones(1, dtype=np.float32) for i in (1, 2)}
+    blocks = [r81.IndexBlock(k, (1,), np.array([0]), k, "internal") for k in orig]
+    adapter = r81.NWSElasticAdapter(blocks, orig, 20)
+    traces = []
+    for feature in (v1, v2):
+        ep = TwelveScores(36)
+        result = feature.main(lambda: r81._low_dof_eb_nws_search(
+            ep, adapter, seed=1, confirm_reserve=1, f_init=0., se_init=0.))
+        traces.append((ep, result))
+    (old, raw), (new, selected) = traces
+    assert old.calls == new.calls and old.passes == new.passes == 48
+    assert (raw["gain"], raw["se"]) == (0.19965, 0.12)
+    assert (selected["gain"], selected["se"]) == (0.18717, 0.00010)
+    expected_edits = adapter.to_edits(np.array(new.calls[10][1:]))
+    assert r81.edits_digest(selected["edits"]) == r81.edits_digest(expected_edits)
+    fields = dict(has_parent=False, is_composed=False)
+    assert r81.screening_guard_accepts(0.198, 0.08, 0., 0., n_queries=1, **fields)
+    assert not r81.screening_guard_accepts(0.198, 0.08, 0., 0., n_queries=12, **fields)
+    assert not r81.screening_guard_accepts(raw["gain"], raw["se"], 0., 0., n_queries=12, **fields)
+    assert r81.screening_guard_accepts(selected["gain"], selected["se"], 0., 0., n_queries=12, **fields)
+    event = next(data for name, data in new.events if name == "quadratic_stage2_selection")
+    assert (event["n_queries"], event["raw_tag"], event["chosen_tag"]) == (12, "quad_line_1", "quad_line_3")
+    # Standalone Stage 2 can run while ep still holds a weak first-stage leader.
+    weak = TwelveScores(36)
+    weak.leader = {"1": (np.array([0]), np.array([1.05], dtype=np.float32))}
+    weak.best, weak.best_se = (0.185,), 0.13
+    abstained = v2.main(lambda: r81._low_dof_eb_nws_search(
+        weak, adapter, seed=1, confirm_reserve=1, f_init=0., se_init=0.))
+    assert weak.calls == new.calls and not abstained["edits"]
+    assert next(e for n, e in weak.events if n == "quadratic_stage2_selection")["chosen_tag"] is None
+
+
 def main():
     root = Path(__file__).resolve().parents[2]
     parent = root / "research/autoresearch/checkpoints/00081/solver.pyz"
     with TemporaryDirectory() as work:
-        archive = Path(work) / "candidate.pyz"
         other = Path(work) / "second.pyz"
-        assert build(parent, archive) == build(parent, other)
-        modules = contract(R81_SHA, NAME)
-        verify_parent(parent, archive, *modules)
-        sys.path.insert(0, str(archive))
-        try:
-            feature = importlib.import_module(modules[1])
-            exercise(feature, feature.r81)
-        finally:
-            sys.path.remove(str(archive))
-    print("quadratic candidate archive, mixed curvature, charged calls, cache, and fallback parity passed")
+        features = []
+        for version, name in ((1, NAME), (2, GUARDED_NAME)):
+            archive = Path(work) / f"candidate-v{version}.pyz"
+            digest = build(parent, archive, version=version)
+            assert digest == build(parent, other, version=version)
+            if version == 1:
+                assert digest == "8dc4c8dd04dd1201379d5dd22e37a75c20cacba94f86c8ad300cacede9e57e7f"
+            modules = contract(R81_SHA, name)
+            verify_parent(parent, archive, *modules)
+            sys.path.insert(0, str(archive))
+            try:
+                feature = importlib.import_module(modules[1])
+                exercise(feature, feature.r81)
+                features.append(feature)
+            finally:
+                sys.path.remove(str(archive))
+        guard_regression(*features)
+    print("quadratic v1/v2 builds, curvature, calls, cache, fallback, and 12-score guard regression passed")
 
 
 if __name__ == "__main__":

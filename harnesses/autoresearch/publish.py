@@ -56,6 +56,9 @@ def completed():
             scores[stage] = score.get("parent", {}) if stage == "fresh" else score
         digest.update(path.parent.name.encode())
         digest.update(data)
+        manifest = path.with_name("candidate.json")
+        if manifest.is_file():
+            digest.update(manifest.read_bytes())
         digest.update(json.dumps(scores, sort_keys=True, allow_nan=False).encode())
         final.append((path.parent, entry, scores))
     for path in signed_reports.supplemental(runner):
@@ -145,6 +148,8 @@ def failure_summary(entry):
     summary = f"The **{stage}** evaluator exited with code {code} and left {len(labels)} unverified {noun}."
     if stage != "release" and labels:
         summary += " Affected development cases include " + ", ".join(labels) + "."
+        if any(trial.get("error_class") == "scratch-out-of-space" for trial in trials):
+            summary += " A development trial reported insufficient scratch space."
     return summary
 
 
@@ -162,7 +167,8 @@ def export_row(out, folder, entry, scores, previous):
         "finished_at": entry.get("finished", ""), "hypothesis": previous.get("hypothesis", title),
         "parent_archive_sha256": identifier(entry.get("parent_sha256"), 64),
         "candidate_archive_sha256": digest,
-        "local_capsule_commit": previous.get("local_capsule_commit") or identifier(meta.get("git_commit"), 40),
+        "local_capsule_commit": identifier(meta.get("git_commit"), 40) or (
+            previous.get("local_capsule_commit", "") if digest == previous.get("candidate_archive_sha256") else ""),
         "signed_recovery_pct": scalar(scores["full"].get("after")),
         "signed_delta_pp": scalar(scores["full"].get("delta")),
         "record": f"rounds/{number}.md",
@@ -177,12 +183,13 @@ def export_row(out, folder, entry, scores, previous):
                        f"Repair effect **{specialist[1]}**. It does not affect the representative score.") if specialist else ""
     failure_line = failure_summary(entry)
     if previous:
-        keys = ["status", "last_stage", "finished_at", *[k for k in row if k.endswith(("_pp", "_pct", "_wins"))]]
+        keys = ["status", "last_stage", "finished_at", "candidate_archive_sha256", "local_capsule_commit",
+                *[k for k in row if k.endswith(("_pp", "_pct", "_wins"))]]
         if all(row[k] == previous.get(k) for k in keys):
             path = out / row["record"]
             required_lines = [line for line in (specialist_line, failure_line) if line]
             existing = path.read_text() if required_lines and path.is_file() else ""
-            if all(line in existing for line in required_lines):
+            if path.is_file() and all(line in existing for line in required_lines):
                 return previous, ""
             row = previous
     body = [f"# Round {number} — {html.escape(title)}", "",
@@ -416,15 +423,24 @@ def main():
     with (runner.STATE / "github-sync.lock").open("ab") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         final, revision = completed()
-        if not args.prepare_only and STATUS.is_file() and runner.read(STATUS).get("revision") == revision:
-            print("GitHub already has the current finalized results.")
-            return
         if not REPO.exists():
             git("clone", "--single-branch", "--no-tags", "--branch", BRANCH, ORIGIN, REPO, cwd=runner.RUNNER)
-        if git("remote", "get-url", "origin") != ORIGIN or git("branch", "--show-current") != BRANCH or git("status", "--porcelain"):
+        if git("remote", "get-url", "origin") != ORIGIN or git("branch", "--show-current") != BRANCH:
+            raise ValueError("Expected the dedicated research publication checkout")
+        pages = [str(PUBLIC / "rounds" / (folder.name[6:] + ".md")) for folder, _, _ in final]
+        missing = git("ls-files", "--deleted", "--", PUBLIC / "rounds").splitlines()
+        if missing and set(missing) <= set(pages):
+            git("restore", "--worktree", "--", *missing)
+        if git("status", "--porcelain"):
             raise ValueError("Expected the dedicated, clean research publication checkout")
         git("fetch", "--no-tags", "origin", f"refs/heads/{BRANCH}")
         git("merge", "--ff-only", "FETCH_HEAD")
+        status = runner.read(STATUS) if STATUS.is_file() else {}
+        if (not args.prepare_only and status.get("revision") == revision
+                and status.get("commit") == git("rev-parse", "HEAD")
+                and all((REPO / page).is_file() for page in pages)):
+            print("GitHub already has the current finalized results.")
+            return
         baseline, _ = runner.preflight()
         preview = runner.STATE / "reports/github-progress-preview.png" if args.prepare_only else None
         try:
