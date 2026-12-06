@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**320 finalized rounds** through round 00326. 3 kept, 225 discarded, 92 runner errors.
+**321 finalized rounds** through round 00327. 3 kept, 226 discarded, 92 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -108,6 +108,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00327](rounds/00327.md) | Extend only the frozen R81 Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO stage’s sign-flip candidate family. R81 supplies the sign-flip landmark and two-fit localiz | +0.00 | — | — | — | discard at quick |
 | [00326](rounds/00326.md) | Suppress one recurring false-winner logit through a single weight in a verified terminal Linear. Long-tail learning via logit adjustment shows how a class-specific logit offset can | +0.00 | — | — | — | discard at quick |
 | [00325](rounds/00325.md) | Reserve the second repair family for a stall in the first family&#x27;s local replay. First try clipping one isolated coefficient in a received Linear row to the runner-up deviation fro | +0.00 | — | — | — | discard at quick |
 | [00324](rounds/00324.md) | Extend only R81’s standalone Stage 2 localization-to-screen step with one atomic Boost4 candidate. The frozen implementation’s Post-Selection-Stabilized Low-DOF NWS Parabolic + Lan | +0.00 | -0.07 | — | — | discard at development |
