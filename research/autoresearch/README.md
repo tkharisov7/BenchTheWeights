@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**347 finalized rounds** through round 00353. 3 kept, 251 discarded, 93 runner errors.
+**348 finalized rounds** through round 00354. 3 kept, 252 discarded, 93 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -117,6 +117,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00354](rounds/00354.md) | Extend only frozen R81’s BatchNorm moment-calibration stage with a standalone, one-coordinate bias-only proposal. R81’s sequential and early BN calibration proposals can change gai | +0.00 | — | — | — | discard at quick |
 | [00353](rounds/00353.md) | Clip excess temporal curvature in one output filter of the stride-two acoustic stem. Robust Speech Recognition via Large-Scale Weak Supervision describes Whisper’s two width-three | +0.00 | — | — | — | discard at quick |
 | [00352](rounds/00352.md) | Reserve one diagnostic call for terminal classifier demixing if a diagonal gain repair stalls. On Calibration of Modern Neural Networks distinguishes diagonal vector scaling from f | +0.00 | — | — | — | discard at quick |
 | [00351](rounds/00351.md) | Extend only the landmark step of frozen R81’s Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO stage. The pinned implementation measures discrete landmarks such as sig | +0.00 | -0.05 | — | — | discard at development |
