@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**335 finalized rounds** through round 00341. 3 kept, 239 discarded, 93 runner errors.
+**336 finalized rounds** through round 00342. 3 kept, 240 discarded, 93 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -112,6 +112,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00342](rounds/00342.md) | Extend one stage of frozen R81, “Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO.” The pinned implementation tests a discrete boost at a measured elastic axis. This p | +0.00 | +0.00 | — | — | discard at development |
 | [00341](rounds/00341.md) | Repair a possible coordinate swap between the visual and text projections of a CLIP-style classifier. Learning Transferable Visual Models From Natural Language Supervision shows ho | +0.00 | — | — | — | discard at quick |
 | [00340](rounds/00340.md) | Keep one provisional weight edit on a terminal classifier’s two-logit contrast, then test it with its analytically determined bias companion. “Weight Normalization: A Simple Repara | — | — | — | — | error at runner |
 | [00339](rounds/00339.md) | Extend one landmark in frozen R81 Stage 2, “Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO.” The pinned implementation tests a discrete sign flip along an eligible e | +0.00 | — | — | — | discard at quick |
