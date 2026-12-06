@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**341 finalized rounds** through round 00347. 3 kept, 245 discarded, 93 runner errors.
+**342 finalized rounds** through round 00348. 3 kept, 246 discarded, 93 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -115,6 +115,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00348](rounds/00348.md) | Extend only Phase 2c of frozen R81’s “Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO.” The implementation tests at most one coupled move after finding two significan | +0.00 | -0.05 | — | — | discard at development |
 | [00347](rounds/00347.md) | Reconstruct one anomalous learned absolute-position embedding row from the midpoint of its two immediate neighbors. An Image is Worth 16x16 Words: Transformers for Image Recognitio | +0.00 | — | — | — | discard at quick |
 | [00346](rounds/00346.md) | Test a two-coefficient gain transfer in a verified affine consumer. The frozen R81 implementation, “Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO,” supplies the ori | +0.00 | — | — | — | discard at quick |
 | [00345](rounds/00345.md) | Extend exactly one R81 stage, Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO, with a mean-preserving variant of its sign-flip landmark. The paper Layer Normalization | +0.00 | — | — | — | discard at quick |
