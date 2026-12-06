@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**336 finalized rounds** through round 00342. 3 kept, 240 discarded, 93 runner errors.
+**337 finalized rounds** through round 00343. 3 kept, 241 discarded, 93 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -107,11 +107,13 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00331](rounds/00331.md) | +0.00 pp | untested (no proposal scored) |
 | [00334](rounds/00334.md) | +0.00 pp | untested (no proposal scored) |
 | [00337](rounds/00337.md) | +0.00 pp | untested (no proposal scored) |
+| [00343](rounds/00343.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00343](rounds/00343.md) | Use a two-family cascade at a verified CLIP-style visual readout. Learning Transferable Visual Models From Natural Language Supervision supplies the normalized image–text scoring r | +0.00 | — | — | — | discard at quick |
 | [00342](rounds/00342.md) | Extend one stage of frozen R81, “Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO.” The pinned implementation tests a discrete boost at a measured elastic axis. This p | +0.00 | +0.00 | — | — | discard at development |
 | [00341](rounds/00341.md) | Repair a possible coordinate swap between the visual and text projections of a CLIP-style classifier. Learning Transferable Visual Models From Natural Language Supervision shows ho | +0.00 | — | — | — | discard at quick |
 | [00340](rounds/00340.md) | Keep one provisional weight edit on a terminal classifier’s two-logit contrast, then test it with its analytically determined bias companion. “Weight Normalization: A Simple Repara | — | — | — | — | error at runner |
