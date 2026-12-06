@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**327 finalized rounds** through round 00333. 3 kept, 232 discarded, 92 runner errors.
+**329 finalized rounds** through round 00335. 3 kept, 234 discarded, 92 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -105,11 +105,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00325](rounds/00325.md) | +0.00 pp | untested (no proposal scored) |
 | [00328](rounds/00328.md) | +0.00 pp | untested (no proposal scored) |
 | [00331](rounds/00331.md) | +0.00 pp | untested (no proposal scored) |
+| [00334](rounds/00334.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00335](rounds/00335.md) | Test whether one output row of a terminal dense Conv2d has its 3×3 stencil reflected along the wrong spatial axis. Fully Convolutional Networks for Semantic Segmentation motivated | +0.00 | — | — | — | discard at quick |
+| [00334](rounds/00334.md) | Reserve one fit read and one paired screen for a single-coordinate repair after a local row-gain family stalls. For a Linear or pointwise convolution row, solve the positive-gain f | +0.00 | — | — | — | discard at quick |
 | [00333](rounds/00333.md) | Extend only R81’s Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO stage with one additive landmark. The pinned implementation uses two fit halves for activation-based | +0.00 | — | — | — | discard at quick |
 | [00332](rounds/00332.md) | Repair one impulsive interior tap in a speech Conv1d filter by moving it halfway toward the mean of its two adjacent taps. The paper “wav2vec 2.0: A Framework for Self-Supervised L | +0.00 | — | — | — | discard at quick |
 | [00331](rounds/00331.md) | Keep a provisional FFN column attenuation in memory on the strength of an internal invariant, then nominate only the coupled repair. Attention Is All You Need describes the positio | +0.00 | — | — | — | discard at quick |
