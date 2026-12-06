@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**333 finalized rounds** through round 00339. 3 kept, 238 discarded, 92 runner errors.
+**335 finalized rounds** through round 00341. 3 kept, 239 discarded, 93 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -112,6 +112,8 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00341](rounds/00341.md) | Repair a possible coordinate swap between the visual and text projections of a CLIP-style classifier. Learning Transferable Visual Models From Natural Language Supervision shows ho | +0.00 | — | — | — | discard at quick |
+| [00340](rounds/00340.md) | Keep one provisional weight edit on a terminal classifier’s two-logit contrast, then test it with its analytically determined bias companion. “Weight Normalization: A Simple Repara | — | — | — | — | error at runner |
 | [00339](rounds/00339.md) | Extend one landmark in frozen R81 Stage 2, “Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO.” The pinned implementation tests a discrete sign flip along an eligible e | +0.00 | — | — | — | discard at quick |
 | [00338](rounds/00338.md) | Try one fixed color cross-talk correction in a TAESD-like decoder&#x27;s terminal RGB convolution. Richard Zhang, Phillip Isola, and Alexei A. Efros&#x27;s paper “Colorful Image Colorization | +0.00 | — | — | — | discard at quick |
 | [00337](rounds/00337.md) | Apply one central-difference correction to the consumer of an abnormal spatial signal. “Searching Central Difference Convolutional Networks for Face Anti-Spoofing” shows that subtr | +0.00 | +0.00 | — | — | discard at development |
