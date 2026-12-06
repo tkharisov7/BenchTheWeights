@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**317 finalized rounds** through round 00323. 3 kept, 222 discarded, 92 runner errors.
+**318 finalized rounds** through round 00324. 3 kept, 223 discarded, 92 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -107,6 +107,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00324](rounds/00324.md) | Extend only R81’s standalone Stage 2 localization-to-screen step with one atomic Boost4 candidate. The frozen implementation’s Post-Selection-Stabilized Low-DOF NWS Parabolic + Lan | +0.00 | -0.07 | — | — | discard at development |
 | [00323](rounds/00323.md) | Remove one anomalous query bias that makes an attention head favor the same key across otherwise different queries. Attention Is All You Need gives the scaled dot-product rule. In | +0.00 | — | — | — | discard at quick |
 | [00322](rounds/00322.md) | Stage one repair to an anomalous contrast channel in a Linear layer, then score only the coupled two-coefficient patch. SparseGPT: Massive Language Models Can Be Accurately Pruned | +0.00 | — | — | — | discard at quick |
 | [00321](rounds/00321.md) | Extend only frozen R81’s standalone Stage 2 localization with one discrete repair candidate. Git Re-Basin: Merging Models modulo Permutation Symmetries shows why adjacent layers mu | +0.00 | — | — | — | discard at quick |
