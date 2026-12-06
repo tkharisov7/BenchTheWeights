@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**337 finalized rounds** through round 00343. 3 kept, 241 discarded, 93 runner errors.
+**338 finalized rounds** through round 00344. 3 kept, 242 discarded, 93 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -27,6 +27,7 @@ Mean-first incumbent [00188](rounds/00188.md). Solve-first signed champion [0018
 | 00270 | [00270](rounds/00270.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.54% | +3.10 | +0.00 |
 | 00294 | [00294](rounds/00294.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.53% | +3.09 | -0.01 |
 | 00320 | [00320](rounds/00320.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.53% | +3.09 | -0.01 |
+| 00344 | [00344](rounds/00344.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.54% | +3.10 | +0.00 |
 
 ## Wave 2 matched R81 reference
 
@@ -113,6 +114,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00344](rounds/00344.md) | Test a mean-preserving repair for an isolated, high-leverage coefficient in a biased Linear layer. A Simple and Effective Pruning Approach for Large Language Models measures weight | +0.00 | — | — | 10.54% | discard at full |
 | [00343](rounds/00343.md) | Use a two-family cascade at a verified CLIP-style visual readout. Learning Transferable Visual Models From Natural Language Supervision supplies the normalized image–text scoring r | +0.00 | — | — | — | discard at quick |
 | [00342](rounds/00342.md) | Extend one stage of frozen R81, “Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO.” The pinned implementation tests a discrete boost at a measured elastic axis. This p | +0.00 | +0.00 | — | — | discard at development |
 | [00341](rounds/00341.md) | Repair a possible coordinate swap between the visual and text projections of a CLIP-style classifier. Learning Transferable Visual Models From Natural Language Supervision shows ho | +0.00 | — | — | — | discard at quick |
