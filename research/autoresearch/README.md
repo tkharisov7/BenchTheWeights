@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**339 finalized rounds** through round 00345. 3 kept, 243 discarded, 93 runner errors.
+**341 finalized rounds** through round 00347. 3 kept, 245 discarded, 93 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -109,11 +109,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00334](rounds/00334.md) | +0.00 pp | untested (no proposal scored) |
 | [00337](rounds/00337.md) | +0.00 pp | untested (no proposal scored) |
 | [00343](rounds/00343.md) | +0.00 pp | untested (no proposal scored) |
+| [00346](rounds/00346.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00347](rounds/00347.md) | Reconstruct one anomalous learned absolute-position embedding row from the midpoint of its two immediate neighbors. An Image is Worth 16x16 Words: Transformers for Image Recognitio | +0.00 | — | — | — | discard at quick |
+| [00346](rounds/00346.md) | Test a two-coefficient gain transfer in a verified affine consumer. The frozen R81 implementation, “Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO,” supplies the ori | +0.00 | — | — | — | discard at quick |
 | [00345](rounds/00345.md) | Extend exactly one R81 stage, Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO, with a mean-preserving variant of its sign-flip landmark. The paper Layer Normalization | +0.00 | — | — | — | discard at quick |
 | [00344](rounds/00344.md) | Test a mean-preserving repair for an isolated, high-leverage coefficient in a biased Linear layer. A Simple and Effective Pruning Approach for Large Language Models measures weight | +0.00 | — | — | 10.54% | discard at full |
 | [00343](rounds/00343.md) | Use a two-family cascade at a verified CLIP-style visual readout. Learning Transferable Visual Models From Natural Language Supervision supplies the normalized image–text scoring r | +0.00 | — | — | — | discard at quick |
