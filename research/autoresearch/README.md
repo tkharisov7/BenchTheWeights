@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**326 finalized rounds** through round 00332. 3 kept, 231 discarded, 92 runner errors.
+**327 finalized rounds** through round 00333. 3 kept, 232 discarded, 92 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -110,6 +110,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00333](rounds/00333.md) | Extend only R81’s Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO stage with one additive landmark. The pinned implementation uses two fit halves for activation-based | +0.00 | — | — | — | discard at quick |
 | [00332](rounds/00332.md) | Repair one impulsive interior tap in a speech Conv1d filter by moving it halfway toward the mean of its two adjacent taps. The paper “wav2vec 2.0: A Framework for Self-Supervised L | +0.00 | — | — | — | discard at quick |
 | [00331](rounds/00331.md) | Keep a provisional FFN column attenuation in memory on the strength of an internal invariant, then nominate only the coupled repair. Attention Is All You Need describes the positio | +0.00 | — | — | — | discard at quick |
 | [00330](rounds/00330.md) | Extend only frozen R81 Stage 2’s Boost4 landmark. The pinned implementation of Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO tries Boost4 after a positive direction | +0.00 | +0.00 | — | — | discard at development |
