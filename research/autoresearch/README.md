@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**342 finalized rounds** through round 00348. 3 kept, 246 discarded, 93 runner errors.
+**344 finalized rounds** through round 00350. 3 kept, 248 discarded, 93 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -110,11 +110,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00337](rounds/00337.md) | +0.00 pp | untested (no proposal scored) |
 | [00343](rounds/00343.md) | +0.00 pp | untested (no proposal scored) |
 | [00346](rounds/00346.md) | +0.00 pp | untested (no proposal scored) |
+| [00349](rounds/00349.md) | -2.24 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00350](rounds/00350.md) | Transpose two feature coefficients in one row of the terminal image classifier. Git Re-Basin: Merging Models modulo Permutation Symmetries uses coordinated permutations to reorder | +0.00 | — | — | — | discard at quick |
+| [00349](rounds/00349.md) | Keep one provisional affine-column repair if it restores the layer’s typical channel contribution on both fit halves without rotating the column’s output direction. Then test a cou | +0.00 | — | — | — | discard at quick |
 | [00348](rounds/00348.md) | Extend only Phase 2c of frozen R81’s “Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO.” The implementation tests at most one coupled move after finding two significan | +0.00 | -0.05 | — | — | discard at development |
 | [00347](rounds/00347.md) | Reconstruct one anomalous learned absolute-position embedding row from the midpoint of its two immediate neighbors. An Image is Worth 16x16 Words: Transformers for Image Recognitio | +0.00 | — | — | — | discard at quick |
 | [00346](rounds/00346.md) | Test a two-coefficient gain transfer in a verified affine consumer. The frozen R81 implementation, “Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO,” supplies the ori | +0.00 | — | — | — | discard at quick |
