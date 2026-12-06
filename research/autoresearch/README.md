@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**344 finalized rounds** through round 00350. 3 kept, 248 discarded, 93 runner errors.
+**345 finalized rounds** through round 00351. 3 kept, 249 discarded, 93 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -116,6 +116,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00351](rounds/00351.md) | Extend only the landmark step of frozen R81’s Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO stage. The pinned implementation measures discrete landmarks such as sig | +0.00 | -0.05 | — | — | discard at development |
 | [00350](rounds/00350.md) | Transpose two feature coefficients in one row of the terminal image classifier. Git Re-Basin: Merging Models modulo Permutation Symmetries uses coordinated permutations to reorder | +0.00 | — | — | — | discard at quick |
 | [00349](rounds/00349.md) | Keep one provisional affine-column repair if it restores the layer’s typical channel contribution on both fit halves without rotating the column’s output direction. Then test a cou | +0.00 | — | — | — | discard at quick |
 | [00348](rounds/00348.md) | Extend only Phase 2c of frozen R81’s “Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO.” The implementation tests at most one coupled move after finding two significan | +0.00 | -0.05 | — | — | discard at development |
