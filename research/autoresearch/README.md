@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**324 finalized rounds** through round 00330. 3 kept, 229 discarded, 92 runner errors.
+**326 finalized rounds** through round 00332. 3 kept, 231 discarded, 92 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -104,11 +104,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00322](rounds/00322.md) | +0.00 pp | untested (no proposal scored) |
 | [00325](rounds/00325.md) | +0.00 pp | untested (no proposal scored) |
 | [00328](rounds/00328.md) | +0.00 pp | untested (no proposal scored) |
+| [00331](rounds/00331.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00332](rounds/00332.md) | Repair one impulsive interior tap in a speech Conv1d filter by moving it halfway toward the mean of its two adjacent taps. The paper “wav2vec 2.0: A Framework for Self-Supervised L | +0.00 | — | — | — | discard at quick |
+| [00331](rounds/00331.md) | Keep a provisional FFN column attenuation in memory on the strength of an internal invariant, then nominate only the coupled repair. Attention Is All You Need describes the positio | +0.00 | — | — | — | discard at quick |
 | [00330](rounds/00330.md) | Extend only frozen R81 Stage 2’s Boost4 landmark. The pinned implementation of Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO tries Boost4 after a positive direction | +0.00 | +0.00 | — | — | discard at development |
 | [00329](rounds/00329.md) | Remove one anomalous spatial frequency from one received 3×3 convolution stencil. Spectral Representations for Convolutional Neural Networks motivates separating a filter into spat | +0.00 | — | — | — | discard at quick |
 | [00328](rounds/00328.md) | Follow the abnormal channel into a measured consumer and attenuate only that consumer’s input column, leaving the producer and its other consumers untouched. Batch Normalization: A | +0.00 | — | — | — | discard at quick |
