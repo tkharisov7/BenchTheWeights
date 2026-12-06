@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**329 finalized rounds** through round 00335. 3 kept, 234 discarded, 92 runner errors.
+**330 finalized rounds** through round 00336. 3 kept, 235 discarded, 92 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -111,6 +111,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00336](rounds/00336.md) | Extend only the landmark family in frozen R81 Stage 2, “Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO.” The implementation tests discrete axis landmarks such as Boo | +0.00 | — | — | — | discard at quick |
 | [00335](rounds/00335.md) | Test whether one output row of a terminal dense Conv2d has its 3×3 stencil reflected along the wrong spatial axis. Fully Convolutional Networks for Semantic Segmentation motivated | +0.00 | — | — | — | discard at quick |
 | [00334](rounds/00334.md) | Reserve one fit read and one paired screen for a single-coordinate repair after a local row-gain family stalls. For a Linear or pointwise convolution row, solve the positive-gain f | +0.00 | — | — | — | discard at quick |
 | [00333](rounds/00333.md) | Extend only R81’s Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO stage with one additive landmark. The pinned implementation uses two fit halves for activation-based | +0.00 | — | — | — | discard at quick |
