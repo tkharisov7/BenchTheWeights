@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**318 finalized rounds** through round 00324. 3 kept, 223 discarded, 92 runner errors.
+**320 finalized rounds** through round 00326. 3 kept, 225 discarded, 92 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -102,11 +102,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00316](rounds/00316.md) | +0.00 pp | untested (no proposal scored) |
 | [00319](rounds/00319.md) | +0.00 pp | tested (proposal scored) |
 | [00322](rounds/00322.md) | +0.00 pp | untested (no proposal scored) |
+| [00325](rounds/00325.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00326](rounds/00326.md) | Suppress one recurring false-winner logit through a single weight in a verified terminal Linear. Long-tail learning via logit adjustment shows how a class-specific logit offset can | +0.00 | — | — | — | discard at quick |
+| [00325](rounds/00325.md) | Reserve the second repair family for a stall in the first family&#x27;s local replay. First try clipping one isolated coefficient in a received Linear row to the runner-up deviation fro | +0.00 | — | — | — | discard at quick |
 | [00324](rounds/00324.md) | Extend only R81’s standalone Stage 2 localization-to-screen step with one atomic Boost4 candidate. The frozen implementation’s Post-Selection-Stabilized Low-DOF NWS Parabolic + Lan | +0.00 | -0.07 | — | — | discard at development |
 | [00323](rounds/00323.md) | Remove one anomalous query bias that makes an attention head favor the same key across otherwise different queries. Attention Is All You Need gives the scaled dot-product rule. In | +0.00 | — | — | — | discard at quick |
 | [00322](rounds/00322.md) | Stage one repair to an anomalous contrast channel in a Linear layer, then score only the coupled two-coefficient patch. SparseGPT: Massive Language Models Can Be Accurately Pruned | +0.00 | — | — | — | discard at quick |
