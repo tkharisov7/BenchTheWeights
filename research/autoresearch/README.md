@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**323 finalized rounds** through round 00329. 3 kept, 228 discarded, 92 runner errors.
+**324 finalized rounds** through round 00330. 3 kept, 229 discarded, 92 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -109,6 +109,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00330](rounds/00330.md) | Extend only frozen R81 Stage 2’s Boost4 landmark. The pinned implementation of Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO tries Boost4 after a positive direction | +0.00 | +0.00 | — | — | discard at development |
 | [00329](rounds/00329.md) | Remove one anomalous spatial frequency from one received 3×3 convolution stencil. Spectral Representations for Convolutional Neural Networks motivates separating a filter into spat | +0.00 | — | — | — | discard at quick |
 | [00328](rounds/00328.md) | Follow the abnormal channel into a measured consumer and attenuate only that consumer’s input column, leaving the producer and its other consumers untouched. Batch Normalization: A | +0.00 | — | — | — | discard at quick |
 | [00327](rounds/00327.md) | Extend only the frozen R81 Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO stage’s sign-flip candidate family. R81 supplies the sign-flip landmark and two-fit localiz | +0.00 | — | — | — | discard at quick |
