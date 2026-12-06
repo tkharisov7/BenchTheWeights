@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**321 finalized rounds** through round 00327. 3 kept, 226 discarded, 92 runner errors.
+**323 finalized rounds** through round 00329. 3 kept, 228 discarded, 92 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -103,11 +103,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00319](rounds/00319.md) | +0.00 pp | tested (proposal scored) |
 | [00322](rounds/00322.md) | +0.00 pp | untested (no proposal scored) |
 | [00325](rounds/00325.md) | +0.00 pp | untested (no proposal scored) |
+| [00328](rounds/00328.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00329](rounds/00329.md) | Remove one anomalous spatial frequency from one received 3×3 convolution stencil. Spectral Representations for Convolutional Neural Networks motivates separating a filter into spat | +0.00 | — | — | — | discard at quick |
+| [00328](rounds/00328.md) | Follow the abnormal channel into a measured consumer and attenuate only that consumer’s input column, leaving the producer and its other consumers untouched. Batch Normalization: A | +0.00 | — | — | — | discard at quick |
 | [00327](rounds/00327.md) | Extend only the frozen R81 Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO stage’s sign-flip candidate family. R81 supplies the sign-flip landmark and two-fit localiz | +0.00 | — | — | — | discard at quick |
 | [00326](rounds/00326.md) | Suppress one recurring false-winner logit through a single weight in a verified terminal Linear. Long-tail learning via logit adjustment shows how a class-specific logit offset can | +0.00 | — | — | — | discard at quick |
 | [00325](rounds/00325.md) | Reserve the second repair family for a stall in the first family&#x27;s local replay. First try clipping one isolated coefficient in a received Linear row to the runner-up deviation fro | +0.00 | — | — | — | discard at quick |
