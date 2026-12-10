@@ -1,0 +1,5 @@
+{
+  "meta": {"name": "BenchTheWeights Neon", "version": "1.0.0"},
+  "groups": {"include": ["system_read_linux_core"], "exclude": ["system_write_linux", "user_tools"]},
+  "linux": {"af_unix_mediation": "pathname"}
+}

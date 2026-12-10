@@ -1,0 +1,13 @@
+__pycache__/
+/overnight/
+/workspace/
+/evaluator/
+/runs/
+/github-publish/
+/mcp-venv/
+/.shinka-pilot-venv/
+/preflight.json
+/.env
+*.jsonl
+*.log
+*.pyz
