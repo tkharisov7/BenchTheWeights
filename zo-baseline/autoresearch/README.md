@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**365 finalized rounds** through round 00371. 3 kept, 267 discarded, 95 runner errors.
+**366 finalized rounds** through round 00372. 3 kept, 268 discarded, 95 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -122,6 +122,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00372](rounds/00372.md) | Directly extends one measured parent repair stage of frozen Round 00081 — Stage 2 symps_low_dof_refine in round_00081_symps_zo.py (pinned in primary_source) — into **Activation-Ver | +0.00 | -0.05 | — | — | discard at development |
 | [00371](rounds/00371.md) | Replication-verified Heavy-Tailed Spectral Outlier Subspace Repair for image classification (Linear and non-grouped Conv2d internal operators), informed by Martin &amp; Mahoney (JMLR 2 | +0.00 | — | — | — | discard at quick |
 | [00370](rounds/00370.md) | Grounded in BenchTheWeights Section 5.3 (&quot;Budgeted Proposal Diversity&quot;, https://arxiv.org/html/2611.37936v1#S5.SS3), whose trace analysis showed that failed recovery trajectories f | -1.90 | — | — | — | discard at quick |
 | [00369](rounds/00369.md) | Directly extends one measured parent repair stage of frozen Round 00081 — adaptive.structural_priors(ep) (invoked inside run_round_00081 in round_00081_symps_zo.py, pinned in prima | +0.00 | -0.07 | — | — | discard at development |
