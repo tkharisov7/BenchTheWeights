@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**357 finalized rounds** through round 00363. 3 kept, 261 discarded, 93 runner errors.
+**359 finalized rounds** through round 00365. 3 kept, 263 discarded, 93 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -115,11 +115,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00355](rounds/00355.md) | +0.00 pp | untested (no proposal scored) |
 | [00358](rounds/00358.md) | +0.00 pp | untested (no proposal scored) |
 | [00361](rounds/00361.md) | +0.00 pp | unknown |
+| [00364](rounds/00364.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00365](rounds/00365.md) | Exact Multi-Layer QK-OV Self-Attention Circuit Repair via Verified Nonlinear Encoder Replay, informed by Elhage et al. (2021), &quot;A Mathematical Framework for Transformer Circuits&quot; ( | +0.00 | — | — | — | discard at quick |
+| [00364](rounds/00364.md) | Consumer-localized sparse repair with next-block refinement, informed by the Section 5 Figure 13 individual trace of GPT-6.2 Astra in arXiv:2611.37936v1 (where, after paired checks | +0.00 | — | — | — | discard at quick |
 | [00363](rounds/00363.md) | Directly extends one measured parent repair stage of frozen Round 00081 (round_00081_symps_zo.py, &quot;Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO&quot;, informed by Kunin | +0.00 | -0.07 | — | — | discard at development |
 | [00362](rounds/00362.md) | Text-decomposed vision attention-head residual repair for Vision-Language dual encoders (TinyCLIP / CLIP ViTs), informed by Gandelsman, Efros, and Steinhardt (ICLR 2024), &quot;Interpre | +0.00 | — | — | — | discard at quick |
 | [00361](rounds/00361.md) | Motivated by the Section 5.3 trajectory-analysis trace (arXiv:2611.37936v1, budgeted-proposal-diversity) showing that in unsolved trials agents repeatedly edited implicated tensors | -17.08 | — | — | — | discard at quick |
