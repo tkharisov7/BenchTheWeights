@@ -1,0 +1,6 @@
+round	status_at_snapshot	candidate_archive_sha256	record	checkpoint
+00068	parked	2f180854b10697e3c0b8271994d9273c55691dab384a2fff258ea075f8009767	pending/00068.md	checkpoints/00068/solver.pyz
+00069	parked	263085708df0c6080f566807098675bcdad07a63a38f153f89791ecc2051d932	pending/00069.md	checkpoints/00069/solver.pyz
+00070	parked	38578c561410cf4de96c8e491f78450cba2b62fdbe33ae8a657ac9340f60feef	pending/00070.md	checkpoints/00070/solver.pyz
+00071	parked	a42e27997ab8cdb0b719e0726375504fadcb73fd927a72d4525e6ed6825c6b1c	pending/00071.md	checkpoints/00071/solver.pyz
+00072	parked	2c17649dbde2a78c2a26fed5e075ba434c8d3a1fc56068e6306d9bc8a103dcf9	pending/00072.md	checkpoints/00072/solver.pyz

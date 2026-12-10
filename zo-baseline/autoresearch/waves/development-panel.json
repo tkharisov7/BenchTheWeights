@@ -1,0 +1,72 @@
+{
+  "panel": "development-v1",
+  "split": "development",
+  "selection": "Retain the seven-task pilot and add architectures and metrics from the released preview to cover all seven domains.",
+  "cases": {
+    "task-03": {
+      "family": "ddpm",
+      "domain": "image generation"
+    },
+    "task-04": {
+      "family": "marian",
+      "domain": "language"
+    },
+    "task-05": {
+      "family": "resnet18",
+      "domain": "image classification"
+    },
+    "task-06": {
+      "family": "resnet18",
+      "domain": "image classification"
+    },
+    "task-08": {
+      "family": "mobilenetv3",
+      "domain": "image classification"
+    },
+    "task-10": {
+      "family": "gpt-neo",
+      "domain": "language"
+    },
+    "task-12": {
+      "family": "bert",
+      "domain": "language"
+    },
+    "task-14": {
+      "family": "segformer",
+      "domain": "dense prediction"
+    },
+    "task-15": {
+      "family": "taesd",
+      "domain": "image generation"
+    },
+    "task-19": {
+      "family": "whisper",
+      "domain": "speech and audio"
+    },
+    "task-20": {
+      "family": "encodec",
+      "domain": "speech and audio"
+    },
+    "task-21": {
+      "family": "tinyclip",
+      "domain": "vision and language"
+    },
+    "task-31": {
+      "family": "depth-anything-v2",
+      "domain": "dense prediction"
+    },
+    "task-35": {
+      "family": "chemberta",
+      "domain": "science"
+    },
+    "task-38": {
+      "family": "gpt-2",
+      "domain": "language"
+    }
+  },
+  "solver_seeds": [
+    1,
+    2
+  ],
+  "aggregation": "Compute native signed recovery for each matched case. Average solver seeds within cases, then cases within families, then families equally."
+}
