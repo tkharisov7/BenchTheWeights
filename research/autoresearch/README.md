@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**356 finalized rounds** through round 00362. 3 kept, 260 discarded, 93 runner errors.
+**357 finalized rounds** through round 00363. 3 kept, 261 discarded, 93 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -120,6 +120,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00363](rounds/00363.md) | Directly extends one measured parent repair stage of frozen Round 00081 (round_00081_symps_zo.py, &quot;Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO&quot;, informed by Kunin | +0.00 | -0.07 | — | — | discard at development |
 | [00362](rounds/00362.md) | Text-decomposed vision attention-head residual repair for Vision-Language dual encoders (TinyCLIP / CLIP ViTs), informed by Gandelsman, Efros, and Steinhardt (ICLR 2024), &quot;Interpre | +0.00 | — | — | — | discard at quick |
 | [00361](rounds/00361.md) | Motivated by the Section 5.3 trajectory-analysis trace (arXiv:2611.37936v1, budgeted-proposal-diversity) showing that in unsolved trials agents repeatedly edited implicated tensors | -17.08 | — | — | — | discard at quick |
 | [00360](rounds/00360.md) | Extend exactly one measured parent repair stage of frozen R81 (pinned in round_00081_symps_zo.py, where run_round_00081 builds priors = bn_moments(ep) + symmetries(ep) + structural | +0.00 | -0.05 | — | — | discard at development |
