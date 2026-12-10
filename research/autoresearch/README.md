@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**351 finalized rounds** through round 00357. 3 kept, 255 discarded, 93 runner errors.
+**353 finalized rounds** through round 00359. 3 kept, 257 discarded, 93 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -113,11 +113,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00349](rounds/00349.md) | -2.24 pp | untested (no proposal scored) |
 | [00352](rounds/00352.md) | +0.00 pp | untested (no proposal scored) |
 | [00355](rounds/00355.md) | +0.00 pp | untested (no proposal scored) |
+| [00358](rounds/00358.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00359](rounds/00359.md) | Repair a spatial reversal in one output filter of a timestep-conditioned denoiser. Denoising Diffusion Probabilistic Models uses squared error against a spatially aligned noise tar | +0.00 | — | — | — | discard at quick |
+| [00358](rounds/00358.md) | Keep one provisional weight repair off the task-score leaderboard until its bias companion is ready. Data-Free Quantization Through Weight Equalization and Bias Correction derives | +0.00 | — | — | — | discard at quick |
 | [00357](rounds/00357.md) | Extend frozen R81’s measured Residual Stage 2, titled Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO, with one standalone half-scale landmark. The pinned implementat | +0.00 | -0.07 | — | — | discard at development |
 | [00356](rounds/00356.md) | Remove an anomalous common-mode component from one input slice of one SegFormer decoder fusion filter. SegFormer: Simple and Efficient Design for Semantic Segmentation with Transfo | +0.00 | — | — | — | discard at quick |
 | [00355](rounds/00355.md) | Attenuate one input column of a verified downstream consumer and leave the producer untouched. SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Mod | +0.00 | — | — | — | discard at quick |
