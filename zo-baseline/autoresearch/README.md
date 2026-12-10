@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**366 finalized rounds** through round 00372. 3 kept, 268 discarded, 95 runner errors.
+**368 finalized rounds** through round 00374. 3 kept, 270 discarded, 95 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -117,11 +117,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00361](rounds/00361.md) | +0.00 pp | unknown |
 | [00364](rounds/00364.md) | +0.00 pp | tested (proposal scored) |
 | [00370](rounds/00370.md) | +0.00 pp | unknown |
+| [00373](rounds/00373.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00374](rounds/00374.md) | Weight-Norm-Aware Audio Codec Signal-Flow Diagnosis &amp; Closed-Form Reconstruction Repair, grounded in Défossez et al. (2022), &quot;High Fidelity Neural Audio Compression&quot; (TMLR 2023, ht | +0.00 | — | — | — | discard at quick |
+| [00373](rounds/00373.md) | Consumer-Localized Producer/Stage Repair inside frozen Round 00081&#x27;s shared episode (fallback.shared_episode(probe)), directly informed by the BenchTheWeights paper&#x27;s individual-tr | +0.00 | — | — | — | discard at quick |
 | [00372](rounds/00372.md) | Directly extends one measured parent repair stage of frozen Round 00081 — Stage 2 symps_low_dof_refine in round_00081_symps_zo.py (pinned in primary_source) — into **Activation-Ver | +0.00 | -0.05 | — | — | discard at development |
 | [00371](rounds/00371.md) | Replication-verified Heavy-Tailed Spectral Outlier Subspace Repair for image classification (Linear and non-grouped Conv2d internal operators), informed by Martin &amp; Mahoney (JMLR 2 | +0.00 | — | — | — | discard at quick |
 | [00370](rounds/00370.md) | Grounded in BenchTheWeights Section 5.3 (&quot;Budgeted Proposal Diversity&quot;, https://arxiv.org/html/2611.37936v1#S5.SS3), whose trace analysis showed that failed recovery trajectories f | -1.90 | — | — | — | discard at quick |
