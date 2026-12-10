@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**368 finalized rounds** through round 00374. 3 kept, 270 discarded, 95 runner errors.
+**369 finalized rounds** through round 00375. 3 kept, 271 discarded, 95 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -123,6 +123,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00375](rounds/00375.md) | Directly extends exactly one measured parent repair stage of frozen Round 00081 — adaptive.branch_gates in adaptive.py (invoked by run_round_00081 in round_00081_symps_zo.py, pinne | +0.00 | — | — | — | discard at quick |
 | [00374](rounds/00374.md) | Weight-Norm-Aware Audio Codec Signal-Flow Diagnosis &amp; Closed-Form Reconstruction Repair, grounded in Défossez et al. (2022), &quot;High Fidelity Neural Audio Compression&quot; (TMLR 2023, ht | +0.00 | — | — | — | discard at quick |
 | [00373](rounds/00373.md) | Consumer-Localized Producer/Stage Repair inside frozen Round 00081&#x27;s shared episode (fallback.shared_episode(probe)), directly informed by the BenchTheWeights paper&#x27;s individual-tr | +0.00 | — | — | — | discard at quick |
 | [00372](rounds/00372.md) | Directly extends one measured parent repair stage of frozen Round 00081 — Stage 2 symps_low_dof_refine in round_00081_symps_zo.py (pinned in primary_source) — into **Activation-Ver | +0.00 | -0.05 | — | — | discard at development |
