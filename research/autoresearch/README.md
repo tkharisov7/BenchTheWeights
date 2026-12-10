@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**354 finalized rounds** through round 00360. 3 kept, 258 discarded, 93 runner errors.
+**356 finalized rounds** through round 00362. 3 kept, 260 discarded, 93 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -114,11 +114,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00352](rounds/00352.md) | +0.00 pp | untested (no proposal scored) |
 | [00355](rounds/00355.md) | +0.00 pp | untested (no proposal scored) |
 | [00358](rounds/00358.md) | +0.00 pp | untested (no proposal scored) |
+| [00361](rounds/00361.md) | +0.00 pp | unknown |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00362](rounds/00362.md) | Text-decomposed vision attention-head residual repair for Vision-Language dual encoders (TinyCLIP / CLIP ViTs), informed by Gandelsman, Efros, and Steinhardt (ICLR 2024), &quot;Interpre | +0.00 | — | — | — | discard at quick |
+| [00361](rounds/00361.md) | Motivated by the Section 5.3 trajectory-analysis trace (arXiv:2611.37936v1, budgeted-proposal-diversity) showing that in unsolved trials agents repeatedly edited implicated tensors | -17.08 | — | — | — | discard at quick |
 | [00360](rounds/00360.md) | Extend exactly one measured parent repair stage of frozen R81 (pinned in round_00081_symps_zo.py, where run_round_00081 builds priors = bn_moments(ep) + symmetries(ep) + structural | +0.00 | -0.05 | — | — | discard at development |
 | [00359](rounds/00359.md) | Repair a spatial reversal in one output filter of a timestep-conditioned denoiser. Denoising Diffusion Probabilistic Models uses squared error against a spatially aligned noise tar | +0.00 | — | — | — | discard at quick |
 | [00358](rounds/00358.md) | Keep one provisional weight repair off the task-score leaderboard until its bias companion is ready. Data-Free Quantization Through Weight Equalization and Bias Correction derives | +0.00 | — | — | — | discard at quick |
