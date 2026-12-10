@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**360 finalized rounds** through round 00366. 3 kept, 264 discarded, 93 runner errors.
+**362 finalized rounds** through round 00368. 3 kept, 264 discarded, 95 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -121,6 +121,8 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00368](rounds/00368.md) | No frozen proposal | — | — | — | — | error at runner |
+| [00367](rounds/00367.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00366](rounds/00366.md) | Directly extends one measured parent repair stage of frozen Round 00081 (round_00081_symps_zo.py, which invokes adaptive.branch_gates(ep) in run_round_00081), informed by the froze | +0.00 | -0.10 | — | — | discard at development |
 | [00365](rounds/00365.md) | Exact Multi-Layer QK-OV Self-Attention Circuit Repair via Verified Nonlinear Encoder Replay, informed by Elhage et al. (2021), &quot;A Mathematical Framework for Transformer Circuits&quot; ( | +0.00 | — | — | — | discard at quick |
 | [00364](rounds/00364.md) | Consumer-localized sparse repair with next-block refinement, informed by the Section 5 Figure 13 individual trace of GPT-6.2 Astra in arXiv:2611.37936v1 (where, after paired checks | +0.00 | — | — | — | discard at quick |
