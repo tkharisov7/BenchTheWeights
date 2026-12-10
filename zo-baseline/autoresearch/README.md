@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**371 finalized rounds** through round 00377. 3 kept, 272 discarded, 96 runner errors.
+**372 finalized rounds** through round 00378. 3 kept, 272 discarded, 97 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -123,6 +123,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00378](rounds/00378.md) | Directly extends exactly one measured parent repair stage of frozen Round 00081—adaptive.moments in adaptive.py (invoked first in run_round_00081 in round_00081_symps_zo.py, pinned | — | — | — | — | error at runner |
 | [00377](rounds/00377.md) | Dense Multi-Scale Signal-Flow Conservation &amp; Pre-Rectification Head Repair for BatchNorm-free ViT-pyramid dense predictors, grounded in Yang et al. (NeurIPS 2024), &quot;Depth Anything | +0.00 | — | — | — | discard at quick |
 | [00376](rounds/00376.md) | Staged Internal-Invariant Provisional Keep &amp; Coupled Joint Repair (_btw_feature_00376.py), directly informed by BenchTheWeights Section 5.1 / Table 5 (https://arxiv.org/html/2611.3 | — | — | — | — | error at runner |
 | [00375](rounds/00375.md) | Directly extends exactly one measured parent repair stage of frozen Round 00081 — adaptive.branch_gates in adaptive.py (invoked by run_round_00081 in round_00081_symps_zo.py, pinne | +0.00 | — | — | — | discard at quick |
