@@ -107,6 +107,8 @@ Set the paths for your installation before launching any worker.
 
 For a prepared evaluator, apply `zo-baseline/autoresearch/harness/common-development-edit-evidence.patch` from its repository root. The patch records a digest of the active edit on each successful charged evaluation of edited weights. Validate it with the evaluator Python environment and `check_development_edit_evidence.py /path/to/evaluator/baselines/zo/evaluation/run_common.py`. Use the resulting development runtime fingerprint for both comparison arms. Earlier logs only support attribution when their terminal edit can be independently verified.
 
+For variable-length audio, apply the [channel statistics patch](ragged-channel-stats.patch) to the evaluator at a wave boundary. Each channel uses the number of observations that contain it. From the patched evaluator checkout, run `PYTHONPATH=src python -m pytest -q /path/to/harness/test_ragged_channel_stats.py` and let the next wave compute fresh controls under its new runtime fingerprint. The [round 366–380 audit](live-failure-repros.md#rounds-366-to-380) records the original failure and replay.
+
 Use the existing operator-provisioned baseline and wave plans. Use `--gpus 0` for a campaign restricted to GPU 0. The signed evaluator fingerprints its runtime, so verify a new installation before reusing any signed cache. The live author and controller pilot require an active campaign. The bounded linear-head check supports explicit paused operation and writes an isolated report.
 
 ## Integrate a completed wave

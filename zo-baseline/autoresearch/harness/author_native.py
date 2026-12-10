@@ -59,6 +59,12 @@ class AuthorFailure(ValueError):
         self.quota = quota
 
 
+class OversizedFeature(AuthorFailure):
+    def __init__(self, size):
+        super().__init__(f"The proposed feature source is {size} UTF-8 bytes (limit {MAX_SOURCE})")
+        self.size = size
+
+
 @dataclass(frozen=True)
 class AuthorResult:
     archive: Path
@@ -219,8 +225,9 @@ def validate_proposal(path, assignment):
         value = data[key]
         if not isinstance(value,str) or (not value.strip() and key!="observed_trace_event"):
             raise AuthorFailure(f"Invalid proposal field {key}")
-    if len(data["feature_source"].encode()) > MAX_SOURCE:
-        raise AuthorFailure("The proposed feature source exceeds the source limit")
+    source_bytes = len(data["feature_source"].encode())
+    if source_bytes > MAX_SOURCE:
+        raise OversizedFeature(source_bytes)
     prose_bytes = sum(len(data[key].encode()) for key in SCHEMA_TEXT if key != "feature_source")
     if prose_bytes > MAX_PROPOSAL_TEXT:
         raise AuthorFailure(f"The proposal prose exceeds {MAX_PROPOSAL_TEXT} UTF-8 bytes")
@@ -268,7 +275,7 @@ def package(parent, path, parent_hash, name, source):
 
 
 def author(launch, folder, parent_archive, parent_sha256, round_name, assignment, evidence,
-           *, model=MODEL, effort=EFFORT, timeout=1200, engine="codex"):
+           *, model=MODEL, effort=EFFORT, timeout=1200, engine="codex", previous_source_bytes=None):
     from feature_preflight import FeaturePreflightError
 
     if not re.fullmatch(r"round-\d{5,}",round_name) or not re.fullmatch(r"[0-9a-f]{64}",parent_sha256):
@@ -304,10 +311,16 @@ def author(launch, folder, parent_archive, parent_sha256, round_name, assignment
             text = prompt_for(work/"solver.pyz",round_name,assignment,evidence,feature)
             if gemini:
                 info["skill_sha256"] = digest(gemini_author.skill())
+                correction = ""
+                if previous_source_bytes is not None:
+                    info["previous_source_bytes"] = previous_source_bytes
+                    correction = (f"The previous feature_source for this assignment was {previous_source_bytes} UTF-8 bytes. "
+                                  "Replace it with a smaller implementation of the assigned mechanism. ")
                 text = ("/autoresearch Goal: Design one repair for the assigned wave. Scope: one JSON proposal. "
                         "Metric: matched development recovery. Verify and Guard: the supervisor evaluates the "
                         "frozen archive and its exact parent, enforces the call cap and runs signed promotion. "
-                        "Your iteration ends with the schema-valid proposal.\n" + text)
+                        f"feature_source may contain at most {MAX_SOURCE} UTF-8 bytes. "
+                        + correction + "Your iteration ends with the schema-valid proposal.\n" + text)
             info["prompt_sha256"] = sha256(text.encode()).hexdigest()
             prompt.write_text(text)
             env = {key: os.environ[key] for key in ("HOME","PATH","LANG","LC_ALL","TMPDIR","XDG_CONFIG_HOME","XDG_RUNTIME_DIR",
@@ -358,6 +371,8 @@ def author(launch, folder, parent_archive, parent_sha256, round_name, assignment
     except (OSError, ValueError, SyntaxError, TimeoutError) as exc:
         for path in (out/"solver.pyz",out/"proposal.md"):
             path.unlink(missing_ok=True)
+        if isinstance(exc, OversizedFeature):
+            info["oversized_feature_bytes"] = exc.size
         info.update(status="author_error",reason=str(exc), **({"quota":inspect_events(log)["quota"]} if "quota" not in info else {}))
         receipt.write_text(json.dumps(info,indent=2)+"\n")
         if isinstance(exc,AuthorFailure):

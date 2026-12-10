@@ -195,24 +195,41 @@ def freeze_assignment(n, folder, stage):
 
 
 def author_receipt(n,worker,folder,parent,stage,prior):
-    from author_native import AuthorFailure, author
+    from author_native import AuthorFailure, OversizedFeature, author
 
+    engine = getattr(worker, "engine", "codex")
+    previous_source_bytes = None
+    correction_failure = None
     for path in sorted(folder.glob("native-author/*/receipt.json")):
         try:
             data=n.read(path)
         except (OSError,ValueError):
             continue
-        if isinstance(data,dict) and data.get("status")=="authored":
+        if not isinstance(data, dict):
+            continue
+        if data.get("status") == "authored":
             return path
-    engine = getattr(worker, "engine", "codex")
+        if (engine == "gemini" and data.get("engine") == "agy" and data.get("round") == folder.name
+                and data.get("parent_sha256") == parent and data.get("status") == "author_error"):
+            if data.get("previous_source_bytes") is not None and not data.get("quota"):
+                correction_failure = data["reason"]
+            elif type(data.get("oversized_feature_bytes")) is int:
+                previous_source_bytes = data["oversized_feature_bytes"]
+    if correction_failure is not None:
+        raise n.InvalidTrial(f"Native author did not deliver a proposal: {correction_failure}")
     evidence=author_evidence(prior,stage.get("specialist_context"))
     while True:
         worker.wait_for_quota()
         worker.status("designing", candidate=f"{folder.name}.pyz", author="native-agy" if engine == "gemini" else "native-codex-exec")
         try:
             options = {"engine": "gemini"} if engine == "gemini" else {}
+            if previous_source_bytes is not None:
+                options["previous_source_bytes"] = previous_source_bytes
             return author(worker.command,folder,n.archive_path(parent),parent,folder.name,stage,evidence,**options).receipt
         except AuthorFailure as exc:
+            if engine == "gemini" and isinstance(exc, OversizedFeature) and previous_source_bytes is None:
+                previous_source_bytes = exc.size
+                continue
             if not exc.quota:
                 raise n.InvalidTrial(f"Native author did not deliver a proposal: {exc}") from exc
             n.write(n.STATE/("quota.json" if engine == "gemini" else "codex-quota.json"),{"retry_at":(datetime.now().astimezone()+timedelta(minutes=15)).isoformat(),

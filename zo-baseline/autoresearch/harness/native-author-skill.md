@@ -19,4 +19,8 @@ When subsampling a Python list of tensor names with an array of integer indices,
 
 Use the assignment’s `eligibility_reason_codes` when a code describes why your probe abstained. The supervisor records other reasons locally and sends the next author the code `unclassified_reason`.
 
-Outside the shared controller, record runtime callable, eligibility and reason, whether a distinct proposal was scored, the screen decision, confirmation, and canonical saved patch digest in the `btw42_study` event. The shared controller already writes this event. A useful trace distinguishes a repair that never ran from a scored loss. Do not invoke tools or write to the working tree.
+The shared controller emits the final `btw42_study` event. If you implement your own search, emit exactly one such event per episode with `runtime_callable`, `eligible`, `eligibility_reason`, `proposed`, `proposal_scored`, `screening_decision`, `won` and `confirmed`. For a screened loss set `status="screened"` and `won=False`. On abstention use `status="ineligible"`, `"no_proposal"` or `"budget_blocked"` as appropriate.
+
+Use `proposal_sha256` for the full sparse edit installed when your nominated proposal received a charged edited or paired evaluation, even if it lost. If you tested several, identify the nominee whose outcome the event reports. Use `saved_digest` for the final installed edit, including an empty edit. R81-derived candidates can import `patch_digest` from `_btw_shared_episode` and pass a mapping from tensor name to (flat indices, replacement values). The evaluator checks the proposed digest against its own scored-edit log and the saved digest against its signed final export. For a confirmed specialist save also set `status="saved"`, `accepted=True`, `edited` to the saved parameter count and `selected_component` to `"<family>:<saved_digest>"`.
+
+Do not invoke tools or write to the working tree.

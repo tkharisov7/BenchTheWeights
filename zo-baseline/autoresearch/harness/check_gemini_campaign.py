@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from zipfile import ZipFile
 
 import author_native as author
@@ -64,11 +64,15 @@ def check(root):
     high_id = "official-high-id"
     expected = model_id
     expanded = True
+    sources = []
+    prompts = []
 
     def respond(args, log, *, cwd, env, **kwargs):
         assert args[args.index("--model")+1] == model_id
         assert "--prompt" not in args and "--print" not in args
         prompt = kwargs["stdin"].read()
+        prompts.append(prompt)
+        payload = dict(answer, feature_source=sources.pop(0)) if sources else answer
         assert prompt.startswith("/autoresearch ") and len(prompt.encode()) > 131072
         assert "# last excerpt marker" in prompt
         assert (cwd / native.SKILL).read_bytes() == skill.read_bytes()
@@ -76,7 +80,7 @@ def check(root):
         assert "OPENAI_API_KEY" not in env
         commands = [{"type":"skill","name":"autoresearch"}] if expanded else []
         events = [{"event":"init","conversation_id":"selected","init":{"model":expected,"expanded_commands":commands}},
-                  {"event":"result","result":{"conversation_id":"selected","status":"SUCCESS","response":json.dumps(answer)}}]
+                  {"event":"result","result":{"conversation_id":"selected","status":"SUCCESS","response":json.dumps(payload)}}]
         log.write_text("\n".join(map(json.dumps,events)))
         return 0
 
@@ -98,6 +102,41 @@ def check(root):
         data = runner.read(result.receipt)
         assert (data["model"], data["effort"]) == (model_id, "xhigh")
         assert data["observed_model"] == model_id and data["expanded"] and data["skill_sha256"] == runner.sha(skill)
+        oversized = "#" + "a" * (author.MAX_SOURCE - 2) + "é"
+        size = len(oversized.encode())
+        worker = Mock(engine="gemini", command=respond)
+        prior = {"recent": [], "routing_diagnosis": None}
+        with patch.object(runner, "archive_path", return_value=archive):
+            corrected = root / "round-00901"
+            sources.append(oversized)
+            # Simulate a worker restart after persisting the first rejection.
+            try:
+                author.author(respond,corrected,archive,parent,corrected.name,assignment,[],engine="gemini")
+            except author.OversizedFeature as exc:
+                assert exc.size == size
+            else:
+                raise AssertionError("Accepted oversized UTF-8 source")
+            accepted = research.author_receipt(runner,worker,corrected,parent,assignment,prior)
+            receipt = runner.read(accepted)
+            assert receipt["previous_source_bytes"] == size and f"was {size} UTF-8 bytes" in prompts[-1]
+            assert receipt["status"] == "authored" and receipt["model_matches"] and receipt["expanded"]
+            assert receipt["event_log_sha256"] == runner.sha(accepted.with_name("events.jsonl"))
+            assert len(list(corrected.glob("native-author/*/receipt.json"))) == 2
+            assert research.author_receipt(runner,worker,corrected,parent,assignment,prior) == accepted
+
+            failed = root / "round-00902"
+            sources.extend((oversized, oversized))
+            for _ in range(2):
+                try:
+                    research.author_receipt(runner,worker,failed,parent,assignment,prior)
+                except runner.InvalidTrial as exc:
+                    assert str(size) in str(exc)
+                else:
+                    raise AssertionError("An oversized correction acquired a candidate")
+            failures = [runner.read(p) for p in sorted(failed.glob("native-author/*/receipt.json"))]
+            assert len(failures) == 2 and all(v["status"] == "author_error" for v in failures)
+            assert failures[0]["oversized_feature_bytes"] == failures[1]["previous_source_bytes"] == size
+            assert not list(failed.glob("native-author/*/solver.pyz"))
         selected = folder / "native-author-selection.json"
         research.selected_artifacts(runner,folder,parent,selected,None,result.receipt)
         candidates, notes = root/"candidates", root/"research"

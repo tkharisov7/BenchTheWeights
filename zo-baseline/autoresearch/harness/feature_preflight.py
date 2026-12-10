@@ -1,13 +1,13 @@
-"""Recognize and correct the list sampler failure observed in R308, without running candidate code."""
+"""Recognize and correct the sampler and peer-record lookup failures in R308 and R378, without running candidate code."""
 
 import ast
 from collections import Counter
+from unicodedata import normalize
 
 
 class FeaturePreflightError(ValueError):
-    def __init__(self, corrected_source):
-        super().__init__("The capped sampler indexes a Python list with a NumPy linspace array. "
-                         "Select the list elements with scalar integer indices.")
+    def __init__(self, corrected_source, message):
+        super().__init__(message)
         self.corrected_source = corrected_source
 
 
@@ -72,8 +72,7 @@ def _gather_source(source, seq, sampled, names):
     return (encoded[:start] + replacement.encode() + encoded[end:]).decode()
 
 
-def check_feature(source):
-    tree = ast.parse(source)
+def _check_sampler(source, tree):
     selectors = {f"{a.asname or 'numpy'}.linspace" for node in tree.body if isinstance(node, ast.Import)
                  for a in node.names if a.name == "numpy"}
     selectors.update(a.asname or "linspace" for node in tree.body if isinstance(node, ast.ImportFrom)
@@ -128,4 +127,73 @@ def check_feature(source):
                     and all(isinstance(v, ast.List) and not any(isinstance(e, ast.Starred) for e in v.elts)
                             and len(v.elts) <= limit.value for v in values)):
                 continue
-            raise FeaturePreflightError(_gather_source(source, seq, sampled, uses))
+            raise FeaturePreflightError(_gather_source(source, seq, sampled, uses),
+                                        "The capped sampler indexes a Python list with a NumPy linspace array. "
+                                        "Select the list elements with scalar integer indices.")
+
+
+def _peer_record_source(source, tree):
+    """Only consider peers of a family whose first record indexes the same table by name."""
+    insertions = {}
+    for loop in ast.walk(tree):
+        match loop:
+            case ast.For(target=ast.Name(id=family), iter=ast.Call(func=ast.Attribute(attr="values"), args=[], keywords=[])):
+                pass
+            case _:
+                continue
+        anchors = set()
+        peers = []
+        for node in _scope_nodes(loop.body):
+            match node:
+                case ast.Subscript(value=ast.Name(id=table), slice=ast.Subscript(
+                    value=ast.Subscript(value=ast.Name(id=group), slice=ast.Constant(value=0)),
+                    slice=ast.Constant(value="name"))) if group == family:
+                    anchors.add(table)
+                case ast.Subscript(value=ast.Name(id=table), slice=ast.Subscript(
+                    value=ast.Name(id=group), slice=ast.Name()) as key, ctx=ast.Load()) if group == family:
+                    peers.append((table, key))
+        for table, key in peers:
+            if table in anchors:
+                insertions[key.lineno, key.col_offset] = (key, table)
+    if not insertions:
+        return source
+    name = "_btw_peer_key"
+    normalized = normalize("NFKC", source)
+    while name in normalized:
+        name += "_"
+    lines = source.encode().splitlines(keepends=True)
+    offsets = [0]
+    for line in lines:
+        offsets.append(offsets[-1] + len(line))
+    encoded = source.encode()
+    for (row, col), (key, table) in sorted(insertions.items(), reverse=True):
+        start = offsets[row-1] + col
+        end = offsets[key.end_lineno-1] + key.end_col_offset
+        encoded = encoded[:start] + f"{name}({table}, ".encode() + encoded[start:end] + b")" + encoded[end:]
+    # Insert after the module docstring and future imports, before any feature code executes.
+    header = int(ast.get_docstring(tree) is not None)
+    while header < len(tree.body) and isinstance(tree.body[header], ast.ImportFrom) and tree.body[header].module == "__future__":
+        header += 1
+    pos = offsets[tree.body[header - 1].end_lineno] if header else 0
+    helper = f"""
+def {name}(table, record):
+    from builtins import dict, type
+    if type(table) is dict and type(record) is dict and 'name' in record:
+        return record['name']
+    return record
+
+"""
+    return (encoded[:pos] + helper.encode() + encoded[pos:]).decode()
+
+
+def check_feature(source):
+    tree = ast.parse(source)
+    corrected = _peer_record_source(source, tree)
+    if corrected != source:
+        reason = "A peer record is being used as a key in its name-indexed statistics table."
+        try:
+            _check_sampler(corrected, ast.parse(corrected))
+        except FeaturePreflightError as exc:
+            raise FeaturePreflightError(exc.corrected_source, f"{reason} {exc}") from exc
+        raise FeaturePreflightError(corrected, reason)
+    _check_sampler(source, tree)

@@ -1,4 +1,4 @@
-"""Reproduce the historical R308 solver and R311 author validation failures."""
+"""Reproduce the historical R308 and R378 solver failures and the R311 author validation failure."""
 
 import json
 from pathlib import Path
@@ -116,6 +116,70 @@ def check_r311():
         print("R311 extracts the same URL as the bare citation, retains its explanatory note and rejects malformed URLs.")
 
 
+
+def check_r378():
+    from inspect import getsource
+
+    from feature_preflight import FeaturePreflightError, check_feature
+
+    # R378's per-row and sign detectors pass whole peer records through these comprehensions.
+    source = """def probe(groups, stats):
+    for fam in groups.values():
+        width = stats[fam[0]["name"]]["c_in"]
+        peers = range(1, len(fam))
+        return [stats[fam[j]]["std_in"] for j in peers
+                if stats[fam[j]]["finite"] and stats[fam[j]]["c_in"] == width]
+"""
+    rows = {"first": {"c_in": 8}, "peer": {"finite": True, "c_in": 8, "std_in": 1.25}}
+    groups = {0: [{"name": "first"}, {"name": "peer"}]}
+    def probe(draft, families=groups, table=rows):
+        namespace = {}
+        exec(draft, namespace)
+        return namespace["probe"](families, table)
+
+    try:
+        probe(source)
+    except TypeError as exc:
+        assert str(exc) == "unhashable type: 'dict'"
+    else:
+        raise AssertionError("Expected R378 peer record lookup to fail")
+    try:
+        check_feature(source)
+    except FeaturePreflightError as exc:
+        assert "peer record" in str(exc)
+        corrected = exc.corrected_source
+    else:
+        raise AssertionError("Preflight passed an R378-style peer lookup")
+    check_feature(corrected)
+    assert probe(corrected) == [1.25]
+    check_feature(source.replace('stats[fam[j]]', 'stats[fam[j]["name"]]'))
+    check_feature(source.replace('stats[fam[0]["name"]]', 'stats["first"]'))
+    # A scalar peer key and custom mapping can legitimately support the original operation.
+    mixed = {0: [{"name": "first"}, "peer"]}
+    assert probe(source, mixed) == probe(corrected, mixed) == [1.25]
+    class RecordTable(dict):
+        def __getitem__(self, key):
+            return super().__getitem__(key["alias"] if type(key) is dict else key)
+    custom = {0: [{"name": "first"}, {"name": "unused", "alias": "peer"}]}
+    assert probe(source, custom, RecordTable(rows)) == probe(corrected, custom, RecordTable(rows)) == [1.25]
+    # Python normalizes the fullwidth b in this existing helper name to ASCII b.
+    combined = ("import numpy as np\n" + getsource(_spread) +
+                "def _ｂtw_peer_key(table, record): return 'first'\n" + source +
+                "\nsampled = _spread([1, 2, 3], 2)\n")
+    try:
+        check_feature(combined)
+    except FeaturePreflightError as exc:
+        assert "peer record" in str(exc) and "scalar integer indices" in str(exc)
+        check_feature(exc.corrected_source)
+        namespace = {}
+        exec(exc.corrected_source, namespace)
+        assert namespace["probe"](groups, rows) == [1.25] and namespace["sampled"] == [1, 3]
+    else:
+        raise AssertionError("Preflight passed the combined R308 and R378 fixture")
+    print("R378 peer lookups use module names and preserve working scalar and custom-table lookups.")
+
+
 if __name__ == "__main__":
     check_r308()
     check_r311()
+    check_r378()

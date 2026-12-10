@@ -1,0 +1,36 @@
+--- a/src/benchtheweights/engine.py
++++ b/src/benchtheweights/engine.py
+@@ -511,3 +511,3 @@
+         store: dict[str, list[torch.Tensor]] = {}
+-        stats: dict[str, list] = {}  # key -> [count, sum, sum of squares], per channel
++        stats: dict[str, tuple[dict[int, int], torch.Tensor]] = {}  # rows per width, channel sums and squares
+         nbytes = 0
+@@ -528,6 +528,12 @@
+                 x = t.movedim(cd, -1).reshape(-1, t.shape[cd]).double()
+-                acc = stats.setdefault(key, [0, 0.0, 0.0])
+-                acc[0] += x.shape[0]
+-                acc[1] = acc[1] + x.sum(0)
+-                acc[2] = acc[2] + x.pow(2).sum(0)
++                width = x.shape[1]
++                if key not in stats:
++                    stats[key] = ({}, x.new_zeros((2, width)))
++                rows, sums = stats[key]
++                rows[width] = rows.get(width, 0) + x.shape[0]
++                if width > sums.shape[1]:
++                    sums = torch.nn.functional.pad(sums, (0, width - sums.shape[1]))
++                    stats[key] = rows, sums
++                sums[0, :width] += x.sum(0)
++                sums[1, :width] += x.pow(2).sum(0)
+                 return
+@@ -577,3 +583,10 @@
+-        for k, (cnt, s1, s2) in stats.items():
++        for k, (rows, (s1, s2)) in stats.items():
++            if len(rows) == 1:
++                cnt = next(iter(rows.values()))
++            else:
++                # A short utterance contributes only to the positions it contains.
++                cnt = torch.zeros_like(s1)
++                for width, nrows in rows.items():
++                    cnt[:width] += nrows
+             mean = s1 / cnt
+             var = (s2 / cnt - mean.pow(2)).clamp_min(0)

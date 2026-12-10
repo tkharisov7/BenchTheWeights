@@ -78,3 +78,25 @@ On a prepared runner with the original R322 archive, `check_r322_diagnostic.py` 
 ## Quadratic screen winner
 
 With twelve scored points, the earlier quadratic child nominated a raw gain of 0.19965 with SE 0.12. R81’s uncertainty guard rejected it. Version 2 checks the already-scored points against that same guard using the final query count. It selected the admissible 0.18717 with SE 0.00010 with identical forward requests and the same reserved confirmation. Rechecking the historical EnCodec, damaged and intact DeBERTa, and low-budget traces produced the same four decisions. Both EnCodec arms had passed confirmation. [Pilot results](README.md#native-hints-and-the-r81-quadratic-study)
+
+## Rounds 366 to 380
+
+Waves 50–54 compared new AGY candidates with round 81. The quick screen samples seven tasks. The broad finalist runs on all 42 development tasks. Deltas here are percentage points of recovery against the matched parent.
+
+| Rounds | What the records show |
+|---|---|
+| 366, 369, 372 | All three tied the quick screen. Their 42-task means fell by 0.1014, 0.0716 and 0.0533 points respectively. Round 366 lost on tasks 02, 23 and 30. Round 369 lost on 23 and 30. Round 372 lost on 30. All other development pairs tied. |
+| 367, 368 | AGY completed on the selected model. The submitted Python was 131,642 and 130,362 UTF-8 bytes, above the 120,000-byte limit. Neither reached evaluation. The author now receives the measured size and can make one correction on the same assignment. Separate receipts preserve the limit across worker restarts. |
+| 370 | The seven-task screen fell by 1.9009 points. The separate task-22 specialist comparison tied. |
+| 371, 375, 377 | Their target tasks (27, 10 and 31 respectively) were absent from their quick draws. None scored a distinct repair on the seven sampled tasks. |
+| 373, 374 | Round 373 tested an edit on its task-08 specialist comparison and tied on held-out recovery. Round 374 tested its edit on task 20 in the quick draw and lost the internal screen. Both quick panels tied the parent on every task. |
+| 376 | A channel-statistics read on task 26 crashed when Wav2Vec2 activations had widths 10,047 and 18,879. The same candidate had already lost 5.5003 points on its separate task-30 specialist comparison. |
+| 378 | The generated feature used entire peer module records as keys in a table indexed by module name. Seven lookups in the variance, bias and sign checks affected tasks 30, 39, 19, 31 and 21. Preflight now records the correction before packaging. A scan of 149 distinct archived feature sources matched only this feature. |
+| 379 | The quick screen tied. The separate task-22 trace reported nine edits, a best screen gain of zero and a losing confirmation. The signed final edit matched the parent's. The feature used noncanonical event fields, so its trace cannot authenticate which proposal the evaluator scored. The author instructions now specify the fields and digest for that distinction. |
+| 380 | The task-15 TAESD proposal ran and lost its internal screen. It tied R81 on every one of the seven quick tasks and all 42 development tasks. The resulting zero mean gain ended the round at development. |
+
+Task 30 illustrates why a real intervention can leave the final candidate worse. R366, R369 and R372 spent three of the 49 allowed calls before returning to R81's search. Its second stage screened seven proposals, down from ten. Each child still evaluated the parent’s 193-parameter edit. A 65,729-parameter edit narrowly beat it on the internal screen (+0.026695 versus +0.026589). On the reserved examples, recovery fell from 16.4155% to 14.1770%. [Round 372](../rounds/00372.md)
+
+On round 376’s original pinned audio, the original evaluator failed on the first read of examples 87 and 44. The patched evaluator returned all 257 requested arrays across 64 modules. Its pooled means and variances count only positions present in each utterance. Both fixed-width CPU controls returned byte-identical arrays. Four numerical regressions cover increasing, decreasing, singleton and constant widths. [Evaluator patch](ragged-channel-stats.patch)
+
+The R378 diagnostic archive differs from frozen R378 only in its generated feature. It completed all eight fault-injection cases across four layer types and preserved all four clean-control outcomes. The original archive crashed on every fault-injection case. The diagnostic archive SHA-256 is `20c3bed0b88662ce3504630f4bf1a5c8dcd2bff95da906fbb816d25bd2294ba8`. [Packaging regressions](check_live_failure_fixtures.py)
