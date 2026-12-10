@@ -18,7 +18,7 @@ import overnight as runner
 import publish_signed as signed_reports
 from btw42_behavior import screen_counts
 
-BRANCH = os.environ.get("BTW_PUBLISH_BRANCH", "research/zo-autoresearch")
+BRANCH = os.environ.get("BTW_PUBLISH_BRANCH", "autoresearch")
 ORIGIN = os.environ.get("BTW_PUBLISH_REMOTE", "")
 REPO = runner.RUNNER / "github-publish"
 PUBLIC = Path("zo-baseline/autoresearch")

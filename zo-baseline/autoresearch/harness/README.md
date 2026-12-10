@@ -103,11 +103,22 @@ Set the paths for your installation before launching any worker.
 | `BTW_SANDBOX_BIN` | Installed solver isolation launcher. |
 | `BTW_EVAL_TMPDIR` | Private evaluator scratch under the account home on a filesystem with room for activations. Defaults to `~/.cache/btw-eval`. Choose a short path for the oracle socket. |
 | `BTW_PUBLISH_REMOTE` | Explicit Git remote for the optional report publisher. It is not needed for authoring or scoring. |
-| `BTW_PUBLISH_BRANCH` | Branch on that remote containing this layout and its ledger. Defaults to `research/zo-autoresearch`. |
+| `BTW_PUBLISH_BRANCH` | Branch on that remote containing this layout and its ledger. Defaults to `autoresearch`. |
 
 For a prepared evaluator, apply `zo-baseline/autoresearch/harness/common-development-edit-evidence.patch` from its repository root. The patch records a digest of the active edit on each successful charged evaluation of edited weights. Validate it with the evaluator Python environment and `check_development_edit_evidence.py /path/to/evaluator/baselines/zo/evaluation/run_common.py`. Use the resulting development runtime fingerprint for both comparison arms. Earlier logs only support attribution when their terminal edit can be independently verified.
 
 Use the existing operator-provisioned baseline and wave plans. Use `--gpus 0` for a campaign restricted to GPU 0. The signed evaluator fingerprints its runtime, so verify a new installation before reusing any signed cache. The live author and controller pilot require an active campaign. The bounded linear-head check supports explicit paused operation and writes an isolated report.
+
+## Integrate a completed wave
+
+Keep the write-up in `zo-baseline/README.md` on `main`. The publisher updates the ledger and round pages in `zo-baseline/autoresearch/` on `autoresearch`. After a wave you want to include is published, merge that branch into `main` from the fork checkout.
+
+```sh
+git fetch origin
+git switch main
+git merge origin/autoresearch
+git push origin main
+```
 
 ## Fork host tools
 
