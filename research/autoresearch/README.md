@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**350 finalized rounds** through round 00356. 3 kept, 254 discarded, 93 runner errors.
+**351 finalized rounds** through round 00357. 3 kept, 255 discarded, 93 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -118,6 +118,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00357](rounds/00357.md) | Extend frozen R81’s measured Residual Stage 2, titled Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO, with one standalone half-scale landmark. The pinned implementat | +0.00 | -0.07 | — | — | discard at development |
 | [00356](rounds/00356.md) | Remove an anomalous common-mode component from one input slice of one SegFormer decoder fusion filter. SegFormer: Simple and Efficient Design for Semantic Segmentation with Transfo | +0.00 | — | — | — | discard at quick |
 | [00355](rounds/00355.md) | Attenuate one input column of a verified downstream consumer and leave the producer untouched. SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Mod | +0.00 | — | — | — | discard at quick |
 | [00354](rounds/00354.md) | Extend only frozen R81’s BatchNorm moment-calibration stage with a standalone, one-coordinate bias-only proposal. R81’s sequential and early BN calibration proposals can change gai | +0.00 | — | — | — | discard at quick |
