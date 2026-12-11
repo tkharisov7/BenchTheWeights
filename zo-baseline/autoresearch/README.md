@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**386 finalized rounds** through round 00392. 3 kept, 284 discarded, 99 runner errors.
+**387 finalized rounds** through round 00393. 3 kept, 284 discarded, 100 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -127,6 +127,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00393](rounds/00393.md) | Incumbent-extension of exactly one measured parent repair stage — Stage 0 of frozen Round 00081 (run_round_00081 in round_00081_symps_zo.py, pinned at primary_source, together with | — | — | — | — | error at runner |
 | [00392](rounds/00392.md) | Probe-Guided Representation Trajectory &amp; Exact Counterfactual Intervention (PRTI) for image classification, grounded in Guillaume Alain and Yoshua Bengio (ICLR 2017 Workshop), &quot;Und | +0.00 | — | — | — | error at runner |
 | [00391](rounds/00391.md) | Grounded in &quot;BenchTheWeights&quot; (Section 5, Figure 13, https://arxiv.org/html/2611.37936v1#S5.F13) — specifically the GPT-6.2 Astra consumer-localization trajectory where paired chec | — | — | — | — | error at runner |
 | [00390](rounds/00390.md) | Incumbent-extension of exactly one measured parent repair stage — Stage 0 of frozen Round 00081 (run_round_00081 in round_00081_symps_zo.py, pinned at primary_source, together with | +0.00 | -0.11 | — | — | discard at development |
