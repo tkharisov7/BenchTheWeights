@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**383 finalized rounds** through round 00389. 3 kept, 283 discarded, 97 runner errors.
+**384 finalized rounds** through round 00390. 3 kept, 284 discarded, 97 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -127,6 +127,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00390](rounds/00390.md) | Incumbent-extension of exactly one measured parent repair stage — Stage 0 of frozen Round 00081 (run_round_00081 in round_00081_symps_zo.py, pinned at primary_source, together with | +0.00 | -0.11 | — | — | discard at development |
 | [00389](rounds/00389.md) | Residual-Stream Sublayer Moment Conservation &amp; Surgical Component Repair (RS-SMCR) for language transformers, implemented as a compact (~34 KB, replacing the rejected 137,185-byte | +0.00 | — | — | — | discard at quick |
 | [00388](rounds/00388.md) | Budgeted Dual-Family Local Repair after Stall, grounded in &quot;BenchTheWeights&quot; Section 5.3 (&quot;budgeted-proposal-diversity&quot;, https://arxiv.org/html/2611.37936v1#S5.SS3) and extending f | +0.00 | — | — | — | discard at quick |
 | [00387](rounds/00387.md) | Incumbent-extension of exactly one measured frozen Round 00081 repair stage -- Stage 2 (symps_low_dof_refine in round_00081_symps_zo.py, pinned at primary_source, building on low-D | +0.00 | +0.00 | — | — | discard at development |
