@@ -3,6 +3,7 @@
 # (the solver's workspace). Tags follow the package version.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+source scripts/home-scratch.sh
 TAG=$(python3 -c "import re; print(re.search(r'__version__ = \"(.+)\"', open('src/benchtheweights/__init__.py').read()).group(1))")
 docker build -f docker/runtime.Dockerfile -t btw-runtime:$TAG .
 docker build -f docker/agent.Dockerfile -t btw-agent:$TAG .

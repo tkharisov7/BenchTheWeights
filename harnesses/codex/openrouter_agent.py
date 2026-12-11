@@ -9,6 +9,7 @@ where <key> is the model's name in the results; SLUGS maps it to the OpenRouter 
 Harbor's codex agent.
 """
 import shlex
+from pathlib import PurePosixPath
 
 from harbor.agents.installed.codex import Codex
 
@@ -18,7 +19,13 @@ SLUGS = {
 }
 
 
-class OpenRouterCodex(Codex):
+class HomeCodex(Codex):
+    # The benchmark solver images run as root. Harbor cleans up both directories after each run.
+    _REMOTE_CODEX_HOME = PurePosixPath("/root/.btw-tmp/codex-home")
+    _REMOTE_CODEX_SECRETS_DIR = PurePosixPath("/root/.btw-tmp/codex-secrets")
+
+
+class OpenRouterCodex(HomeCodex):
     def _slug(self) -> str:
         provider, _, key = (self.model_name or "").partition("/")
         if provider != "openrouter" or key not in SLUGS:

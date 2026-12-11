@@ -30,15 +30,30 @@ import socket
 import struct
 import subprocess
 import sys
+import tempfile
 import time
 import traceback
-from contextlib import redirect_stderr, redirect_stdout
+from contextlib import chdir, redirect_stderr, redirect_stdout
+from pathlib import Path
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SOCK = os.environ.get("WSP_KERNEL_SOCK", "/tmp/wsp-kernel.sock")
-if len(SOCK.encode()) > 100:  # AF_UNIX paths are limited to ~108 bytes: use a short, stable alias
-    SOCK = f"/tmp/wsp-kernel-{hashlib.sha256(SOCK.encode()).hexdigest()[:16]}.sock"
 WORK = os.environ.get("WSP_WORK", "/work")
+_home = Path.home().resolve()
+if _home.is_relative_to("/tmp") or _home.is_relative_to("/var/tmp"):
+    raise ValueError("The kernel needs an account home outside system temporary storage")
+_socket_root = _home / ".btw-tmp"
+_socket_root.mkdir(mode=0o700, exist_ok=True)
+if (_socket_root.is_symlink() or _socket_root.stat().st_uid != os.getuid()
+        or _socket_root.stat().st_mode & 0o077 or not os.access(_socket_root, os.W_OK | os.X_OK)):
+    raise ValueError("The kernel requires private scratch under the account home")
+os.environ.update(TMPDIR=str(_socket_root), TMP=str(_socket_root), TEMP=str(_socket_root), TMUX_TMPDIR=str(_socket_root))
+tempfile.tempdir = str(_socket_root)
+_requested = Path(os.environ.get("WSP_KERNEL_SOCK", _socket_root / "wsp-kernel.sock")).expanduser().absolute()
+if (not (_requested.is_relative_to(_home) or _requested.is_relative_to(Path.home().absolute()))
+        or not _requested.resolve().is_relative_to(_home) or len(os.fsencode(_requested.name)) > 96
+        or not _requested.parent.is_dir()):
+    _requested = _socket_root / ("kernel-" + hashlib.sha256(os.fsencode(_requested)).hexdigest()[:24] + ".sock")
+SOCK = str(_requested)
 MAX_OUT = int(os.environ.get("WSP_MAX_OUTPUT", "10000"))
 DEFAULT_TIMEOUT = float(os.environ.get("WSP_RUN_TIMEOUT", "300"))
 PRELUDE = "import numpy as np\nnp.set_printoptions(precision=4, suppress=True, linewidth=160)\nfrom wsp import *\n"
@@ -132,7 +147,9 @@ def serve() -> None:
     if os.path.exists(SOCK):
         os.unlink(SOCK)
     srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
-    srv.bind(SOCK)
+    # A relative address also works when the account home exceeds the AF_UNIX limit.
+    with chdir(_requested.parent):
+        srv.bind(_requested.name)
     srv.listen(8)
     with open(SOCK + ".pid", "w") as f:
         f.write(str(os.getpid()))
@@ -168,7 +185,8 @@ def _connect(timeout: float | None) -> socket.socket | None:
     s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
     s.settimeout(timeout)
     try:
-        s.connect(SOCK)
+        with chdir(_requested.parent):
+            s.connect(_requested.name)
         return s
     except OSError:
         s.close()

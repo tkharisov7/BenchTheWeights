@@ -5,11 +5,12 @@
 # Interactive: open the URL agy prints, sign in, paste the code back, wait for the prompt, then type /exit.
 # The files go to ~/.config/agy-auth (or $AGY_AUTH_DIR), chmod 700; their contents are never printed.
 set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/../../scripts/home-scratch.sh"
 TASK=${1:?task dir (make_task.py)}
 IMG=$(awk '/^FROM /{print $2}' "$TASK/environment/Dockerfile")
 OUT=${AGY_AUTH_DIR:-$HOME/.config/agy-auth}
 C=agy-login-$(id -un)
-DIFF=$(mktemp)
+DIFF=$(mktemp "$TMPDIR/agy-login.XXXXXXXX")
 trap 'rm -f "$DIFF"; docker rm -f "$C" >/dev/null 2>&1 || true' EXIT
 docker rm -f "$C" >/dev/null 2>&1 || true
 echo "image $IMG; sign in, then /exit"

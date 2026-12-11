@@ -231,6 +231,67 @@ def test_kernel_and_forward_cli(live):
     assert "run stopped" in r.stdout
 
 
+@pytest.mark.parametrize("location", ["default", "nested", "long-name", "missing-parent", "outside"])
+def test_kernel_socket_under_long_home(live, tmp_path, location):
+    home = tmp_path / ("home-" + "a" * 110)
+    home.mkdir()
+    scratch = home / ".btw-tmp"
+    outside = tmp_path / "unused-temp"
+    outside.mkdir()
+    live.update(HOME=str(home), TMPDIR=str(outside), TMP=str(outside), TEMP=str(outside))
+    requested = {
+        "default": scratch / "wsp-kernel.sock",
+        "nested": home / "requested.sock",
+        "long-name": home / ("x" * 120 + ".sock"),
+        "missing-parent": home / "not-created" / "k.sock",
+        "outside": outside / "k.sock",
+    }[location]
+    if location == "default":
+        live.pop("WSP_KERNEL_SOCK")
+    else:
+        live["WSP_KERNEL_SOCK"] = str(requested)
+    command = [sys.executable, str(CLIENT / "kernel.py"), "-c"]
+    cell = """import os, tempfile
+from pathlib import Path
+with tempfile.NamedTemporaryFile() as f:
+    scratch_dir = Path(f.name).parent
+    assert all(os.environ[key] == str(scratch_dir) for key in ("TMPDIR", "TMP", "TEMP", "TMUX_TMPDIR"))
+assert Path.cwd() == Path(os.environ["WSP_WORK"])
+print(scratch_dir)
+"""
+    run = subprocess.run(command + [cell], env=live, capture_output=True, text=True, timeout=60)
+    assert run.returncode == 0 and run.stdout.splitlines()[-1:] == [str(scratch)], (run.stderr, run.stdout)
+    # A second CLI process must reconnect to the same kernel and its retained variables.
+    again = subprocess.run(command + ["print(scratch_dir)"], env=live, capture_output=True, text=True, timeout=60)
+    assert again.returncode == 0 and again.stdout.strip() == str(scratch), (again.stderr, again.stdout)
+    sock, = home.rglob("*.sock")
+    assert sock.is_socket() and Path(str(sock) + ".pid").is_file() and Path(str(sock) + ".lock").is_file()
+    if location in ("default", "nested"):
+        assert sock == requested
+    else:
+        assert sock.parent == scratch and len(os.fsencode(sock.name)) < 100
+    assert not list(outside.iterdir())
+
+
+@pytest.mark.parametrize("unsafe", ["symlink", "shared"])
+def test_kernel_refuses_unsafe_scratch(tmp_path, unsafe):
+    home = tmp_path / "home"
+    home.mkdir()
+    outside = tmp_path / "unused-temp"
+    outside.mkdir()
+    scratch = home / ".btw-tmp"
+    if unsafe == "symlink":
+        scratch.symlink_to(outside, target_is_directory=True)
+    else:
+        scratch.mkdir()
+        scratch.chmod(0o755)
+    env = dict(os.environ, HOME=str(home), TMPDIR=str(outside), TMP=str(outside), TEMP=str(outside))
+    run = subprocess.run([sys.executable, str(CLIENT / "kernel.py"), "--restart"],
+                         env=env, capture_output=True, text=True, timeout=15)
+    assert run.returncode != 0 and "private scratch" in run.stderr
+    assert not list(outside.iterdir())
+
+
 def test_write_task(problem, tmp_path, monkeypatch):
     import argparse
 

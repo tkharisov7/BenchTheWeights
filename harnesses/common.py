@@ -13,6 +13,7 @@ import stat
 import subprocess
 import sys
 from pathlib import Path
+from runpy import run_path
 
 import yaml
 
@@ -26,12 +27,13 @@ def version() -> str:
     return re.search(r'__version__ = "(.+)"', text).group(1)
 
 
-def image_exists(name: str) -> bool:
-    return subprocess.run(["docker", "image", "inspect", name], capture_output=True).returncode == 0
-
-
 def build(dockerfile: Path, tag: str, context: Path, rebuild: bool = False, **build_args: str) -> str:
-    if rebuild or not image_exists(tag):
+    policy = run_path(str(ROOT / "zo-baseline/autoresearch/harness/home_scratch.py"))
+    policy["configure_home_scratch"]()
+    for key in ("AGENT_IMAGE", "EGRESS_IMAGE"):
+        if key in build_args and not policy["image_uses_home_scratch"](build_args[key]):
+            raise ValueError(f"Rebuild {build_args[key]} with the fork's home-scratch image before converting this task")
+    if rebuild or not policy["image_uses_home_scratch"](tag):
         cmd = ["docker", "build", "-f", str(dockerfile), "-t", tag]
         for k, v in build_args.items():
             cmd += ["--build-arg", f"{k}={v}"]
