@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**391 finalized rounds** through round 00397. 3 kept, 288 discarded, 100 runner errors.
+**392 finalized rounds** through round 00398. 3 kept, 289 discarded, 100 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -129,6 +129,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00398](rounds/00398.md) | Spectral Correlation-Trap &amp; Causal Signal-Propagation Repair (SCPR) for the dense prediction domain (segmentation, depth, and spatial dense map prediction), grounded in Charles H. | +0.00 | — | — | — | discard at quick |
 | [00397](rounds/00397.md) | Budgeted Post-Stall Local Diverse Repair (budgeted_local_diverse) for single-head image classifiers, directly motivated by the BenchTheWeights Section 5.3 trajectory analysis (&quot;Ben | +0.00 | -0.03 | — | — | discard at development |
 | [00396](rounds/00396.md) | Structured Sub-Tensor Residual Extension of Frozen R81 Stage 2 (symps_low_dof_refine in round_00081_symps_zo.py, pinned in primary_source).  1. Grounding in Frozen R81 and Literatu | +0.00 | — | — | — | discard at quick |
 | [00395](rounds/00395.md) | Causal First-Onset Channel Equalization &amp; Bias Correction (CEBC) for the Speech and Audio domain, grounded in Markus Nagel, Mart van Baalen, Tijmen Blankevoort, and Max Welling (IC | +0.00 | +0.00 | — | — | discard at development |
