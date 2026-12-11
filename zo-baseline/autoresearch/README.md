@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**381 finalized rounds** through round 00387. 3 kept, 281 discarded, 97 runner errors.
+**383 finalized rounds** through round 00389. 3 kept, 283 discarded, 97 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -121,11 +121,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00379](rounds/00379.md) | +0.00 pp | unknown |
 | [00382](rounds/00382.md) | +0.00 pp | tested (proposal scored) |
 | [00385](rounds/00385.md) | +0.00 pp | tested (proposal scored) |
+| [00388](rounds/00388.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00389](rounds/00389.md) | Residual-Stream Sublayer Moment Conservation &amp; Surgical Component Repair (RS-SMCR) for language transformers, implemented as a compact (~34 KB, replacing the rejected 137,185-byte | +0.00 | — | — | — | discard at quick |
+| [00388](rounds/00388.md) | Budgeted Dual-Family Local Repair after Stall, grounded in &quot;BenchTheWeights&quot; Section 5.3 (&quot;budgeted-proposal-diversity&quot;, https://arxiv.org/html/2611.37936v1#S5.SS3) and extending f | +0.00 | — | — | — | discard at quick |
 | [00387](rounds/00387.md) | Incumbent-extension of exactly one measured frozen Round 00081 repair stage -- Stage 2 (symps_low_dof_refine in round_00081_symps_zo.py, pinned at primary_source, building on low-D | +0.00 | +0.00 | — | — | discard at development |
 | [00386](rounds/00386.md) | Peer-Manifold Spectral &amp; Affine Signal-Conservation Repair with Exact Readout Verification for scientific neural networks (protein/DNA/molecule transformers such as ESM-2/ChemBERTa | +0.01 | -0.07 | — | — | discard at development |
 | [00385](rounds/00385.md) | Staged-Joint-Repair with Internal Structural Invariant Retention, grounded in &quot;BenchTheWeights&quot; Section 5.1 and Table 5 (https://arxiv.org/html/2611.37936v1#S5.SS1) and built as a | +0.00 | — | — | — | discard at quick |
