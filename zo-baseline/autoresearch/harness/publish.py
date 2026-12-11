@@ -154,6 +154,8 @@ def failure_summary(entry):
         summary += " Affected development cases include " + ", ".join(labels) + "."
         if any(trial.get("error_class") == "scratch-out-of-space" for trial in trials):
             summary += " A development trial reported insufficient scratch space."
+    if any(trial.get("error_class") == "candidate-array-error" for trial in trials):
+        summary += " A candidate crashed while operating on NumPy arrays."
     return summary
 
 

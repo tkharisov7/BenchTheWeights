@@ -47,6 +47,7 @@ MOMENT_SHA = "47bb28e5e6175480cc89a7f1aaf809f8fd5b1421613e41d919c4c48d7455bca8"
 QUICK = ("task-05", "task-06", "task-10", "task-12", "task-21", "task-35", "task-38")
 ALL_TASKS = tuple(f"task-{n:02}" for n in range(1, 43))
 BTW42_GPUS = {"0", "4"}
+SIGNED_COMPATIBILITY_TASKS = ("task-08", "task-20", "task-41")
 REVISION = "0cab5c616c421fe482b3d334b66df1b1c8c154f2"
 TOL = 1e-9
 
@@ -67,17 +68,31 @@ class BatchFailure(InvalidTrial):
                             unverified=[{"task": task, "seed": seed} for task, seed in pending])
         for item in self.details["unverified"]:
             trial = log.parent / f"{item['task']}-s{item['seed']}-moment"
-            for source in (trial / "solver_output.txt", trial.with_suffix(".log")):
-                try:
-                    with source.open("rb") as stream:
-                        stream.seek(max(0, os.fstat(stream.fileno()).st_size - 8192))
-                        tail = stream.read(8192)
-                except OSError:
-                    continue
-                if (b"[Errno 28] No space left on device" in tail
-                        or b"OSError: Not enough free space to write " in tail):
-                    item["error_class"] = "scratch-out-of-space"
-                    break
+            solver = self._tail(trial / "solver_output.txt")
+            evaluator = self._tail(trial.with_suffix(".log"))
+            combined = solver + evaluator
+            if (b"[Errno 28] No space left on device" in combined
+                    or b"OSError: Not enough free space to write " in combined):
+                item["error_class"] = "scratch-out-of-space"
+            elif (exit_code == 1 and b"subprocess.CalledProcessError:" in evaluator
+                  and evaluator.rstrip().endswith(b"returned non-zero exit status 1.")
+                  and re.search(rb'(?m)^ +File "[^"\r\n]*/baseline[.]pyz/_btw_feature_[0-9]+[.]py", line \d+', solver)
+                  and solver.rstrip().splitlines()[-1].startswith((
+                      b"ValueError: all input arrays must have the same shape",
+                      b"ValueError: operands could not be broadcast together with shapes ",
+                      b"TypeError: return arrays must be of ArrayType"))):
+                item["error_class"] = "candidate-array-error"
+        self.retryable = not any(item.get("error_class") == "candidate-array-error"
+                                 for item in self.details["unverified"])
+
+    @staticmethod
+    def _tail(path):
+        try:
+            with path.open("rb") as stream:
+                stream.seek(max(0, os.fstat(stream.fileno()).st_size - 8192))
+                return stream.read(8192)
+        except OSError:
+            return b""
 
 
 def failure_details(exc):
@@ -458,7 +473,7 @@ def wave_runtime(device):
     # Queue, assignment, author and report changes do not alter evaluated scores.
     scoring = [inspect.getsource(fn) for fn in (
         sandbox, tool_env, eval_env, check_trial, study_event, compare, full_values, development_value, paired_development_gain,
-        Night.command, Night.bench, Night.fresh, Night.wave_trial_values, Night.full_evaluation,
+        BatchFailure, Night.command, Night.bench, Night.fresh, Night.wave_trial_values, Night.full_evaluation,
         btw42.paired, btw42.signed, mean_keep, solves_per_seed, campaign.wave_policy.pick_signed,
         campaign.observe, campaign.paired_observe, campaign.record_behavior, campaign.ordinary_eligible,
         campaign.select, campaign.prospective_result, campaign.native_research.measured_win,
@@ -467,7 +482,7 @@ def wave_runtime(device):
         behavior.charged_requests, behavior.parent_comparison, behavior.confirmed_proposal,
         behavior.evidence_outcome, behavior.episode,
     )]
-    return hashlib.sha256(json.dumps([REVISION, ALL_TASKS, TOL, campaign.SEED, sys.version, hardware, dependencies, scoring,
+    return hashlib.sha256(json.dumps([REVISION, ALL_TASKS, SIGNED_COMPATIBILITY_TASKS, TOL, campaign.SEED, sys.version, hardware, dependencies, scoring,
                                       [(p.name, sha(p)) for p in paths]]).encode()).hexdigest()
 
 
@@ -812,7 +827,10 @@ class Night:
             pending = unverified()
             if exit_code == 0 and not pending:
                 return target
-        raise BatchFailure(name, exit_code, log, pending)
+            failure = BatchFailure(name, exit_code, log, pending)
+            if not failure.retryable:
+                break
+        raise failure
 
     def development(self, digest, tasks, seeds):
         target = self.bench(digest, tasks, seeds, True)
@@ -1323,6 +1341,16 @@ Commit using mcp_btw_research_autoresearch_benchmark(action="checkpoint", round_
                 raise Paused("The frozen signed-suite comparison changed")
         else:
             write(path, milestone)
+        # Exercise the signed solver interface on public development inputs first.
+        self.status("signed-development-compatibility", candidate=candidate[:12], **detail)
+        try:
+            self.bench(candidate, SIGNED_COMPATIBILITY_TASKS, (1,), True)
+        except BatchFailure as exc:
+            if exc.retryable:
+                raise
+            failure = failure_details(exc)
+            failure["reason"] = f"Signed development compatibility failed. {failure['reason']}"
+            return dict(result, disposition="error", gate="development", **failure)
         self.status("full-42-task-score", candidate=candidate[:12], **detail)
         before, old_calls, _ = self.wave_trial_values(parent, ALL_TASKS, False)
         after, new_calls, _ = self.wave_trial_values(candidate, ALL_TASKS, False)
@@ -1437,7 +1465,8 @@ Commit using mcp_btw_research_autoresearch_benchmark(action="checkpoint", round_
                 result = self.experiment(folder)
             except (OSError, ValueError, KeyError, TimeoutError) as exc:
                 retry_file = folder/"signed-retry.json"
-                transient = isinstance(exc,(OSError,TimeoutError,BatchFailure)) or str(exc).startswith("Exit ")
+                transient = (exc.retryable if isinstance(exc, BatchFailure)
+                             else isinstance(exc, (OSError, TimeoutError)) or str(exc).startswith("Exit "))
                 if transient and (folder/"signed-plan.json").is_file():
                     attempts=read(retry_file)["attempts"] if retry_file.is_file() else 0
                     if attempts<2:

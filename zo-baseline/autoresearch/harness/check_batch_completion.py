@@ -19,7 +19,7 @@ def completed_trial(path, digest, method, task, seed, dev, *, common):
     return path.is_file() and json.loads(path.read_text()) == [task, seed]
 
 
-def check(target, results):
+def check(target, results, solver_error=None):
     tasks = ("task-05", "task-06")
     calls = []
 
@@ -27,6 +27,16 @@ def check(target, results):
         assert gpu and not check and "--retry-incomplete" in args
         code, written = results[len(calls)]
         calls.append(code)
+        if solver_error:
+            trial = target / "task-05-s1-moment"
+            trial.mkdir(parents=True, exist_ok=True)
+            (trial / "solver_output.txt").write_text(
+                'Traceback (most recent call last):\n'
+                '  File "fixture/baseline.pyz/_btw_feature_00391.py", line 517, in _static_scan\n'
+                + solver_error + "\n"
+            )
+            trial.with_suffix(".log").write_text(
+                "subprocess.CalledProcessError: solver returned non-zero exit status 1.\n")
         for task in written:
             path = target / f"{task}-s1-moment/development.json"
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -72,7 +82,21 @@ with TemporaryDirectory(dir=configure_home_scratch()) as tmp:
         (trial / "solver_output.txt").write_text("JSONDecodeError: Expecting value\n" + reason)
         trial.with_suffix(".log").write_text("subprocess.CalledProcessError: non-zero exit 1")
     nested = n.BatchFailure("common-development", 1, root / "batch.log", [("task-14", 1), ("task-31", 1)])
+    assert nested.retryable
     assert all(row["error_class"] == "scratch-out-of-space" for row in nested.details["unverified"])
+    for index, message in enumerate((
+        "ValueError: all input arrays must have the same shape",
+        "ValueError: operands could not be broadcast together with shapes (32,1000) (32,10)",
+        "TypeError: return arrays must be of ArrayType",
+    )):
+        failure = check(root / f"shape-{index}", [(1, ["task-06"])], solver_error=message)
+        assert not failure.retryable
+        assert failure.details["unverified"] == [
+            dict(task="task-05", seed=1, error_class="candidate-array-error")]
+        assert "operating on NumPy arrays" in publish.failure_summary(
+            dict(disposition="error", **n.failure_details(failure)))
+    assert check(root / "unclassified", [(1, ["task-06"]), (1, [])],
+                 solver_error="ValueError: missing environment").retryable
     failed = check(root / "missing", [(0, ["task-06"]), (0, [])])
     assert isinstance(failed, n.BatchFailure)
     entry = dict(disposition="error", **n.failure_details(failed))

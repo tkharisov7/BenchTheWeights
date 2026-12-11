@@ -1,0 +1,101 @@
+--- a/_btw_feature_00392.py
++++ b/_btw_feature_00392.py
+@@ -990,0 +991,30 @@
++def _verified_terminal_head(struct, ctx, arr_a, arr_b, logits_a, logits_b):
++    head_mod = struct["head_mod"]
++    key = f"{head_mod}:in"
++    if key not in arr_a or key not in arr_b:
++        return None
++    weight = _safe_orig(ctx, f"{head_mod}.weight")
++    if weight is None or weight.ndim != 2:
++        return None
++    bias_name = f"{head_mod}.bias"
++    bias = _safe_orig(ctx, bias_name) if bias_name in struct["shapes"] else None
++    if bias_name in struct["shapes"] and (bias is None or bias.shape != (weight.shape[0],)):
++        return None
++
++    h_a = np.asarray(arr_a[key], dtype=np.float64)
++    h_b = np.asarray(arr_b[key], dtype=np.float64)
++    head_bias = 0.0 if bias is None else bias
++    for h, logits in ((h_a, logits_a), (h_b, logits_b)):
++        if h.shape != (logits.shape[0], weight.shape[1]) or logits.shape[1] != weight.shape[0]:
++            return None
++        if not (np.isfinite(h).all() and np.isfinite(logits).all()):
++            return None
++        prediction = h @ weight.T + head_bias
++        if not np.isfinite(prediction).all():
++            return None
++        error = float(np.linalg.norm(prediction - logits)) / (float(np.linalg.norm(logits)) + 1e-8)
++        if not error <= 1e-2:
++            return None
++    return weight, bias, h_a, h_b
++
++
+@@ -1000,0 +1031 @@
++    head: tuple | None,
+@@ -1002,0 +1034,2 @@
++    if head is None:
++        return None, None
+@@ -1004,8 +1037 @@
+-    if head_mod is None:
+-        return None, None
+-    h_in_key = f"{head_mod}:in"
+-    if h_in_key not in arr_a or h_in_key not in arr_b:
+-        return None, None
+-    W_orig = _safe_orig(ctx, f"{head_mod}.weight")
+-    if W_orig is None or W_orig.ndim != 2:
+-        return None, None
++    W_orig, b_orig, H_a, H_b = head
+@@ -1013,25 +1039,2 @@
+-    has_hb = f"{head_mod}.bias" in struct["shapes"]
+-    b_orig = _safe_orig(ctx, f"{head_mod}.bias") if has_hb else None
+-    b_head = (
+-        b_orig.astype(np.float64, copy=False)
+-        if b_orig is not None
+-        else np.zeros(W_head.shape[0], dtype=np.float64)
+-    )
+-    H_a = np.asarray(arr_a[h_in_key], dtype=np.float64)
+-    H_b = np.asarray(arr_b[h_in_key], dtype=np.float64)
+-    if H_a.ndim != 2 or H_b.ndim != 2 or H_a.shape[1] != W_head.shape[1]:
+-        return None, None
+-    if not (np.isfinite(H_a).all() and np.isfinite(H_b).all()):
+-        return None, None
+-    logits_a = _extract_logits(arr_a, len(y_a))
+-    logits_b = _extract_logits(arr_b, len(y_b))
+-    if logits_a is None or logits_b is None:
+-        return None, None
+-    # Verify exact linear head equation
+-    pred_a = H_a @ W_head.T + b_head[None, :]
+-    pred_b = H_b @ W_head.T + b_head[None, :]
+-    if np.isfinite(logits_a).all() and np.isfinite(logits_b).all():
+-        err_a = float(np.linalg.norm(pred_a - logits_a)) / (float(np.linalg.norm(logits_a)) + 1e-8)
+-        err_b = float(np.linalg.norm(pred_b - logits_b)) / (float(np.linalg.norm(logits_b)) + 1e-8)
+-        if max(err_a, err_b) > 1e-2:
+-            return None, None
++    has_hb = b_orig is not None
++    b_head = b_orig.astype(np.float64, copy=False) if has_hb else np.zeros(W_head.shape[0], dtype=np.float64)
+@@ -2328,0 +2332,6 @@
++        head = None
++        if struct["head_mod"] is not None:
++            head = _verified_terminal_head(struct, ctx, term_a, term_b, logits_a, logits_b)
++            if head is None:
++                return ("unverified_terminal_interface", None)
++
+@@ -2333 +2342 @@
+-            struct, ctx, term_a, term_b, y_ta, y_tb, base_a, base_b, edit_limit
++            struct, ctx, term_a, term_b, y_ta, y_tb, base_a, base_b, edit_limit, head
+@@ -2375,9 +2384,5 @@
+-        W_head = (
+-            _safe_orig(ctx, f"{struct['head_mod']}.weight").astype(np.float64)
+-            if struct["head_mod"] and _safe_orig(ctx, f"{struct['head_mod']}.weight") is not None
+-            else None
+-        )
+-        b_head = None
+-        if W_head is not None:
+-            bh = _safe_orig(ctx, f"{struct['head_mod']}.bias") if f"{struct['head_mod']}.bias" in struct["shapes"] else None
+-            b_head = bh.astype(np.float64) if bh is not None else np.zeros(W_head.shape[0], dtype=np.float64)
++        W_head = b_head = None
++        if head is not None:
++            W_orig, b_orig, _, _ = head
++            W_head = W_orig.astype(np.float64, copy=False)
++            b_head = b_orig.astype(np.float64, copy=False) if b_orig is not None else np.zeros(W_head.shape[0], dtype=np.float64)

@@ -1,0 +1,98 @@
+--- a/_btw_feature_00391.py
++++ b/_btw_feature_00391.py
+@@ -419,0 +420,13 @@
++
++    def bias_peers(group):
++        if any(node.bias_name is None for node in group):
++            return
++        by_shape = {}
++        for node in group:
++            bias = np.asarray(orig_fn(node.bias_name), dtype=np.float64)
++            if bias.ndim == 1 and bias.size:
++                by_shape.setdefault(bias.shape, []).append((node, bias))
++        for peers in by_shape.values():
++            if len(peers) >= 3:
++                nodes, biases = zip(*peers)
++                yield nodes, np.stack(biases, axis=0)
+@@ -479,3 +492 @@
+-        if all(n.bias_name is not None for n in group):
+-            bs = [np.asarray(orig_fn(n.bias_name), dtype=np.float64) for n in group]
+-            b_stack = np.stack(bs, axis=0)
++        for bias_nodes, b_stack in bias_peers(group):
+@@ -483 +494 @@
+-            for i, node in enumerate(group):
++            for i, node in enumerate(bias_nodes):
+@@ -515,3 +526 @@
+-        if all(n.bias_name is not None for n in group):
+-            bs = [np.asarray(orig_fn(n.bias_name), dtype=np.float64) for n in group]
+-            b_stack = np.stack(bs, axis=0)
++        for bias_nodes, b_stack in bias_peers(group):
+@@ -519 +528 @@
+-            for i, node in enumerate(group):
++            for i, node in enumerate(bias_nodes):
+@@ -890,0 +900,19 @@
++    output_groups = []
++    for group in peers.values():
++        by_width = {}
++        for node in group:
++            observed = stats.get(node.name)
++            width = observed.out_mu_a.size if observed and observed.has_out else node.out_ch
++            by_width.setdefault(width, []).append(node)
++        output_groups.extend(bucket for bucket in by_width.values() if len(bucket) >= 3)
++
++    def peer_bias_reference(node, obs, index):
++        if not node.bias_name or not all(peer.bias_name for _, peer, _ in obs):
++            return None
++        shape = np.asarray(orig_fn(node.bias_name)).shape
++        biases = [np.asarray(orig_fn(peer.bias_name), dtype=np.float32) for j, (_, peer, _) in enumerate(obs)
++                  if j != index]
++        if any(bias.shape != shape for bias in biases):
++            return None
++        return np.median(biases, axis=0).astype(np.float32)
++
+@@ -894,3 +922 @@
+-    for _, group in peers.items():
+-        if len(group) < 3:
+-            continue
++    for group in output_groups:
+@@ -920,3 +946 @@
+-    for (_, _), group in peers.items():
+-        if len(group) < 3:
+-            continue
++    for group in output_groups:
+@@ -968,5 +992 @@
+-                    if node.bias_name and all(o[1].bias_name for o in obs):
+-                        pb_ref = np.median(
+-                            [np.asarray(orig_fn(o[1].bias_name), dtype=np.float32) for j, o in enumerate(obs) if j != k],
+-                            axis=0,
+-                        ).astype(np.float32)
++                    pb_ref = peer_bias_reference(node, obs, k)
+@@ -1058,6 +1078 @@
+-                        pb_ref = None
+-                        if node.bias_name and all(o[1].bias_name for o in obs):
+-                            pb_ref = np.median(
+-                                [np.asarray(orig_fn(o[1].bias_name), dtype=np.float32) for j, o in enumerate(obs) if j != k],
+-                                axis=0,
+-                            ).astype(np.float32)
++                        pb_ref = peer_bias_reference(node, obs, k)
+@@ -1611 +1626,2 @@
+-            if f.static_flag is not None and f.static_flag.kind == "elem_spike" and f.static_flag.flat_indices is not None and prod.weight_name:
++            flag = f.static_flag
++            if flag is not None and flag.node_name == prod.name and flag.kind == "elem_spike" and flag.flat_indices is not None and prod.weight_name:
+@@ -1626 +1642 @@
+-            elif f.static_flag is not None and f.static_flag.kind in ("bias_spike", "peer_affine_bias") and prod.bias_name and f.channels:
++            elif flag is not None and flag.node_name == prod.name and flag.kind in ("bias_spike", "peer_affine_bias") and prod.bias_name and flag.channels:
+@@ -1628,6 +1644,7 @@
+-                if f.peer_b_ref is not None and f.peer_b_ref.shape == b_p.shape:
+-                    b_p[f.channels] = f.peer_b_ref[f.channels].astype(b_p.dtype)
+-                else:
+-                    med_b = float(np.median(b_p))
+-                    b_p[f.channels] = np.float32(med_b)
+-                try_add(f"producer bias outlier fix {prod.name}", "consumer_dc_cancel", "producer", f, {prod.bias_name: b_p})
++                channels = flag.channels
++                if b_p.ndim == 1 and all(0 <= c < b_p.size for c in channels):
++                    if f.peer_b_ref is not None and f.peer_b_ref.shape == b_p.shape:
++                        b_p[channels] = f.peer_b_ref[channels].astype(b_p.dtype)
++                    else:
++                        b_p[channels] = np.median(b_p)
++                    try_add(f"producer bias outlier fix {prod.name}", "consumer_dc_cancel", "producer", f, {prod.bias_name: b_p})

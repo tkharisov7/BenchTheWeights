@@ -1,0 +1,8 @@
+--- a/_btw_feature_00393.py
++++ b/_btw_feature_00393.py
+@@ -1117 +1117 @@
+-            >= 0.45 * np.maximum(np.abs(om_a), np.abs(om_b), 1e-8)
++            >= 0.45 * np.maximum(np.maximum(np.abs(om_a), np.abs(om_b)), 1e-8)
+@@ -1142 +1142 @@
+-                >= 0.45 * np.maximum(np.abs(im_a), np.abs(im_b), 1e-8)
++                >= 0.45 * np.maximum(np.maximum(np.abs(im_a), np.abs(im_b)), 1e-8)

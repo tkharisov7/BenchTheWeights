@@ -122,6 +122,23 @@ git merge origin/autoresearch
 git push origin main
 ```
 
+## R391–R394 diagnostics
+
+The archived R391, R392, and R393 candidates have separate CPU checks and patches. Supply the original solver archives identified by the hashes in the round reports. The checks verify those hashes and do not require benchmark data. Use `--output` with a new path under your home directory to build a diagnostic archive.
+
+```sh
+python -B check_r391.py "$R391_ARCHIVE"
+python -B check_r392_head.py "$R392_ARCHIVE"
+python -B check_r393_maximum.py "$R393_ARCHIVE"
+```
+
+- **R391** groups bias vectors and observed activations by their own shapes and applies indices only to the tensor that produced them. The patched task 20 CPU replay cleared the three failures and reached stage-two screening before its four-minute limit.
+- **R392** requires the candidate's terminal head to reconstruct the observed logits on both splits. Tasks 08 and 09 finished CPU development replays. Task 41 passed an eight-forward smoke check after the candidate fell back to R81.
+- **R393** applies the numeric floor after the pairwise maximum on both input and output statistics.
+- **R394** spent two forwards before abstaining. A [matched CPU replay](probe-cost-replay.md) reproduced its final patch using those reads alone and measured a 0.37314 percentage-point drop in task 30 held-out accuracy relative to R81.
+
+Before a signed evaluation, the supervisor now runs the candidate on public development data for tasks 08, 20, and 41. A recognized candidate NumPy error completes the attempt as an error and skips retries. Unclassified failures keep the existing retry path. Verify the new runtime at a wave boundary before deploying this change.
+
 ## Fork host tools
 
 The fork uses private scratch under `~/.btw-tmp` for local tests, launchers and task builds. The kernel uses a relative Unix socket address, so the full path to the account home can exceed the socket length limit. A socket requested outside the home gets a stable name inside the private scratch directory. An unusable scratch directory stops startup. Container images set their temporary directories inside the container user's home. The builders check the home-scratch label before reusing cached images. Run `scripts/build_images.sh` and regenerate any previously built container tasks to use these defaults.

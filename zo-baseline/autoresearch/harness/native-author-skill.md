@@ -15,6 +15,8 @@ When the exact frozen R81 is the parent, `return fallback.shared_episode(probe)`
 
 Unpack a read as `summary, arrays = ctx.read(request, ids)`. For a read with `outputs=True`, use `arrays["outputs"]`. For a named module the keys are `<name>:out` and, with `module_inputs=True`, `<name>:in`. With `reduce="channel_stats"`, use keys such as `<name>:in:mean` and `<name>:in:var`. Check key presence and shapes before using optional activations. Read the fit labels at the same example IDs as the returned rows.
 
+Use weight, bias, and observed activation shapes independently when grouping tensors or mapping channel indices. Verify that a suspected classifier reconstructs the actual output on both splits before using its logits or mapping repairs through it. NumPy maximum and minimum take two operands. Apply a numeric floor or ceiling in a separate call. Check applicability with metadata before charging a forward. R81 continues with the remaining calls after a probe abstains.
+
 When subsampling a Python list of tensor names with an array of integer indices, gather names with `[names[i] for i in indices]`. Include an input longer than the sampling cap in the proposed local test so the subsampling branch runs.
 
 Use the assignment’s `eligibility_reason_codes` when a code describes why your probe abstained. The supervisor records other reasons locally and sends the next author the code `unclassified_reason`.

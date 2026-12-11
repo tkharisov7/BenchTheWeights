@@ -94,8 +94,8 @@ with TemporaryDirectory(dir=configure_home_scratch()) as tmp:
             assert frozen["archives"] == candidates and self.gpus == ["0", "4"]
             item = (digest, tuple(tasks), tuple(seeds), dev, common)
             evaluations.append(item)
-            if dev:
-                assert tuple(seeds) == (1,) and common
+            if dev and common:
+                assert tuple(seeds) == (1,)
                 assert self.runtime == frozen["dev_runtime"]
                 if len(tasks) == 7:
                     assert list(tasks) == list(panel.values())
@@ -104,6 +104,10 @@ with TemporaryDirectory(dir=configure_home_scratch()) as tmp:
                     assert list(tasks) == list(n.ALL_TASKS)
                     assert n.read(directory / "shortlist.json")["finalist"] == "round-00190"
                     assert digest in (baseline, candidates["round-00190"])
+            elif dev:
+                assert tuple(seeds) == (1,) and self.runtime == signed_runtime
+                assert tuple(tasks) == n.SIGNED_COMPATIBILITY_TASKS
+                assert n.read(self.round / "signed-plan.json")["seeds"] == [1, 2]
             else:
                 assert tuple(seeds) == (1, 2) and not common and self.runtime == signed_runtime
                 assert list(tasks) == list(n.ALL_TASKS)
@@ -166,11 +170,26 @@ with TemporaryDirectory(dir=configure_home_scratch()) as tmp:
         assert signed["disposition"] == "keep" and signed["gate"] == "full"
         assert signed["full"]["groups"] == 42 and signed["full"]["runtime"] == signed_runtime
         assert n.read(selected / "all42-development.json")["selected_at"] == shortlisted["at"]
-        assert [item[0] for item in evaluations[4:]] == [baseline, candidates[selected.name]] * 2
-        assert [item[2] for item in evaluations[4:]] == [(1,), (1,), (1, 2), (1, 2)]
+        candidate = candidates[selected.name]
+        assert evaluations[4:] == [
+            (baseline, n.ALL_TASKS, (1,), True, True),
+            (candidate, n.ALL_TASKS, (1,), True, True),
+            (candidate, n.SIGNED_COMPATIBILITY_TASKS, (1,), True, False),
+            (baseline, n.ALL_TASKS, (1, 2), False, False),
+            (candidate, n.ALL_TASKS, (1, 2), False, False),
+        ]
+        failure = n.BatchFailure("development", 1, root / "fixture.log", [("task-08", 1)])
+        failure.retryable = False
+        with patch.object(worker, "bench", side_effect=failure) as bench:
+            attempt = n.read(selected / "round.json") | {"candidate_sha256": candidate}
+            error = worker.full_evaluation(selected, attempt)
+            bench.assert_called_once_with(candidate, n.SIGNED_COMPATIBILITY_TASKS, (1,), True)
+            assert error["disposition"] == "error" and error["gate"] == "development"
+            assert error["batch_failure"] == failure.details
+            assert error["reason"].startswith("Signed development compatibility failed.")
         followup = campaign.experiment(n, worker, state / shortlisted["specialist"], config)
         assert followup["gate"] == "fresh" and followup["fresh"]["paired_followup"]
-        assert len(evaluations) == 8 and generated.call_count == 1
+        assert len(evaluations) == 9 and generated.call_count == 1
         task = "task-05"
         cached = root/"wrong"
         output = cached/f"{task}-s1-moment"
