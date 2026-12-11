@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**374 finalized rounds** through round 00380. 3 kept, 274 discarded, 97 runner errors.
+**375 finalized rounds** through round 00381. 3 kept, 275 discarded, 97 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -124,6 +124,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00381](rounds/00381.md) | Incumbent-extension of exactly one measured frozen R81 repair stage — Stage 2 (symps_low_dof_refine in frozen Round 00081, round_00081_symps_zo.py, pinned at the primary_source URL | +0.00 | +0.00 | — | — | discard at development |
 | [00380](rounds/00380.md) | Unnormalized Conv2d Signal-Propagation Conservation (SPP) Repair for the image generation domain (exemplified by TAESD, Ollin Boer Bohan&#x27;s norm-free Tiny AutoEncoder for Stable Dif | +0.00 | +0.00 | — | — | discard at development |
 | [00379](rounds/00379.md) | Budgeted post-stall proposal diversity directly grounded in the BenchTheWeights trajectory analysis (Section 5.3 &amp; Figure 7, https://arxiv.org/html/2611.37936v1#S5.SS3) and inspect | +0.00 | — | — | — | discard at quick |
 | [00378](rounds/00378.md) | Directly extends exactly one measured parent repair stage of frozen Round 00081—adaptive.moments in adaptive.py (invoked first in run_round_00081 in round_00081_symps_zo.py, pinned | — | — | — | — | error at runner |
