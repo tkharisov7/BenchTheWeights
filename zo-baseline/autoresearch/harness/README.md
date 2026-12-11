@@ -122,7 +122,9 @@ git push origin main
 
 ## Fork host tools
 
-The fork also changed shared Codex and Antigravity launchers, the image and task builders, the kernel’s scratch location and their tests. Those 17 files are preserved in an [optional Git patch](fork-host-tools.patch) against upstream commit `57f94f8`. To reproduce the fork’s host setup, use a disposable checkout of this contribution and run the following from its root. The scripted Harbor comparison above uses the stock upstream files.
+The fork uses private scratch under `~/.btw-tmp` for local tests, launchers and task builds. The kernel uses a relative Unix socket address, so the full path to the account home can exceed the socket length limit. A socket requested outside the home gets a stable name inside the private scratch directory. An unusable scratch directory stops startup. Container images set their temporary directories inside the container user's home. The builders check the home-scratch label before reusing cached images. Run `scripts/build_images.sh` and regenerate any previously built container tasks to use these defaults.
+
+The [optional Codex launcher patch](fork-host-tools.patch) adds per-trial completion and metrics checks. To run those checks, apply the patch in a disposable checkout of this fork.
 
 ```sh
 patch=zo-baseline/autoresearch/harness/fork-host-tools.patch

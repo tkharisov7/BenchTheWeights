@@ -6,6 +6,7 @@
 # Harbor passes it into the container. Jobs go to ./jobs. The script ends with a leak check over the job
 # folder (file names only).
 set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/../../scripts/home-scratch.sh"
 TASK=${1:?task dir}; MODEL=${2:?model, e.g. claude-opus-5-5}; EFFORT=${3:-xhigh}; K=${4:-1}
 [ -f "$TASK/task.toml" ] || { echo "no task at $TASK"; exit 1; }
 [ -n "${CLAUDE_CODE_OAUTH_TOKEN:-}${ANTHROPIC_API_KEY:-}" ] || { echo "set CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY"; exit 1; }

@@ -2,6 +2,9 @@
 # stack for analysis, and tmux/asciinema for terminal agents. The container has no internet at run time, so
 # nothing can be installed later. No network weights, data, torch or other autograd library.
 FROM python:3.12-slim@sha256:b18b261e1b4974b4f321451ad5251ded85abb22c2b8b262da527dda1d031ab30
+LABEL org.benchtheweights.home-scratch="1"
+ENV TMPDIR=/root/.btw-tmp TMP=/root/.btw-tmp TEMP=/root/.btw-tmp TMUX_TMPDIR=/root/.btw-tmp
+RUN install -d -m 0700 /root/.btw-tmp
 RUN apt-get update && apt-get install -y --no-install-recommends tmux asciinema procps jq less \
     && rm -rf /var/lib/apt/lists/*
 RUN pip install --no-cache-dir numpy==2.1.3 scipy==1.14.1 scikit-learn==1.5.2 pandas==2.2.3 sympy==1.13.3 \

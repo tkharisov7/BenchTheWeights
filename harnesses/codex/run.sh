@@ -13,11 +13,13 @@
 #               passed to Codex as OPENAI_API_KEY with OPENAI_BASE_URL at the Token Plan endpoint ($ALIBABA_BASE_URL)
 # Jobs go to ./jobs. The script ends with a leak check over the job folder (file names only).
 set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/../../scripts/home-scratch.sh"
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 PROVIDER=${1:?provider: openai, openrouter or alibaba}; TASK=${2:?task dir}; MODEL=${3:?model}
 EFFORT=${4:-xhigh}; K=${5:-1}
 [ -f "$TASK/task.toml" ] || { echo "no task at $TASK"; exit 1; }
-AGENT=codex; M="openai/$MODEL"
+export PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}"
+AGENT=openrouter_agent:HomeCodex; M="openai/$MODEL"
 case "$PROVIDER" in
   openai)
     [ -n "${OPENAI_API_KEY:-}" ] || export CODEX_FORCE_AUTH_JSON=1 ;;
@@ -29,7 +31,6 @@ case "$PROVIDER" in
       || { echo "$KEYFILE is not {\"OPENAI_API_KEY\": \"sk-or-...\"}"; exit 1; }
     unset OPENAI_API_KEY CODEX_FORCE_AUTH_JSON
     export CODEX_AUTH_JSON_PATH="$KEYFILE" OPENAI_BASE_URL=http://relay:8080/api/v1
-    export PYTHONPATH="$HERE${PYTHONPATH:+:$PYTHONPATH}"
     AGENT=openrouter_agent:OpenRouterCodex; M="openrouter/$MODEL" ;;
   alibaba)
     KEYFILE=${ALIBABA_KEY_FILE:-$HOME/.config/alibaba/token-plan.env}
@@ -42,7 +43,7 @@ case "$PROVIDER" in
 esac
 JOB=${JOB_NAME:-codex-$PROVIDER-$(basename "$TASK")-$MODEL-$EFFORT-$(date +%m%d-%H%M)}
 RC=0
-${HARBOR:-harbor} run -p "$TASK" -a "$AGENT" -m "$M" \
+${HARBOR:-harbor} run -p "$TASK" --agent-import-path "$AGENT" -m "$M" \
   --ak version="${CODEX_VERSION:-0.167.0}" --ak web_search=disabled --ak reasoning_effort="$EFFORT" \
   -k "$K" -n "$K" -o jobs --job-name "$JOB" || RC=$?
 [ "$RC" = 0 ] || echo "harbor exited with $RC"

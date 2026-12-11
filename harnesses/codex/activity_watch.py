@@ -23,11 +23,18 @@ import subprocess
 import sys
 import time
 import urllib.request
+from pathlib import Path
 
-HOME = os.environ.get("CODEX_HOME", "/tmp/codex-home")
+ACCOUNT = Path.home().resolve()
+if ACCOUNT.is_relative_to("/tmp") or ACCOUNT.is_relative_to("/var/tmp"):
+    raise ValueError("Expected an account home outside system temporary storage")
+SCRATCH = ACCOUNT / ".btw-tmp"
+SESSION_HOME = Path(os.environ.get("CODEX_HOME", SCRATCH / "codex-home")).expanduser()
+if not SESSION_HOME.resolve().is_relative_to(ACCOUNT):
+    raise ValueError("The watcher requires CODEX_HOME under the account home")
 BACKEND = os.environ.get("WSP_BACKEND", "http://backend:8000")
-PIDFILE = "/tmp/wsp-active-watch.pid"
-LOG = "/tmp/wsp-active-watch.log"
+PIDFILE = os.path.join(SCRATCH, "wsp-active-watch.pid")
+LOG = os.path.join(SCRATCH, "wsp-active-watch.log")
 CALLS = ("custom_tool_call", "function_call", "local_shell_call")
 
 
@@ -74,7 +81,7 @@ def watch() -> None:
     turn = None  # start of the current model turn (a tool result came back), or None while a tool runs
     work = False  # the current turn has reasoning or a message
     while True:
-        for f in sorted(glob.glob(os.path.join(HOME, "sessions", "**", "rollout-*.jsonl"), recursive=True)):
+        for f in sorted(glob.glob(os.path.join(SESSION_HOME, "sessions", "**", "rollout-*.jsonl"), recursive=True)):
             try:
                 with open(f) as fh:
                     fh.seek(pos.get(f, 0))
@@ -115,6 +122,9 @@ def watch() -> None:
 
 
 def ensure() -> None:
+    SCRATCH.mkdir(mode=0o700, exist_ok=True)
+    if SCRATCH.is_symlink() or SCRATCH.stat().st_uid != os.getuid() or SCRATCH.stat().st_mode & 0o077:
+        raise ValueError("The watcher requires private scratch under the account home")
     try:
         pid = int(open(PIDFILE).read())
         os.kill(pid, 0)

@@ -7,6 +7,7 @@
 # made a trial fall back to a sign-in prompt. Jobs go to ./jobs. The script ends with a leak check over the job
 # folder (file names only).
 set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/../../scripts/home-scratch.sh"
 HERE=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 TASK=${1:?task dir}; MODEL=${2:?model}; EFFORT=${3:-xhigh}; K=${4:-1}
 [ -f "$TASK/.agy_version" ] || { echo "no Antigravity task at $TASK"; exit 1; }

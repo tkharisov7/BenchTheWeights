@@ -7,10 +7,10 @@ ARG AGY_URL
 ARG AGY_SHA512
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates \
     && rm -rf /var/lib/apt/lists/* \
-    && mkdir -p /root/.local/bin /tmp/agy && cd /tmp/agy \
+    && mkdir -p /root/.local/bin /root/.btw-tmp/agy && cd /root/.btw-tmp/agy \
     && curl -fsSL -o agy.tar.gz "${AGY_URL}" \
     && echo "${AGY_SHA512}  agy.tar.gz" | sha512sum -c - \
     && tar -xzf agy.tar.gz && install -m 0755 antigravity /root/.local/bin/agy \
-    && cd / && rm -rf /tmp/agy \
+    && cd / && rm -rf /root/.btw-tmp/agy \
     && /root/.local/bin/agy --version
 ENV PATH=/root/.local/bin:${PATH}
