@@ -65,7 +65,7 @@ def episode(n, root, digest, output, gpu):
     if (manifest["plan_sha256"] != n.sha(root/"plan.json") or n.sha(source/"dev.pt") != manifest["dev_sha256"]
             or spec["revision"] != n.REVISION or spec["evaluator"] != evaluator_sources(n)
             or spec["fault"] != "clean" or spec["budget"] != 49
-            or digest not in (spec["candidate"], spec["comparator"]) or gpu not in n.BTW42_GPUS):
+            or digest not in (spec["candidate"], spec["comparator"]) or gpu != os.environ.get("CUDA_VISIBLE_DEVICES")):
         raise ValueError("Intact development trial differs from its frozen plan")
     split = t.randomized_split
 
@@ -76,6 +76,7 @@ def episode(n, root, digest, output, gpu):
         return split(folder, case, False, prepare, selection)
 
     t.randomized_split = dev_only
+    n.wave_gpu_class([gpu])
     os.environ.update(GpuGuard(gpu).wait())
     case = t.Case(task, task, "intact development-only", "clean", spec["split_seed"])
     t.run_case(case, "moment", output, spec["solver_seed"], n.archive_path(digest),
@@ -84,8 +85,9 @@ def episode(n, root, digest, output, gpu):
 
 def intact_control(n, worker, folder, digest, comparator, focus):
     recipe = focus["intact"] if isinstance(focus, dict) else dict(plan(1)["intact"], task=focus)
-    if not worker.runtime or recipe["task"] not in n.ALL_TASKS or not worker.gpus or not set(worker.gpus) <= n.BTW42_GPUS:
+    if not worker.runtime or recipe["task"] not in n.ALL_TASKS or not worker.gpus:
         raise n.InvalidTrial("Intact control requires the pinned development runtime")
+    n.wave_gpu_class(worker.gpus)
     spec = dict(recipe, candidate=digest, comparator=comparator, revision=n.REVISION, runtime=worker.runtime,
                 evaluator=evaluator_sources(n))
     root = folder/"specialist-intact"

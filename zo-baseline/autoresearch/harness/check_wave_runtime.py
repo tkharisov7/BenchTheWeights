@@ -1,6 +1,10 @@
 """Ensure frozen score identities respond to scorer and input changes only."""
 
+from contextlib import redirect_stderr, redirect_stdout
+import io
 from pathlib import Path
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
@@ -70,3 +74,61 @@ with TemporaryDirectory(dir=configure_home_scratch()) as tmp:
             assert n.wave_cache_runtime(["4"]) not in (initial, previous)
 
 print("Score changes and missing inputs invalidate the runtime. Author and queue changes preserve it.")
+
+
+# Exercise the actual start/service path without starting an author, service or GPU job.
+with TemporaryDirectory(dir=configure_home_scratch()) as tmp:
+    state = Path(tmp)
+    (state / "btw42.json").touch()
+    saved, stop = state / "service.json", state / "stop"
+    device_class = "NVIDIA RTX 4090, 580.1, 8.9, 24564"
+    queries = []
+
+    def smi(cmd, **kwargs):
+        assert cmd[0:2] == ["nvidia-smi", "-i"] and cmd[3] == "--query-gpu=name,driver_version,compute_cap,memory.total"
+        devices = cmd[2].split(",")
+        queries.append(devices)
+        if "8" in devices:
+            raise subprocess.CalledProcessError(6, cmd)
+        return "\n".join("other, 580.1, 8.9, 24564" if x == "3" else device_class for x in devices)
+
+    def cli(action, *args):
+        with patch.object(sys, "argv", ["btw-autoresearch", action, *args]), redirect_stdout(io.StringIO()):
+            n.cli()
+
+    with (patch.object(n, "STATE", state), patch.object(n.subprocess, "check_output", side_effect=smi),
+          patch.object(n, "preflight"), patch.object(n, "service_active", return_value=False),
+          patch.object(n, "active", return_value=False), patch.object(n.subprocess, "run") as launch,
+          patch.object(n.gemini_author, "skill"), patch.object(n.gemini_author, "model", return_value="fixture"),
+          patch.object(n, "Night") as worker):
+        for explicit, selected in (([], "0"), (["--gpus", "2,0,1"], "2,0,1"), ([], "2,0,1"),
+                                   (["--gpus", "1,0,2"], "1,0,2")):
+            cli("start", *explicit)
+            assert n.read(saved)["gpus"] == selected
+            assert set(queries[-1]) == set(selected.split(",")) | {"4"}
+            cli("run", "--service")
+            worker.assert_called_with(None, selected, None, "gemini")
+            worker.return_value.go.assert_called()
+        assert launch.call_count == 4
+        stop.touch()
+        for value in ("3,1", "8", "0,00", "1,01", "2,2", "00", "0,", "", "-1"):
+            for action in ("start", "run"):
+                with redirect_stderr(io.StringIO()):
+                    try:
+                        cli(action, "--gpus", value)
+                    except SystemExit as exc:
+                        assert exc.code == 2
+                    else:
+                        raise AssertionError((action, value))
+                assert launch.call_count == 4 and worker.call_count == 4 and stop.exists()
+                assert n.read(saved)["gpus"] == "1,0,2"
+        for devices, response in ((["0", "1"], device_class), (["4"], "N/A, 580.1, 8.9, 24564")):
+            with patch.object(n.subprocess, "check_output", return_value=response):
+                try:
+                    n.wave_gpu_class(devices)
+                except n.Paused:
+                    pass
+                else:
+                    raise AssertionError("Incomplete GPU hardware data passed admission")
+
+print("Physical GPU selection, persisted order, reference class and startup admission passed.")

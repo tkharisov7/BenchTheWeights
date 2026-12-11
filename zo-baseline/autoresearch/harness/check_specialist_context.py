@@ -2,6 +2,7 @@
 
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -85,7 +86,8 @@ def intact_check(root):
 
     for name in ("transfer_specialist.py", "fresh_panel_specialist.py"):
         (root/name).write_text("# fixture evaluator\n")
-    n = SimpleNamespace(ALL_TASKS=tuple(plan["cases"]), BTW42_GPUS={"0","4"}, REVISION="revision", PYTHON="python", TRANSFER=root/"transfer.py",
+    admitted = []
+    n = SimpleNamespace(ALL_TASKS=tuple(plan["cases"]), wave_gpu_class=lambda devices: admitted.append(devices), REVISION="revision", PYTHON="python", TRANSFER=root/"transfer.py",
                         read=lambda path: json.loads(path.read_text()), write=write,
                         sha=lambda path: sha256(path.read_bytes()).hexdigest(), eval_env=dict,
                         check_trial=reject_wrong_archive, InvalidTrial=ValueError)
@@ -97,7 +99,7 @@ def intact_check(root):
             n.write(root/"split.json", dict(plan_sha256=n.sha(root/"plan.json")))
             return
         digest, output, gpu = args[4:]
-        assert options["gpu"] and gpu == ("0" if digest == comparator else "4")
+        assert options["gpu"] and gpu == options["env"]["CUDA_VISIBLE_DEVICES"] == ("2" if digest == comparator else "0")
         spec = n.read(root/"plan.json")
         output.mkdir()
         row = dict(experiment_sha256=digest, panel_sha256=n.sha(root/"split.json"), task=spec["task"],
@@ -108,8 +110,9 @@ def intact_check(root):
                    objective="accuracy", forward_passes=3)
         n.write(output/"metrics.json", row)
 
-    worker = SimpleNamespace(runtime="same runtime", gpus=["0","4"], command=command, status=lambda *a,**k: None)
+    worker = SimpleNamespace(runtime="same runtime", gpus=["2","0","1"], command=command, status=lambda *a,**k: None)
     paired = specialist.intact_control(n,worker,root,candidate,comparator,plan)
+    assert admitted == [worker.gpus]
     assert paired["passes"] and paired["comparator"]["abstained"] and not paired["candidate"]["abstained"]
     assert specialist.intact_control(n,worker,root,candidate,comparator,plan) == paired
     assert launches == ["freeze","episode","episode"]
@@ -149,8 +152,16 @@ def intact_check(root):
     t = SimpleNamespace(ASSETS=assets, randomized_split=select, run_case=clean,
                         Case=lambda task, family, stage, fault, seed: SimpleNamespace(task=task,fault=fault))
     guard = SimpleNamespace(GpuGuard=lambda gpu: SimpleNamespace(wait=dict))
-    with patch.object(specialist, "evaluator", return_value=t), patch.dict(sys.modules, gpu_guard=guard):
-        specialist.episode(n,split,candidate,root/"fake-output","4")
+    with (patch.object(specialist, "evaluator", return_value=t), patch.dict(sys.modules, gpu_guard=guard),
+          patch.dict(os.environ, CUDA_VISIBLE_DEVICES="0")):
+        try:
+            specialist.episode(n, split, candidate, root/"fake-output", "4")
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Scorer accepted a GPU outside the worker selection")
+        specialist.episode(n, split, candidate, root/"fake-output", "0")
+        assert admitted[-1] == ["0"]
     assert dev_flags == [False,False]
 
 

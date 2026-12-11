@@ -46,7 +46,6 @@ MOMENT = BENCHMARK.with_name("moment-zo.pyz")
 MOMENT_SHA = "47bb28e5e6175480cc89a7f1aaf809f8fd5b1421613e41d919c4c48d7455bca8"
 QUICK = ("task-05", "task-06", "task-10", "task-12", "task-21", "task-35", "task-38")
 ALL_TASKS = tuple(f"task-{n:02}" for n in range(1, 43))
-BTW42_GPUS = {"0", "4"}
 SIGNED_COMPATIBILITY_TASKS = ("task-08", "task-20", "task-41")
 REVISION = "0cab5c616c421fe482b3d334b66df1b1c8c154f2"
 TOL = 1e-9
@@ -486,12 +485,21 @@ def wave_runtime(device):
                                       [(p.name, sha(p)) for p in paths]]).encode()).hexdigest()
 
 
+def valid_gpu_ids(devices):
+    return (bool(devices) and len(set(devices)) == len(devices)
+            and all(re.fullmatch(r"0|[1-9][0-9]*", device) for device in devices))
+
+
 def wave_gpu_class(devices):
+    if not valid_gpu_ids(devices):
+        raise Paused("Choose distinct physical GPU indices")
     pool = sorted(set(devices) | {"4"})
     profiles = subprocess.check_output(
         ["nvidia-smi", "-i", ",".join(pool), "--query-gpu=name,driver_version,compute_cap,memory.total",
          "--format=csv,noheader,nounits"], text=True, timeout=10).splitlines()
-    if len(profiles) != len(pool) or len(set(profiles)) != 1:
+    fields = profiles[0].split(",") if profiles else ()
+    if (len(profiles) != len(pool) or len(set(profiles)) != 1 or len(fields) != 4
+            or any(field.strip() in ("", "N/A", "[N/A]") for field in fields)):
         raise Paused("BTW42 GPU pool must match the reference GPU 4 hardware and driver")
     return profiles[0]
 
@@ -1392,8 +1400,6 @@ Commit using mcp_btw_research_autoresearch_benchmark(action="checkpoint", round_
         plan_file = folder / "study-plan.json"
         on_domain_screen = plan_file.is_file() and read(plan_file).get("protocol") == "seven-domain-v1"
         if on_domain_screen or (int(folder.name[6:]) >= btw42.START and (STATE / "btw42.json").is_file()):
-            if not set(self.gpus) <= BTW42_GPUS:
-                raise Paused("BTW42 wave mode permits only physical GPUs 0 and 4")
             if (folder / "signed-only.json").is_file():
                 return self.signed_replay(folder)
             config = STATE / "domain-screen.json"
@@ -1536,11 +1542,11 @@ def cli():
     args = parser.parse_args()
     service_config = STATE / "service.json"
     saved = read(service_config) if service_config.is_file() else {}
-    args.gpus = args.gpus or saved.get("gpus", "0,4" if (STATE / "btw42.json").is_file() else "0,2,3,4")
+    if args.gpus is None:
+        args.gpus = saved.get("gpus", "0" if (STATE / "btw42.json").is_file() else "0,2,3,4")
     args.engine = args.engine or saved.get("engine", "gemini")
     if ((args.hours is not None and (not math.isfinite(args.hours) or args.hours <= 0))
-            or not re.fullmatch(r"\d+(?:,\d+)*", args.gpus)
-            or len(set(args.gpus.split(","))) != len(args.gpus.split(","))
+            or not isinstance(args.gpus, str) or not valid_gpu_ids(args.gpus.split(","))
             or (args.rounds is not None and args.rounds < 1)):
         parser.error("Use positive hours, distinct numeric GPUs, and a positive round count")
     STATE.mkdir(mode=0o700, exist_ok=True)
@@ -1608,6 +1614,11 @@ def cli():
         (STATE / "stop").touch()
         print("Stop requested. The worker preserves the current round for a later launch.")
         return
+    if args.action in ("start", "run") and (STATE / "btw42.json").is_file():
+        try:
+            wave_gpu_class(args.gpus.split(","))
+        except (Paused, OSError, subprocess.SubprocessError) as exc:
+            parser.error(f"Cannot admit the requested GPU pool: {exc}")
     if args.engine == "gemini":
         gemini_author.skill()
         gemini_author.model()
@@ -1621,9 +1632,6 @@ def cli():
               f"mean recovery {mean(scores.values()):.2%}, {solves} solves.")
         return
     if args.action == "start":
-        if ((STATE / "btw42.json").is_file()
-                and not set(args.gpus.split(",")) <= BTW42_GPUS):
-            parser.error("BTW42 autoresearch permits only physical GPUs 0 and 4")
         continuous = args.hours is None and args.rounds is None
         stopping = (STATE / "stop").exists()
         if (service_active() and not (continuous and stopping)) or (not continuous and active()):

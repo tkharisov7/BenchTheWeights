@@ -1,0 +1,28 @@
+--- a/src/benchtheweights/engine.py
++++ b/src/benchtheweights/engine.py
+@@ -133,6 +133,7 @@
+         missing = set(self.params) - set(state)
+         if missing:
+             raise ValueError(f"starting weights lack {len(missing)} tensors, e.g. {sorted(missing)[:3]}")
++        self._original_eval: tuple[tuple[int, ...], torch.Tensor] | None = None
+         with torch.no_grad():
+             for n, p in self.params.items():
+                 if tuple(state[n].shape) != tuple(p.shape):
+@@ -425,8 +426,15 @@
+         arrays: dict[str, np.ndarray] = {"index": idx.numpy()}
+         per: dict[str, torch.Tensor] = {}
+         for m in models:
+-            with self._weights(m):
+-                out = M.predict(self.model, self.model_id, data)
++            # Task 19 greedily decodes the same ordered dev examples many times per episode.
++            key = tuple(idx.tolist()) if m == "original" and self.model_id == "extended-task-19" else None
++            if key is not None and self._original_eval is not None and self._original_eval[0] == key:
++                out = self._original_eval[1].clone()
++            else:
++                with self._weights(m):
++                    out = M.predict(self.model, self.model_id, data)
++                if key is not None:
++                    self._original_eval = (key, out.clone())
+             s = self._per_example_score(out, data)
+             per[m] = s
+             summary[m] = self._eval_summary(out, data, s)
