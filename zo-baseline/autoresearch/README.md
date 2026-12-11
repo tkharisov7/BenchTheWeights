@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**378 finalized rounds** through round 00384. 3 kept, 278 discarded, 97 runner errors.
+**379 finalized rounds** through round 00385. 3 kept, 279 discarded, 97 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -120,11 +120,13 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00373](rounds/00373.md) | +0.00 pp | tested (proposal scored) |
 | [00379](rounds/00379.md) | +0.00 pp | unknown |
 | [00382](rounds/00382.md) | +0.00 pp | tested (proposal scored) |
+| [00385](rounds/00385.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00385](rounds/00385.md) | Staged-Joint-Repair with Internal Structural Invariant Retention, grounded in &quot;BenchTheWeights&quot; Section 5.1 and Table 5 (https://arxiv.org/html/2611.37936v1#S5.SS1) and built as a | +0.00 | — | — | — | discard at quick |
 | [00384](rounds/00384.md) | Incumbent-extension of exactly one measured frozen R81 repair stage — Stage 2 (symps_low_dof_refine in frozen Round 00081, round_00081_symps_zo.py, pinned at primary_source) — pres | -0.13 | — | — | — | discard at quick |
 | [00383](rounds/00383.md) | Cross-Modal Cone Geometry, Pre-Projection Affine Pullback, and Dual-Tower Signal-Conservation Repair for Vision-and-Language models (e.g., CLIP, OpenCLIP, SigLIP, BLIP, ViLT, TrOCR | +0.00 | — | — | — | discard at quick |
 | [00382](rounds/00382.md) | Consumer-First Intermediate Signal Localization with Independent Next-Block Witness, grounded in the BenchTheWeights trajectory study (&quot;BenchTheWeights&quot;, Section 5, Figure 13, http | +0.00 | — | — | — | discard at quick |
