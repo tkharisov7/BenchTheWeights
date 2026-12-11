@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**377 finalized rounds** through round 00383. 3 kept, 277 discarded, 97 runner errors.
+**378 finalized rounds** through round 00384. 3 kept, 278 discarded, 97 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -125,6 +125,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00384](rounds/00384.md) | Incumbent-extension of exactly one measured frozen R81 repair stage — Stage 2 (symps_low_dof_refine in frozen Round 00081, round_00081_symps_zo.py, pinned at primary_source) — pres | -0.13 | — | — | — | discard at quick |
 | [00383](rounds/00383.md) | Cross-Modal Cone Geometry, Pre-Projection Affine Pullback, and Dual-Tower Signal-Conservation Repair for Vision-and-Language models (e.g., CLIP, OpenCLIP, SigLIP, BLIP, ViLT, TrOCR | +0.00 | — | — | — | discard at quick |
 | [00382](rounds/00382.md) | Consumer-First Intermediate Signal Localization with Independent Next-Block Witness, grounded in the BenchTheWeights trajectory study (&quot;BenchTheWeights&quot;, Section 5, Figure 13, http | +0.00 | — | — | — | discard at quick |
 | [00381](rounds/00381.md) | Incumbent-extension of exactly one measured frozen R81 repair stage — Stage 2 (symps_low_dof_refine in frozen Round 00081, round_00081_symps_zo.py, pinned at the primary_source URL | +0.00 | +0.00 | — | — | discard at development |
