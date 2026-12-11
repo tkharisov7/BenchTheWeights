@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**375 finalized rounds** through round 00381. 3 kept, 275 discarded, 97 runner errors.
+**377 finalized rounds** through round 00383. 3 kept, 277 discarded, 97 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -119,11 +119,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00370](rounds/00370.md) | +0.00 pp | unknown |
 | [00373](rounds/00373.md) | +0.00 pp | tested (proposal scored) |
 | [00379](rounds/00379.md) | +0.00 pp | unknown |
+| [00382](rounds/00382.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00383](rounds/00383.md) | Cross-Modal Cone Geometry, Pre-Projection Affine Pullback, and Dual-Tower Signal-Conservation Repair for Vision-and-Language models (e.g., CLIP, OpenCLIP, SigLIP, BLIP, ViLT, TrOCR | +0.00 | — | — | — | discard at quick |
+| [00382](rounds/00382.md) | Consumer-First Intermediate Signal Localization with Independent Next-Block Witness, grounded in the BenchTheWeights trajectory study (&quot;BenchTheWeights&quot;, Section 5, Figure 13, http | +0.00 | — | — | — | discard at quick |
 | [00381](rounds/00381.md) | Incumbent-extension of exactly one measured frozen R81 repair stage — Stage 2 (symps_low_dof_refine in frozen Round 00081, round_00081_symps_zo.py, pinned at the primary_source URL | +0.00 | +0.00 | — | — | discard at development |
 | [00380](rounds/00380.md) | Unnormalized Conv2d Signal-Propagation Conservation (SPP) Repair for the image generation domain (exemplified by TAESD, Ollin Boer Bohan&#x27;s norm-free Tiny AutoEncoder for Stable Dif | +0.00 | +0.00 | — | — | discard at development |
 | [00379](rounds/00379.md) | Budgeted post-stall proposal diversity directly grounded in the BenchTheWeights trajectory analysis (Section 5.3 &amp; Figure 7, https://arxiv.org/html/2611.37936v1#S5.SS3) and inspect | +0.00 | — | — | — | discard at quick |
