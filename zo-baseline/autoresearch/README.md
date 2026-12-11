@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**379 finalized rounds** through round 00385. 3 kept, 279 discarded, 97 runner errors.
+**380 finalized rounds** through round 00386. 3 kept, 280 discarded, 97 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -126,6 +126,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00386](rounds/00386.md) | Peer-Manifold Spectral &amp; Affine Signal-Conservation Repair with Exact Readout Verification for scientific neural networks (protein/DNA/molecule transformers such as ESM-2/ChemBERTa | +0.01 | -0.07 | — | — | discard at development |
 | [00385](rounds/00385.md) | Staged-Joint-Repair with Internal Structural Invariant Retention, grounded in &quot;BenchTheWeights&quot; Section 5.1 and Table 5 (https://arxiv.org/html/2611.37936v1#S5.SS1) and built as a | +0.00 | — | — | — | discard at quick |
 | [00384](rounds/00384.md) | Incumbent-extension of exactly one measured frozen R81 repair stage — Stage 2 (symps_low_dof_refine in frozen Round 00081, round_00081_symps_zo.py, pinned at primary_source) — pres | -0.13 | — | — | — | discard at quick |
 | [00383](rounds/00383.md) | Cross-Modal Cone Geometry, Pre-Projection Affine Pullback, and Dual-Tower Signal-Conservation Repair for Vision-and-Language models (e.g., CLIP, OpenCLIP, SigLIP, BLIP, ViLT, TrOCR | +0.00 | — | — | — | discard at quick |
