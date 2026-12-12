@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**393 finalized rounds** through round 00399. 3 kept, 290 discarded, 100 runner errors.
+**395 finalized rounds** through round 00401. 3 kept, 292 discarded, 100 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -124,11 +124,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00388](rounds/00388.md) | +0.00 pp | tested (proposal scored) |
 | [00394](rounds/00394.md) | -2.24 pp | untested (no proposal scored) |
 | [00397](rounds/00397.md) | +0.00 pp | tested (proposal scored) |
+| [00400](rounds/00400.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00401](rounds/00401.md) | Diffusion U-Net Signal-Flow &amp; Conditioning Repair (ddpm_unet_flow_repair), grounded in Jonathan Ho, Ajay Jain, and Pieter Abbeel (NeurIPS 2020), &quot;Denoising Diffusion Probabilistic | +0.00 | — | — | — | discard at quick |
+| [00400](rounds/00400.md) | Consumer-First Signal Localization with Next-Block Independent Verification (_btw_feature_00400.py), packaged as a read-only fallback.shared_episode(probe) specialist over exact fr | +0.00 | — | — | — | discard at quick |
 | [00399](rounds/00399.md) | Incumbent-extension of exactly one measured parent repair stage: frozen Round 00081 Stage 0a structural_priors (adaptive.py, invoked in round_00081_symps_zo.py, pinned in primary_s | +0.00 | -0.07 | — | — | discard at development |
 | [00398](rounds/00398.md) | Spectral Correlation-Trap &amp; Causal Signal-Propagation Repair (SCPR) for the dense prediction domain (segmentation, depth, and spatial dense map prediction), grounded in Charles H. | +0.00 | — | — | — | discard at quick |
 | [00397](rounds/00397.md) | Budgeted Post-Stall Local Diverse Repair (budgeted_local_diverse) for single-head image classifiers, directly motivated by the BenchTheWeights Section 5.3 trajectory analysis (&quot;Ben | +0.00 | -0.03 | — | — | discard at development |
