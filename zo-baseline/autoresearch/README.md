@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**399 finalized rounds** through round 00405. 3 kept, 296 discarded, 100 runner errors.
+**401 finalized rounds** through round 00407. 3 kept, 297 discarded, 101 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -126,11 +126,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00397](rounds/00397.md) | +0.00 pp | tested (proposal scored) |
 | [00400](rounds/00400.md) | +0.00 pp | untested (no proposal scored) |
 | [00403](rounds/00403.md) | -2.24 pp | untested (no proposal scored) |
+| [00406](rounds/00406.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00407](rounds/00407.md) | No frozen proposal | — | — | — | — | error at runner |
+| [00406](rounds/00406.md) | Budgeted Post-Stall Proposal Diversity extending Frozen R81 (round_00081_symps_zo.py), grounded in the BenchTheWeights paper (&quot;BenchTheWeights&quot;, Section 5.3, https://arxiv.org/html | -0.04 | — | — | — | discard at quick |
 | [00405](rounds/00405.md) | Incumbent-extension of exactly one measured parent repair stage: frozen Round 00081 Stage 2 (symps_low_dof_refine in round_00081_symps_zo.py, pinned in primary_source). The extensi | +0.00 | +0.06 | — | — | discard at development |
 | [00404](rounds/00404.md) | Dual-Encoder Cross-Modal Affinity &amp; Residual-Stream Repair (_btw_feature_00404.py), grounded in Kan Wu, Houwen Peng, Zhenghong Zhou, Bin Xiao, Mengchen Liu, Lu Yuan, Hong Xuan, Mic | +0.00 | — | — | — | discard at quick |
 | [00403](rounds/00403.md) | Staged Internal-Invariant Coupled Repair (_btw_feature_00403.py), directly grounded in the BenchTheWeights paper (&quot;BenchTheWeights&quot;, Section 5.1, https://arxiv.org/html/2611.37936v | +0.00 | — | — | — | discard at quick |
