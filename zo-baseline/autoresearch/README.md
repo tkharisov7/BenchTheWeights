@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**396 finalized rounds** through round 00402. 3 kept, 293 discarded, 100 runner errors.
+**398 finalized rounds** through round 00404. 3 kept, 295 discarded, 100 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -125,11 +125,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00394](rounds/00394.md) | -2.24 pp | untested (no proposal scored) |
 | [00397](rounds/00397.md) | +0.00 pp | tested (proposal scored) |
 | [00400](rounds/00400.md) | +0.00 pp | untested (no proposal scored) |
+| [00403](rounds/00403.md) | -2.24 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00404](rounds/00404.md) | Dual-Encoder Cross-Modal Affinity &amp; Residual-Stream Repair (_btw_feature_00404.py), grounded in Kan Wu, Houwen Peng, Zhenghong Zhou, Bin Xiao, Mengchen Liu, Lu Yuan, Hong Xuan, Mic | +0.00 | — | — | — | discard at quick |
+| [00403](rounds/00403.md) | Staged Internal-Invariant Coupled Repair (_btw_feature_00403.py), directly grounded in the BenchTheWeights paper (&quot;BenchTheWeights&quot;, Section 5.1, https://arxiv.org/html/2611.37936v | +0.00 | — | — | — | discard at quick |
 | [00402](rounds/00402.md) | Incumbent-extension of exactly one measured parent repair stage: frozen Round 00081 Stage 2 (symps_low_dof_refine in round_00081_symps_zo.py, pinned in primary_source), complemente | +0.00 | -0.05 | — | — | discard at development |
 | [00401](rounds/00401.md) | Diffusion U-Net Signal-Flow &amp; Conditioning Repair (ddpm_unet_flow_repair), grounded in Jonathan Ho, Ajay Jain, and Pieter Abbeel (NeurIPS 2020), &quot;Denoising Diffusion Probabilistic | +0.00 | — | — | — | discard at quick |
 | [00400](rounds/00400.md) | Consumer-First Signal Localization with Next-Block Independent Verification (_btw_feature_00400.py), packaged as a read-only fallback.shared_episode(probe) specialist over exact fr | +0.00 | — | — | — | discard at quick |
