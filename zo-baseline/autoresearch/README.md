@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**405 finalized rounds** through round 00411. 3 kept, 299 discarded, 103 runner errors.
+**406 finalized rounds** through round 00412. 3 kept, 299 discarded, 104 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -133,6 +133,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00412](rounds/00412.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00411](rounds/00411.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00410](rounds/00410.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00409](rounds/00409.md) | Compact consumer-localization and next-block refinement specialist integrated cleanly into frozen R81 (round_00081_symps_zo.py), replacing the oversized 132,766-byte prior draft wi | +0.00 | — | — | — | discard at quick |
