@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**401 finalized rounds** through round 00407. 3 kept, 297 discarded, 101 runner errors.
+**402 finalized rounds** through round 00408. 3 kept, 298 discarded, 101 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -132,6 +132,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00408](rounds/00408.md) | Incumbent-extension of exactly one measured parent repair stage: Frozen Round 00081 Stage 2 (symps_low_dof_refine in round_00081_symps_zo.py, pinned in primary_source).  Diagnosis | +0.00 | +0.00 | — | — | discard at development |
 | [00407](rounds/00407.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00406](rounds/00406.md) | Budgeted Post-Stall Proposal Diversity extending Frozen R81 (round_00081_symps_zo.py), grounded in the BenchTheWeights paper (&quot;BenchTheWeights&quot;, Section 5.3, https://arxiv.org/html | -0.04 | — | — | — | discard at quick |
 | [00405](rounds/00405.md) | Incumbent-extension of exactly one measured parent repair stage: frozen Round 00081 Stage 2 (symps_low_dof_refine in round_00081_symps_zo.py, pinned in primary_source). The extensi | +0.00 | +0.06 | — | — | discard at development |
