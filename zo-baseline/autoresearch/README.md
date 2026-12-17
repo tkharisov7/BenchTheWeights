@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**410 finalized rounds** through round 00416. 3 kept, 302 discarded, 105 runner errors.
+**411 finalized rounds** through round 00417. 3 kept, 303 discarded, 105 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -135,6 +135,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00417](rounds/00417.md) | Compact incumbent-extension (~36 KB, replacing the oversized 137,209-byte copy by importing the immutable R81 parent modules instead of duplicating them) that wraps and extends exa | +0.00 | +0.00 | — | — | discard at development |
 | [00416](rounds/00416.md) | Gauge-invariant head-space multi-head attention (MHA) repair for speech and audio transformers (e.g., Whisper), executed inside R81&#x27;s shared episode via fallback.shared_episode(pro | +0.00 | — | — | — | discard at quick |
 | [00415](rounds/00415.md) | Budgeted proposal diversity after first-family stall (budgeted_proposal_diversity). Informed by the supplied BenchTheWeights evaluation preprint excerpt for Section 5.3 (https://ar | +0.02 | +0.27 | — | — | discard at development |
 | [00414](rounds/00414.md) | Direct incumbent-extension of the frozen Round 00081 implementation (round_00081_symps_zo.py, pinned at primary_source, and its immutable companion adaptive.py). No external arXiv | -0.84 | — | — | 10.51% | discard at full |
