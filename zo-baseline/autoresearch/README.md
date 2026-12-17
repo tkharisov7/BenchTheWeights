@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.58%** across 42 tasks and two seeds (+3.14 pp versus frozen Moment + margin).
-**416 finalized rounds** through round 00422. 4 kept, 305 discarded, 107 runner errors.
+**417 finalized rounds** through round 00423. 4 kept, 305 discarded, 108 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -136,6 +136,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00423](rounds/00423.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00422](rounds/00422.md) | Compact independent-mechanism specialist (_btw_feature_00422.py, ~34 KB UTF-8, well under the 120,000-byte cap, replacing the oversized 171,412-byte draft without duplicating any f | +0.00 | — | — | — | discard at quick |
 | [00421](rounds/00421.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00420](rounds/00420.md) | Wave 68 slot 1 incumbent-extension wrapping and extending exactly one measured parent repair stage: adaptive.structural_priors in the frozen Round 00081 SymPS-ZO implementation (ro | +0.00 | +0.02 | — | 10.58% | keep at full |
