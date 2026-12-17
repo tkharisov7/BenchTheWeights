@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.58%** across 42 tasks and two seeds (+3.14 pp versus frozen Moment + margin).
-**421 finalized rounds** through round 00427. 4 kept, 305 discarded, 112 runner errors.
+**422 finalized rounds** through round 00428. 4 kept, 305 discarded, 113 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -136,6 +136,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00428](rounds/00428.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00427](rounds/00427.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00426](rounds/00426.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00425](rounds/00425.md) | No frozen proposal | — | — | — | — | error at runner |
