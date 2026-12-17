@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**407 finalized rounds** through round 00413. 3 kept, 299 discarded, 105 runner errors.
+**408 finalized rounds** through round 00414. 3 kept, 300 discarded, 105 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -28,6 +28,7 @@ Mean-first incumbent [00188](rounds/00188.md). Solve-first signed champion [0018
 | 00294 | [00294](rounds/00294.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.53% | +3.09 | -0.01 |
 | 00320 | [00320](rounds/00320.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.53% | +3.09 | -0.01 |
 | 00344 | [00344](rounds/00344.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.54% | +3.10 | +0.00 |
+| 00414 | [00414](rounds/00414.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.51% | +3.07 | -0.02 |
 
 ## Wave 2 matched R81 reference
 
@@ -133,6 +134,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00414](rounds/00414.md) | Direct incumbent-extension of the frozen Round 00081 implementation (round_00081_symps_zo.py, pinned at primary_source, and its immutable companion adaptive.py). No external arXiv | -0.84 | — | — | 10.51% | discard at full |
 | [00413](rounds/00413.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00412](rounds/00412.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00411](rounds/00411.md) | No frozen proposal | — | — | — | — | error at runner |
