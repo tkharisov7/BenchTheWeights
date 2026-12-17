@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 10.58%** across 42 tasks and two seeds (+3.14 pp versus frozen Moment + margin).
-**418 finalized rounds** through round 00424. 4 kept, 305 discarded, 109 runner errors.
+**419 finalized rounds** through round 00425. 4 kept, 305 discarded, 110 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -136,6 +136,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00425](rounds/00425.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00424](rounds/00424.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00423](rounds/00423.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00422](rounds/00422.md) | Compact independent-mechanism specialist (_btw_feature_00422.py, ~34 KB UTF-8, well under the 120,000-byte cap, replacing the oversized 171,412-byte draft without duplicating any f | +0.00 | — | — | — | discard at quick |
