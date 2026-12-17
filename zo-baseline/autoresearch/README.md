@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
-**Signed incumbent 10.54%** across 42 tasks and two seeds (+3.10 pp versus frozen Moment + margin).
-**413 finalized rounds** through round 00419. 3 kept, 304 discarded, 106 runner errors.
+**Signed incumbent 10.58%** across 42 tasks and two seeds (+3.14 pp versus frozen Moment + margin).
+**414 finalized rounds** through round 00420. 4 kept, 304 discarded, 106 runner errors.
 
 ![Signed incumbent and per-round screening results](progress.svg)
 
@@ -11,7 +11,7 @@ The solver uses zero-order information and at most 49 charged forward calls. Pil
 
 ## Signed comparisons
 
-Mean-first incumbent [00188](rounds/00188.md). Solve-first signed champion [00188](rounds/00188.md). This is the local signed ranking, not an official eligibility ruling.
+Mean-first incumbent [00420](rounds/00420.md). Solve-first signed champion [00420](rounds/00420.md). This is the local signed ranking, not an official eligibility ruling.
 
 | Source | Verified in | Design parent | Evaluation incumbent | Seed 1 | Seed 2 | Solves | Recovery | Δ vs Moment | Δ vs incumbent |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -29,6 +29,7 @@ Mean-first incumbent [00188](rounds/00188.md). Solve-first signed champion [0018
 | 00320 | [00320](rounds/00320.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.53% | +3.09 | -0.01 |
 | 00344 | [00344](rounds/00344.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.54% | +3.10 | +0.00 |
 | 00414 | [00414](rounds/00414.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.51% | +3.07 | -0.02 |
+| 00420 | [00420](rounds/00420.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.58% | +3.14 | +0.05 |
 
 ## Wave 2 matched R81 reference
 
@@ -135,6 +136,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00420](rounds/00420.md) | Wave 68 slot 1 incumbent-extension wrapping and extending exactly one measured parent repair stage: adaptive.structural_priors in the frozen Round 00081 SymPS-ZO implementation (ro | +0.00 | +0.02 | — | 10.58% | keep at full |
 | [00419](rounds/00419.md) | Multi-scale pyramid BatchNorm running-moment inverse and hierarchical stage-interface repair (_btw_feature_00419.py, ~36 KB UTF-8, replacing the oversized 153,376-byte draft withou | +0.00 | — | — | — | discard at quick |
 | [00418](rounds/00418.md) | No frozen proposal | — | — | — | — | error at runner |
 | [00417](rounds/00417.md) | Compact incumbent-extension (~36 KB, replacing the oversized 137,209-byte copy by importing the immutable R81 parent modules instead of duplicating them) that wraps and extends exa | +0.00 | +0.00 | — | — | discard at development |
