@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**471 finalized rounds** through round 00477. 6 kept, 349 discarded, 116 runner errors.
+**472 finalized rounds** through round 00478. 6 kept, 350 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -187,6 +187,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00478](rounds/00478.md) | Codex | Extend only the incumbent’s spatial readout repair. Hoerl and Kennard’s paper “Ridge Regression: Biased Estimation for Nonorthogonal Problems” motivates regularizing the residual p | +0.00 | — | — | — | discard at quick |
 | [00477](rounds/00477.md) | Codex | Recover a localized change of channel basis between consecutive hidden affine maps. Peter H. Schönemann’s paper “A generalized solution of the orthogonal Procrustes problem” suppli | +0.00 | — | — | — | discard at quick |
 | [00476](rounds/00476.md) | Codex | Conditional replay of a complementary sparse repair. Yadav et al., “TIES-Merging: Resolving Interference When Merging Models,” motivates separating compatible parameter changes bef | +0.00 | +0.12 | +0.00 | 11.56% | discard at full |
 | [00475](rounds/00475.md) | Codex | Extend exactly one search stage, R415&#x27;s diversity candidate generation, with a continuation of the already successful sparse incumbent. Salimans and Kingma&#x27;s paper “Weight Normaliz | +0.00 | — | — | — | discard at quick |
