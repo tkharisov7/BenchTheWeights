@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="565" viewBox="0 0 1120 565" role="img" aria-labelledby="title desc">
+<title id="title">How much does the mix of tasks matter?</title>
+<desc id="desc">Signed mean recovery change against the incumbent of each round. The 95% task bootstrap range for R188 is entirely above zero. R420, R435 and R443 span zero. R476 touches zero and was discarded after a fresh tie.</desc>
+<rect x="0" y="0" width="1120" height="565" rx="18" fill="#f7fafb" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="10" height="565" rx="5" fill="#006957" stroke="none" stroke-width="1"/>
+<text x="42" y="42" text-anchor="start" font-family="DejaVu Sans Mono,monospace" fill="#006957" font-size="18" font-weight="700">04   /   SIGNED RUNS   /   PAIRED TASK BOOTSTRAP</text>
+<text x="42" y="91" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" fill="#142e41" font-size="33" font-weight="700">How much does the mix of tasks matter?</text>
+<text x="43" y="146" text-anchor="start" font-family="DejaVu Sans Mono,monospace" fill="#465e70" font-size="18" font-weight="700">ROUND</text>
+<text x="154" y="146" text-anchor="start" font-family="DejaVu Sans Mono,monospace" fill="#465e70" font-size="18" font-weight="700">CHANGE</text>
+<text x="349" y="146" text-anchor="start" font-family="DejaVu Sans Mono,monospace" fill="#465e70" font-size="18" font-weight="700">95% RANGE IN PERCENTAGE POINTS</text>
+<text x="895" y="146" text-anchor="start" font-family="DejaVu Sans Mono,monospace" fill="#465e70" font-size="18" font-weight="700">TASKS  + / = / −</text>
+<path d="M375 168L375 462" stroke="#465e70" stroke-width="2.3" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="375" y="491" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" fill="#465e70" font-size="18" font-weight="400">0</text>
+<path d="M482 168L482 462" stroke="#cddde1" stroke-width="1.45" stroke-dasharray="5 5" stroke-linecap="round"/>
+<text x="482" y="491" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" fill="#465e70" font-size="18" font-weight="400">+0.5</text>
+<path d="M589 168L589 462" stroke="#cddde1" stroke-width="1.45" stroke-dasharray="5 5" stroke-linecap="round"/>
+<text x="589" y="491" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" fill="#465e70" font-size="18" font-weight="400">+1.0</text>
+<path d="M696 168L696 462" stroke="#cddde1" stroke-width="1.45" stroke-dasharray="5 5" stroke-linecap="round"/>
+<text x="696" y="491" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" fill="#465e70" font-size="18" font-weight="400">+1.5</text>
+<path d="M803 168L803 462" stroke="#cddde1" stroke-width="1.45" stroke-dasharray="5 5" stroke-linecap="round"/>
+<text x="803" y="491" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" fill="#465e70" font-size="18" font-weight="400">+2.0</text>
+<text x="44" y="206" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" fill="#142e41" font-size="23" font-weight="700">R188</text>
+<text x="151" y="206" text-anchor="start" font-family="DejaVu Sans Mono,monospace" fill="#006957" font-size="23" font-weight="700">+1.015</text>
+<path d="M416.85626 199L824.2609 199" stroke="#006957" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M416.85626 192L416.85626 206" stroke="#006957" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M824.2609 192L824.2609 206" stroke="#006957" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="592.17576" cy="199" r="8" fill="#006957" stroke="#ffffff" stroke-width="2"/>
+<text x="982" y="206" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" fill="#142e41" font-size="21" font-weight="500">9 / 31 / 2</text>
+<text x="44" y="265" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" fill="#142e41" font-size="23" font-weight="700">R420</text>
+<text x="151" y="265" text-anchor="start" font-family="DejaVu Sans Mono,monospace" fill="#006957" font-size="23" font-weight="700">+0.045</text>
+<path d="M364.47334 258L412.61692 258" stroke="#006957" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M364.47334 251L364.47334 265" stroke="#006957" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M412.61692 251L412.61692 265" stroke="#006957" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="384.66852" cy="258" r="8" fill="#006957" stroke="#ffffff" stroke-width="2"/>
+<text x="982" y="265" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" fill="#142e41" font-size="21" font-weight="500">3 / 36 / 3</text>
+<text x="44" y="324" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" fill="#142e41" font-size="23" font-weight="700">R435</text>
+<text x="151" y="324" text-anchor="start" font-family="DejaVu Sans Mono,monospace" fill="#006957" font-size="23" font-weight="700">+0.421</text>
+<path d="M358.78308 317L600.2778 317" stroke="#006957" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M358.78308 310L358.78308 324" stroke="#006957" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M600.2778 310L600.2778 324" stroke="#006957" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="465.11753999999996" cy="317" r="8" fill="#006957" stroke="#ffffff" stroke-width="2"/>
+<text x="982" y="324" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" fill="#142e41" font-size="21" font-weight="500">8 / 30 / 4</text>
+<text x="44" y="383" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" fill="#142e41" font-size="23" font-weight="700">R443</text>
+<text x="151" y="383" text-anchor="start" font-family="DejaVu Sans Mono,monospace" fill="#006957" font-size="23" font-weight="700">+0.452</text>
+<path d="M368.5051 376L662.7122999999999 376" stroke="#006957" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M368.5051 369L368.5051 383" stroke="#006957" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M662.7122999999999 369L662.7122999999999 383" stroke="#006957" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="471.64454" cy="376" r="8" fill="#006957" stroke="#ffffff" stroke-width="2"/>
+<text x="982" y="383" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" fill="#142e41" font-size="21" font-weight="500">2 / 39 / 1</text>
+<text x="44" y="442" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" fill="#142e41" font-size="23" font-weight="700">R476</text>
+<text x="151" y="442" text-anchor="start" font-family="DejaVu Sans Mono,monospace" fill="#a44515" font-size="23" font-weight="700">+0.102</text>
+<path d="M375 435L440.28926 435" stroke="#a44515" stroke-width="4" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M375 428L375 442" stroke="#a44515" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M440.28926 428L440.28926 442" stroke="#a44515" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<rect x="389.7638" y="428" width="14" height="14" rx="1" fill="#a44515" stroke="#ffffff" stroke-width="2"/>
+<text x="982" y="442" text-anchor="middle" font-family="DejaVu Sans Mono,monospace" fill="#142e41" font-size="21" font-weight="500">1 / 41 / 0</text>
+<path d="M43 507L1075 507" stroke="#cddde1" stroke-width="1.2" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="54" cy="536" r="7" fill="#006957" stroke="none" stroke-width="2"/>
+<text x="73" y="543" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" fill="#142e41" font-size="20" font-weight="700">Kept</text>
+<rect x="186" y="529" width="14" height="14" rx="1" fill="#a44515" stroke="none" stroke-width="1"/>
+<text x="212" y="543" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" fill="#142e41" font-size="20" font-weight="700">Discarded</text>
+<text x="1070" y="543" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" fill="#465e70" font-size="18" font-weight="400">Task counts show gains, ties and losses against that round’s incumbent.</text>
+</svg>

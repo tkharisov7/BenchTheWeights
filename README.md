@@ -16,6 +16,8 @@ score and the score of the original network, presented as another network with t
 is not told that anything was changed. It must find the bugs by running the network and reading its weights,
 then repair them with direct edits: no gradients, no training.
 
+> **From this fork** · [Repairing a neural network in 49 calls](zo-baseline/README.md) explains Round 81 and the later zeroth-order experiments. [Live research results](zo-baseline/autoresearch/README.md)
+
 ## Release
 
 | Date | What | Where |

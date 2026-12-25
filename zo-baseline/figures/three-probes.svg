@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="556" viewBox="0 0 1120 556" role="img" aria-labelledby="title desc">
+<title id="title">Three scores suggest a fourth probe</title>
+<desc id="desc">A quadratic through gains −0.06, 0.02 and 0.06 peaks at 0.975. With signal-to-noise ratio two, the next probe moves from 0.65 to 0.845. Its actual score is unknown.</desc>
+<rect x="0" y="0" width="1120" height="556" rx="18" fill="#f7fafb" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="10" height="556" rx="5" fill="#006957" stroke="none" stroke-width="1"/>
+<text x="42" y="42" text-anchor="start" font-family="DejaVu Sans Mono,monospace" fill="#006957" font-size="18" font-weight="700">02   /   R81   /   WORKED EXAMPLE</text>
+<text x="42" y="91" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" fill="#142e41" font-size="33" font-weight="700">Three scores suggest a fourth probe</text>
+<rect x="695" y="129" width="381" height="388" rx="15" fill="#ffffff" stroke="#cddde1" stroke-width="1"/>
+<text x="720" y="170" text-anchor="start" font-family="DejaVu Sans Mono,monospace" fill="#465e70" font-size="18" font-weight="700">MEASURED GAIN</text>
+<text x="722" y="209" text-anchor="start" font-family="DejaVu Sans Mono,monospace" fill="#142e41" font-size="21" font-weight="500">x = −0.65</text>
+<text x="1043" y="209" text-anchor="end" font-family="DejaVu Sans Mono,monospace" fill="#142e41" font-size="22" font-weight="400">−0.060</text>
+<text x="722" y="244" text-anchor="start" font-family="DejaVu Sans Mono,monospace" fill="#142e41" font-size="21" font-weight="500">x =  0.00</text>
+<text x="1043" y="244" text-anchor="end" font-family="DejaVu Sans Mono,monospace" fill="#142e41" font-size="22" font-weight="400">+0.020</text>
+<text x="722" y="279" text-anchor="start" font-family="DejaVu Sans Mono,monospace" fill="#142e41" font-size="21" font-weight="500">x = +0.65</text>
+<text x="1043" y="279" text-anchor="end" font-family="DejaVu Sans Mono,monospace" fill="#006957" font-size="22" font-weight="700">+0.060</text>
+<path d="M720 302L1052 302" stroke="#cddde1" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="720" y="344" text-anchor="start" font-family="DejaVu Sans Mono,monospace" fill="#006957" font-size="18" font-weight="700">NEXT PROBE</text>
+<text x="720" y="386" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" fill="#142e41" font-size="21" font-weight="400">Best measured x</text>
+<text x="1051" y="386" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" fill="#142e41" font-size="22" font-weight="700">0.650</text>
+<text x="720" y="424" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" fill="#142e41" font-size="21" font-weight="400">Fitted peak</text>
+<text x="1051" y="424" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" fill="#142e41" font-size="22" font-weight="700">0.975</text>
+<rect x="713" y="446" width="344" height="51" rx="8" fill="#daf2e9" stroke="none" stroke-width="1"/>
+<text x="726" y="480" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" fill="#006957" font-size="20" font-weight="700">60% of the way</text>
+<text x="1042" y="480" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" fill="#006957" font-size="23" font-weight="700">0.845</text>
+<path d="M110 451.2L656 451.2" stroke="#cddde1" stroke-width="1.4" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="98" y="457.2" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" fill="#465e70" font-size="17" font-weight="400">−0.06</text>
+<path d="M110 387.6L656 387.6" stroke="#cddde1" stroke-width="1.4" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="98" y="393.6" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" fill="#465e70" font-size="17" font-weight="400">−0.03</text>
+<path d="M110 324L656 324" stroke="#465e70" stroke-width="2" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="98" y="330" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" fill="#465e70" font-size="17" font-weight="400">0.00</text>
+<path d="M110 260.4L656 260.4" stroke="#cddde1" stroke-width="1.4" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="98" y="266.4" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" fill="#465e70" font-size="17" font-weight="400">+0.03</text>
+<path d="M110 196.8L656 196.8" stroke="#cddde1" stroke-width="1.4" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="98" y="202.8" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" fill="#465e70" font-size="17" font-weight="400">+0.06</text>
+<text x="111" y="147" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" fill="#465e70" font-size="21" font-weight="700">Paired gain</text>
+<path d="M113.85 471.13 L118.86 464.77 L123.87 458.49 L128.88 452.28 L133.88 446.14 L138.89 440.07 L143.9 434.07 L148.91 428.14 L153.92 422.29 L158.93 416.51 L163.94 410.8 L168.94 405.16 L173.95 399.59 L178.96 394.09 L183.97 388.67 L188.98 383.32 L193.99 378.04 L198.99 372.83 L204 367.69 L209.01 362.63 L214.02 357.63 L219.03 352.71 L224.04 347.86 L229.05 343.08 L234.05 338.37 L239.06 333.74 L244.07 329.17 L249.08 324.68 L254.09 320.26 L259.1 315.91 L264.11 311.64 L269.11 307.43 L274.12 303.3 L279.13 299.24 L284.14 295.25 L289.15 291.33 L294.16 287.48 L299.16 283.71 L304.17 280 L309.18 276.37 L314.19 272.81 L319.2 269.32 L324.21 265.91 L329.22 262.56 L334.22 259.29 L339.23 256.09 L344.24 252.96 L349.25 249.9 L354.26 246.91 L359.27 244 L364.28 241.15 L369.28 238.38 L374.29 235.68 L379.3 233.06 L384.31 230.5 L389.32 228.01 L394.33 225.6 L399.33 223.26 L404.34 220.99 L409.35 218.79 L414.36 216.67 L419.37 214.61 L424.38 212.63 L429.39 210.72 L434.39 208.88 L439.4 207.11 L444.41 205.42 L449.42 203.79 L454.43 202.24 L459.44 200.76 L464.45 199.35 L469.45 198.01 L474.46 196.75 L479.47 195.55 L484.48 194.43 L489.49 193.38 L494.5 192.4 L499.5 191.49 L504.51 190.66 L509.52 189.9 L514.53 189.2 L519.54 188.58 L524.55 188.03 L529.56 187.56 L534.56 187.15 L539.57 186.82 L544.58 186.56 L549.59 186.37 L554.6 186.25 L559.61 186.2 L564.62 186.23 L569.62 186.32 L574.63 186.49 L579.64 186.73 L584.65 187.04 L589.66 187.43 L594.67 187.88 L599.67 188.41 L604.68 189.01 L609.69 189.68 L614.7 190.42 L619.71 191.23 L624.72 192.12 L629.73 193.07 L634.73 194.1 L639.74 195.2 L644.75 196.37 L649.76 197.62 L654.77 198.93 L659.78 200.32 L664.79 201.78 " stroke="#142e41" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M129.75 451.2L129.75 324" stroke="#225b8b" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
+<circle cx="129.75" cy="451.2" r="8" fill="#225b8b" stroke="#ffffff" stroke-width="2"/>
+<text x="129.75" y="494" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" fill="#465e70" font-size="19" font-weight="700">−0.65</text>
+<path d="M302 281.6L302 324" stroke="#225b8b" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
+<circle cx="302" cy="281.6" r="8" fill="#225b8b" stroke="#ffffff" stroke-width="2"/>
+<text x="302" y="494" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" fill="#465e70" font-size="19" font-weight="700">0</text>
+<path d="M474.25 196.8L474.25 324" stroke="#225b8b" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round"/>
+<circle cx="474.25" cy="196.8" r="8" fill="#225b8b" stroke="#ffffff" stroke-width="2"/>
+<text x="462.25" y="494" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" fill="#465e70" font-size="19" font-weight="700">+0.65</text>
+<path d="M525.92 193L525.92 457" stroke="#006957" stroke-width="2.6" stroke-dasharray="6 6" stroke-linecap="round"/>
+<circle cx="560.38" cy="186.2" r="6" fill="#ffffff" stroke="#142e41" stroke-width="3"/>
+<path d="M518.92 448 l7 11 7 -11Z" stroke="#006957" stroke-width="2" fill="#006957" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="531.92" y="494" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" fill="#006957" font-size="19" font-weight="700">0.845</text>
+<text x="381" y="532" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" fill="#465e70" font-size="20" font-weight="700">Scale adjustment x</text>
+<path d="M472 148L503 148" stroke="#142e41" stroke-width="1.7" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M503 148L557.38 177.2" stroke="#142e41" stroke-width="1.7" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="459" y="154" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" fill="#142e41" font-size="19" font-weight="700">Fitted peak</text>
+</svg>

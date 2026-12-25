@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="463" viewBox="0 0 1120 463" role="img" aria-labelledby="title desc">
+<title id="title">The best step stopped halfway to reflection</title>
+<desc id="desc">The input centroid contribution changes from c to half c to zero to negative c. The measured gain peaks at t=1, where the selected contribution is removed. Data are development scores, not normalized recovery.</desc>
+<rect x="0" y="0" width="1120" height="463" rx="18" fill="#f7fafb" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="10" height="463" rx="5" fill="#006957" stroke="none" stroke-width="1"/>
+<text x="42" y="42" text-anchor="start" font-family="DejaVu Sans Mono,monospace" fill="#006957" font-size="18" font-weight="700">03   /   R443   /   TASK 12   /   DEVELOPMENT SEED 1</text>
+<text x="42" y="91" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" fill="#142e41" font-size="33" font-weight="700">The best step stopped halfway to reflection</text>
+<text x="46" y="150" text-anchor="start" font-family="DejaVu Sans Mono,monospace" fill="#465e70" font-size="18" font-weight="700">EDIT STRENGTH</text>
+<text x="383" y="150" text-anchor="start" font-family="DejaVu Sans Mono,monospace" fill="#465e70" font-size="18" font-weight="700">MEAN CONTRIBUTION</text>
+<text x="723" y="150" text-anchor="start" font-family="DejaVu Sans Mono,monospace" fill="#465e70" font-size="18" font-weight="700">PAIRED SCREEN GAIN</text>
+<text x="51" y="207" text-anchor="start" font-family="DejaVu Sans Mono,monospace" fill="#142e41" font-size="22" font-weight="700">t = 0.5</text>
+<text x="181" y="207" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" fill="#225b8b" font-size="22" font-weight="700">Dampen</text>
+<path d="M365 200L593 200" stroke="#cddde1" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M478 188L478 212" stroke="#465e70" stroke-width="1.6" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M478 200L532 200" stroke="#225b8b" stroke-width="5" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="532" cy="200" r="8" fill="#225b8b" stroke="#ffffff" stroke-width="2"/>
+<text x="614" y="207" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" fill="#225b8b" font-size="22" font-weight="700">½ c</text>
+<rect x="723" y="189" width="219" height="22" rx="5" fill="#ffffff" stroke="#cddde1" stroke-width="1"/>
+<rect x="723" y="189" width="184.2958" height="22" rx="5" fill="#225b8b" stroke="none" stroke-width="1"/>
+<text x="1064" y="207" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" fill="#225b8b" font-size="21" font-weight="700">0.025246</text>
+<rect x="34" y="240" width="1051" height="68" rx="9" fill="#daf2e9" stroke="none" stroke-width="1"/>
+<text x="51" y="281" text-anchor="start" font-family="DejaVu Sans Mono,monospace" fill="#142e41" font-size="22" font-weight="700">t = 1</text>
+<text x="181" y="281" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" fill="#006957" font-size="22" font-weight="700">Remove</text>
+<path d="M365 274L593 274" stroke="#cddde1" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M478 262L478 286" stroke="#465e70" stroke-width="1.6" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M478 274L478 274" stroke="#006957" stroke-width="5" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="478" cy="274" r="8" fill="#006957" stroke="#ffffff" stroke-width="2"/>
+<text x="614" y="281" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" fill="#006957" font-size="22" font-weight="700">0</text>
+<rect x="723" y="263" width="219" height="22" rx="5" fill="#ffffff" stroke="#cddde1" stroke-width="1"/>
+<rect x="723" y="263" width="196.7934" height="22" rx="5" fill="#006957" stroke="none" stroke-width="1"/>
+<text x="1064" y="281" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" fill="#006957" font-size="21" font-weight="700">0.026958</text>
+<text x="51" y="355" text-anchor="start" font-family="DejaVu Sans Mono,monospace" fill="#142e41" font-size="22" font-weight="700">t = 2</text>
+<text x="181" y="355" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" fill="#225b8b" font-size="22" font-weight="700">Reflect</text>
+<path d="M365 348L593 348" stroke="#cddde1" stroke-width="3" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M478 336L478 360" stroke="#465e70" stroke-width="1.6" stroke-dasharray="none" stroke-linecap="round"/>
+<path d="M478 348L370 348" stroke="#225b8b" stroke-width="5" stroke-dasharray="none" stroke-linecap="round"/>
+<circle cx="370" cy="348" r="8" fill="#225b8b" stroke="#ffffff" stroke-width="2"/>
+<text x="614" y="355" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" fill="#225b8b" font-size="22" font-weight="700">−c</text>
+<rect x="723" y="337" width="219" height="22" rx="5" fill="#ffffff" stroke="#cddde1" stroke-width="1"/>
+<rect x="723" y="337" width="184.2958" height="22" rx="5" fill="#225b8b" stroke="none" stroke-width="1"/>
+<text x="1064" y="355" text-anchor="end" font-family="DejaVu Sans,Arial,sans-serif" fill="#225b8b" font-size="21" font-weight="700">0.025246</text>
+<path d="M42 394L1076 394" stroke="#cddde1" stroke-width="1.5" stroke-dasharray="none" stroke-linecap="round"/>
+<text x="46" y="436" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" fill="#142e41" font-size="22" font-weight="700">Locked check for t = 1</text>
+<text x="375" y="436" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" fill="#006957" font-size="22" font-weight="700">Gain +0.020383</text>
+<text x="659" y="436" text-anchor="start" font-family="DejaVu Sans,Arial,sans-serif" fill="#465e70" font-size="22" font-weight="500">2 × standard error = 0.009822</text>
+</svg>
