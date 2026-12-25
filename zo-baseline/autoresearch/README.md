@@ -1,35 +1,70 @@
 # BenchTheWeights zeroth-order autoresearch
 
-**Signed incumbent 10.58%** across 42 tasks and two seeds (+3.14 pp versus frozen Moment + margin).
-**425 finalized rounds** through round 00431. 4 kept, 305 discarded, 116 runner errors.
+**Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
+**469 finalized rounds** through round 00475. 6 kept, 347 discarded, 116 runner errors.
 
-![Signed incumbent and per-round screening results](progress.svg)
+**Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
+
+![Signed incumbent, round screens and paired development checks](progress.svg)
 
 [Research waves](waves/README.md) · [TSV ledger](results.tsv) · [Round reports](rounds) · [Frozen baseline](checkpoints/baseline) · [Lessons](lessons.md) · [Parked checkpoints](pending.tsv)
 
 The solver uses zero-order information and at most 49 charged forward calls. Pilot, development and fresh-transfer columns are deltas from the applicable control in percentage points. Only the signed column contains signed scores from all 42 tasks. A dash means the stage was not run. Pending designs and private evaluator data are not published.
 
+## Codex and Neon development
+
+These checks compare each candidate with its own parent. The second seed runs only after a gain on the first. The table shows the smallest change across the seeds tested. A check can finish before its round receives a decision. Only signed evaluation changes the incumbent.
+
+| Author | Targets | Transfer checks | Two-seed gains | New two-seed solves |
+| --- | ---: | ---: | ---: | ---: |
+| Codex | 21 | 3 | 1 | 0 |
+| Neon | 20 | 20 | 1 | 0 |
+
+[All paired development checks](development.tsv) · Most recent source rounds
+
+| Round | Author | Case | Task | Seeds | Minimum Δ (pp) | Scored edit |
+| --- | --- | --- | --- | ---: | ---: | --- |
+| 00477 | Codex | target | task-39 | 1 | +0.00 | no |
+| 00476 | Neon | transfer | task-23 | 1 | +0.00 | yes |
+| 00476 | Neon | transfer | task-10 | 1 | +0.00 | no |
+| 00476 | Neon | target | task-01 | 1 | +0.00 | yes |
+| 00476 | Codex | target | task-01 | 1 | +0.00 | no |
+| 00475 | Neon | target | task-10 | 1 | +0.00 | no |
+| 00475 | Codex | target | task-10 | 1 | +0.00 | no |
+| 00474 | Neon | target | task-29 | 1 | +0.00 | yes |
+| 00474 | Codex | target | task-29 | 1 | +0.00 | no |
+| 00473 | Neon | transfer | task-15 | 1 | +0.00 | no |
+| 00473 | Codex | transfer | task-15 | 1 | +0.00 | no |
+| 00473 | Neon | target | task-03 | 1 | +0.00 | no |
+
 ## Signed comparisons
 
-Mean-first incumbent [00420](rounds/00420.md). Solve-first signed champion [00420](rounds/00420.md). This is the local signed ranking, not an official eligibility ruling.
+Mean-first incumbent [00443](rounds/00443.md). Solve-first signed champion [00443](rounds/00443.md). This is the local signed ranking, not an official eligibility ruling.
 
-| Source | Verified in | Design parent | Evaluation incumbent | Seed 1 | Seed 2 | Solves | Recovery | Δ vs Moment | Δ vs incumbent |
-| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 00000 | [00000](waves/search-protocol.md) | — | — | 0/42 | 0/42 | 0/84 | 7.44% | +0.00 | +0.00 |
-| 00182 | [00186](rounds/00186.md) | 00076 | 00000 | 1/42 | 1/42 | 2/84 | 8.65% | +1.21 | +1.21 |
-| 00076 | [00187](rounds/00187.md) | 00000 | 00186 | 1/42 | 1/42 | 2/84 | 9.52% | +2.08 | +0.87 |
-| 00081 | [00188](rounds/00188.md) | 00000 | 00187 | 1/42 | 1/42 | 2/84 | 10.54% | +3.10 | +1.01 |
-| 00182 | [00189](rounds/00189.md) | 00076 | 00188 | 1/42 | 1/42 | 2/84 | 8.65% | +1.21 | -1.89 |
-| 00200 | [00200](rounds/00200.md) | 00081 | 00188 | 0/42 | 0/42 | 0/84 | 6.68% | -0.76 | -3.86 |
-| 00213 | [00213](rounds/00213.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 8.33% | +0.89 | -2.20 |
-| 00227 | [00227](rounds/00227.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 8.49% | +1.05 | -2.05 |
-| 00236 | [00236](rounds/00236.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.54% | +3.10 | +0.00 |
-| 00270 | [00270](rounds/00270.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.54% | +3.10 | +0.00 |
-| 00294 | [00294](rounds/00294.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.53% | +3.09 | -0.01 |
-| 00320 | [00320](rounds/00320.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.53% | +3.09 | -0.01 |
-| 00344 | [00344](rounds/00344.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.54% | +3.10 | +0.00 |
-| 00414 | [00414](rounds/00414.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.51% | +3.07 | -0.02 |
-| 00420 | [00420](rounds/00420.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 10.58% | +3.14 | +0.05 |
+| Source | Verified in | Design parent | Evaluation incumbent | Seed 1 | Seed 2 | Solves | Both seeds | Recovery | Δ vs Moment | Δ vs incumbent |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 00000 | [00000](waves/search-protocol.md) | — | — | 0/42 | 0/42 | 0/84 | 0/42 | 7.44% | +0.00 | +0.00 |
+| 00182 | [00186](rounds/00186.md) | 00076 | 00000 | 1/42 | 1/42 | 2/84 | 1/42 | 8.65% | +1.21 | +1.21 |
+| 00076 | [00187](rounds/00187.md) | 00000 | 00186 | 1/42 | 1/42 | 2/84 | 1/42 | 9.52% | +2.08 | +0.87 |
+| 00081 | [00188](rounds/00188.md) | 00000 | 00187 | 1/42 | 1/42 | 2/84 | 1/42 | 10.54% | +3.10 | +1.01 |
+| 00182 | [00189](rounds/00189.md) | 00076 | 00188 | 1/42 | 1/42 | 2/84 | 1/42 | 8.65% | +1.21 | -1.89 |
+| 00200 | [00200](rounds/00200.md) | 00081 | 00188 | 0/42 | 0/42 | 0/84 | 0/42 | 6.68% | -0.76 | -3.86 |
+| 00213 | [00213](rounds/00213.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 1/42 | 8.33% | +0.89 | -2.20 |
+| 00227 | [00227](rounds/00227.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 1/42 | 8.49% | +1.05 | -2.05 |
+| 00236 | [00236](rounds/00236.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 1/42 | 10.54% | +3.10 | +0.00 |
+| 00270 | [00270](rounds/00270.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 1/42 | 10.54% | +3.10 | +0.00 |
+| 00294 | [00294](rounds/00294.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 1/42 | 10.53% | +3.09 | -0.01 |
+| 00320 | [00320](rounds/00320.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 1/42 | 10.53% | +3.09 | -0.01 |
+| 00344 | [00344](rounds/00344.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 1/42 | 10.54% | +3.10 | +0.00 |
+| 00414 | [00414](rounds/00414.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 1/42 | 10.51% | +3.07 | -0.02 |
+| 00420 | [00420](rounds/00420.md) | 00081 | 00188 | 1/42 | 1/42 | 2/84 | 1/42 | 10.58% | +3.14 | +0.05 |
+| 00433 | [00433](rounds/00433.md) | 00420 | 00420 | 1/42 | 1/42 | 2/84 | 1/42 | 10.58% | +3.14 | +0.00 |
+| 00415 | [00435](rounds/00435.md) | 00081 | 00420 | 1/42 | 1/42 | 2/84 | 1/42 | 11.00% | +3.56 | +0.42 |
+| 00441 | [00441](rounds/00441.md) | 00415 | 00435 | 1/42 | 1/42 | 2/84 | 1/42 | 11.00% | +3.56 | +0.00 |
+| 00443 | [00443](rounds/00443.md) | 00415 | 00435 | 1/42 | 1/42 | 2/84 | 1/42 | 11.45% | +4.01 | +0.45 |
+| 00455 | [00455](rounds/00455.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.42% | +3.98 | -0.03 |
+| 00457 | [00457](rounds/00457.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.45% | +4.01 | -0.00 |
+| 00465 | [00465](rounds/00465.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.45% | +4.01 | +0.00 |
 
 ## Wave 2 matched R81 reference
 
@@ -131,436 +166,494 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00406](rounds/00406.md) | +0.00 pp | tested (proposal scored) |
 | [00409](rounds/00409.md) | +0.00 pp | untested (no proposal scored) |
 | [00415](rounds/00415.md) | +0.00 pp | tested (proposal scored) |
+| [00433](rounds/00433.md) | +0.00 pp | untested (no proposal scored) |
+| [00437](rounds/00437.md) | +0.00 pp | tested (proposal scored) |
+| [00440](rounds/00440.md) | +0.00 pp | untested (no proposal scored) |
+| [00443](rounds/00443.md) | +0.00 pp | tested (proposal scored) |
+| [00446](rounds/00446.md) | +0.00 pp | untested (no proposal scored) |
+| [00449](rounds/00449.md) | +0.00 pp | untested (no proposal scored) |
+| [00452](rounds/00452.md) | +0.00 pp | untested (no proposal scored) |
+| [00455](rounds/00455.md) | +0.00 pp | tested (proposal scored) |
+| [00458](rounds/00458.md) | +0.00 pp | untested (no proposal scored) |
+| [00461](rounds/00461.md) | +0.00 pp | untested (no proposal scored) |
+| [00464](rounds/00464.md) | +0.00 pp | untested (no proposal scored) |
+| [00467](rounds/00467.md) | +0.00 pp | untested (no proposal scored) |
+| [00470](rounds/00470.md) | +0.00 pp | tested (proposal scored) |
+| [00473](rounds/00473.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
-| Round | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| [00431](rounds/00431.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00430](rounds/00430.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00429](rounds/00429.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00428](rounds/00428.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00427](rounds/00427.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00426](rounds/00426.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00425](rounds/00425.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00424](rounds/00424.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00423](rounds/00423.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00422](rounds/00422.md) | Compact independent-mechanism specialist (_btw_feature_00422.py, ~34 KB UTF-8, well under the 120,000-byte cap, replacing the oversized 171,412-byte draft without duplicating any f | +0.00 | — | — | — | discard at quick |
-| [00421](rounds/00421.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00420](rounds/00420.md) | Wave 68 slot 1 incumbent-extension wrapping and extending exactly one measured parent repair stage: adaptive.structural_priors in the frozen Round 00081 SymPS-ZO implementation (ro | +0.00 | +0.02 | — | 10.58% | keep at full |
-| [00419](rounds/00419.md) | Multi-scale pyramid BatchNorm running-moment inverse and hierarchical stage-interface repair (_btw_feature_00419.py, ~36 KB UTF-8, replacing the oversized 153,376-byte draft withou | +0.00 | — | — | — | discard at quick |
-| [00418](rounds/00418.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00417](rounds/00417.md) | Compact incumbent-extension (~36 KB, replacing the oversized 137,209-byte copy by importing the immutable R81 parent modules instead of duplicating them) that wraps and extends exa | +0.00 | +0.00 | — | — | discard at development |
-| [00416](rounds/00416.md) | Gauge-invariant head-space multi-head attention (MHA) repair for speech and audio transformers (e.g., Whisper), executed inside R81&#x27;s shared episode via fallback.shared_episode(pro | +0.00 | — | — | — | discard at quick |
-| [00415](rounds/00415.md) | Budgeted proposal diversity after first-family stall (budgeted_proposal_diversity). Informed by the supplied BenchTheWeights evaluation preprint excerpt for Section 5.3 (https://ar | +0.02 | +0.27 | — | — | discard at development |
-| [00414](rounds/00414.md) | Direct incumbent-extension of the frozen Round 00081 implementation (round_00081_symps_zo.py, pinned at primary_source, and its immutable companion adaptive.py). No external arXiv | -0.84 | — | — | 10.51% | discard at full |
-| [00413](rounds/00413.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00412](rounds/00412.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00411](rounds/00411.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00410](rounds/00410.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00409](rounds/00409.md) | Compact consumer-localization and next-block refinement specialist integrated cleanly into frozen R81 (round_00081_symps_zo.py), replacing the oversized 132,766-byte prior draft wi | +0.00 | — | — | — | discard at quick |
-| [00408](rounds/00408.md) | Incumbent-extension of exactly one measured parent repair stage: Frozen Round 00081 Stage 2 (symps_low_dof_refine in round_00081_symps_zo.py, pinned in primary_source).  Diagnosis | +0.00 | +0.00 | — | — | discard at development |
-| [00407](rounds/00407.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00406](rounds/00406.md) | Budgeted Post-Stall Proposal Diversity extending Frozen R81 (round_00081_symps_zo.py), grounded in the BenchTheWeights paper (&quot;BenchTheWeights&quot;, Section 5.3, https://arxiv.org/html | -0.04 | — | — | — | discard at quick |
-| [00405](rounds/00405.md) | Incumbent-extension of exactly one measured parent repair stage: frozen Round 00081 Stage 2 (symps_low_dof_refine in round_00081_symps_zo.py, pinned in primary_source). The extensi | +0.00 | +0.06 | — | — | discard at development |
-| [00404](rounds/00404.md) | Dual-Encoder Cross-Modal Affinity &amp; Residual-Stream Repair (_btw_feature_00404.py), grounded in Kan Wu, Houwen Peng, Zhenghong Zhou, Bin Xiao, Mengchen Liu, Lu Yuan, Hong Xuan, Mic | +0.00 | — | — | — | discard at quick |
-| [00403](rounds/00403.md) | Staged Internal-Invariant Coupled Repair (_btw_feature_00403.py), directly grounded in the BenchTheWeights paper (&quot;BenchTheWeights&quot;, Section 5.1, https://arxiv.org/html/2611.37936v | +0.00 | — | — | — | discard at quick |
-| [00402](rounds/00402.md) | Incumbent-extension of exactly one measured parent repair stage: frozen Round 00081 Stage 2 (symps_low_dof_refine in round_00081_symps_zo.py, pinned in primary_source), complemente | +0.00 | -0.05 | — | — | discard at development |
-| [00401](rounds/00401.md) | Diffusion U-Net Signal-Flow &amp; Conditioning Repair (ddpm_unet_flow_repair), grounded in Jonathan Ho, Ajay Jain, and Pieter Abbeel (NeurIPS 2020), &quot;Denoising Diffusion Probabilistic | +0.00 | — | — | — | discard at quick |
-| [00400](rounds/00400.md) | Consumer-First Signal Localization with Next-Block Independent Verification (_btw_feature_00400.py), packaged as a read-only fallback.shared_episode(probe) specialist over exact fr | +0.00 | — | — | — | discard at quick |
-| [00399](rounds/00399.md) | Incumbent-extension of exactly one measured parent repair stage: frozen Round 00081 Stage 0a structural_priors (adaptive.py, invoked in round_00081_symps_zo.py, pinned in primary_s | +0.00 | -0.07 | — | — | discard at development |
-| [00398](rounds/00398.md) | Spectral Correlation-Trap &amp; Causal Signal-Propagation Repair (SCPR) for the dense prediction domain (segmentation, depth, and spatial dense map prediction), grounded in Charles H. | +0.00 | — | — | — | discard at quick |
-| [00397](rounds/00397.md) | Budgeted Post-Stall Local Diverse Repair (budgeted_local_diverse) for single-head image classifiers, directly motivated by the BenchTheWeights Section 5.3 trajectory analysis (&quot;Ben | +0.00 | -0.03 | — | — | discard at development |
-| [00396](rounds/00396.md) | Structured Sub-Tensor Residual Extension of Frozen R81 Stage 2 (symps_low_dof_refine in round_00081_symps_zo.py, pinned in primary_source).  1. Grounding in Frozen R81 and Literatu | +0.00 | — | — | — | discard at quick |
-| [00395](rounds/00395.md) | Causal First-Onset Channel Equalization &amp; Bias Correction (CEBC) for the Speech and Audio domain, grounded in Markus Nagel, Mart van Baalen, Tijmen Blankevoort, and Max Welling (IC | +0.00 | +0.00 | — | — | discard at development |
-| [00394](rounds/00394.md) | Staged Joint Repair via Internal Structural Invariants (SJIR), directly informed by the BenchTheWeights Section 5.1 and Table 5 trace analysis (https://arxiv.org/html/2611.37936v1# | -1.04 | — | — | — | discard at quick |
-| [00393](rounds/00393.md) | Incumbent-extension of exactly one measured parent repair stage — Stage 0 of frozen Round 00081 (run_round_00081 in round_00081_symps_zo.py, pinned at primary_source, together with | — | — | — | — | error at runner |
-| [00392](rounds/00392.md) | Probe-Guided Representation Trajectory &amp; Exact Counterfactual Intervention (PRTI) for image classification, grounded in Guillaume Alain and Yoshua Bengio (ICLR 2017 Workshop), &quot;Und | +0.00 | — | — | — | error at runner |
-| [00391](rounds/00391.md) | Grounded in &quot;BenchTheWeights&quot; (Section 5, Figure 13, https://arxiv.org/html/2611.37936v1#S5.F13) — specifically the GPT-6.2 Astra consumer-localization trajectory where paired chec | — | — | — | — | error at runner |
-| [00390](rounds/00390.md) | Incumbent-extension of exactly one measured parent repair stage — Stage 0 of frozen Round 00081 (run_round_00081 in round_00081_symps_zo.py, pinned at primary_source, together with | +0.00 | -0.11 | — | — | discard at development |
-| [00389](rounds/00389.md) | Residual-Stream Sublayer Moment Conservation &amp; Surgical Component Repair (RS-SMCR) for language transformers, implemented as a compact (~34 KB, replacing the rejected 137,185-byte | +0.00 | — | — | — | discard at quick |
-| [00388](rounds/00388.md) | Budgeted Dual-Family Local Repair after Stall, grounded in &quot;BenchTheWeights&quot; Section 5.3 (&quot;budgeted-proposal-diversity&quot;, https://arxiv.org/html/2611.37936v1#S5.SS3) and extending f | +0.00 | — | — | — | discard at quick |
-| [00387](rounds/00387.md) | Incumbent-extension of exactly one measured frozen Round 00081 repair stage -- Stage 2 (symps_low_dof_refine in round_00081_symps_zo.py, pinned at primary_source, building on low-D | +0.00 | +0.00 | — | — | discard at development |
-| [00386](rounds/00386.md) | Peer-Manifold Spectral &amp; Affine Signal-Conservation Repair with Exact Readout Verification for scientific neural networks (protein/DNA/molecule transformers such as ESM-2/ChemBERTa | +0.01 | -0.07 | — | — | discard at development |
-| [00385](rounds/00385.md) | Staged-Joint-Repair with Internal Structural Invariant Retention, grounded in &quot;BenchTheWeights&quot; Section 5.1 and Table 5 (https://arxiv.org/html/2611.37936v1#S5.SS1) and built as a | +0.00 | — | — | — | discard at quick |
-| [00384](rounds/00384.md) | Incumbent-extension of exactly one measured frozen R81 repair stage — Stage 2 (symps_low_dof_refine in frozen Round 00081, round_00081_symps_zo.py, pinned at primary_source) — pres | -0.13 | — | — | — | discard at quick |
-| [00383](rounds/00383.md) | Cross-Modal Cone Geometry, Pre-Projection Affine Pullback, and Dual-Tower Signal-Conservation Repair for Vision-and-Language models (e.g., CLIP, OpenCLIP, SigLIP, BLIP, ViLT, TrOCR | +0.00 | — | — | — | discard at quick |
-| [00382](rounds/00382.md) | Consumer-First Intermediate Signal Localization with Independent Next-Block Witness, grounded in the BenchTheWeights trajectory study (&quot;BenchTheWeights&quot;, Section 5, Figure 13, http | +0.00 | — | — | — | discard at quick |
-| [00381](rounds/00381.md) | Incumbent-extension of exactly one measured frozen R81 repair stage — Stage 2 (symps_low_dof_refine in frozen Round 00081, round_00081_symps_zo.py, pinned at the primary_source URL | +0.00 | +0.00 | — | — | discard at development |
-| [00380](rounds/00380.md) | Unnormalized Conv2d Signal-Propagation Conservation (SPP) Repair for the image generation domain (exemplified by TAESD, Ollin Boer Bohan&#x27;s norm-free Tiny AutoEncoder for Stable Dif | +0.00 | +0.00 | — | — | discard at development |
-| [00379](rounds/00379.md) | Budgeted post-stall proposal diversity directly grounded in the BenchTheWeights trajectory analysis (Section 5.3 &amp; Figure 7, https://arxiv.org/html/2611.37936v1#S5.SS3) and inspect | +0.00 | — | — | — | discard at quick |
-| [00378](rounds/00378.md) | Directly extends exactly one measured parent repair stage of frozen Round 00081—adaptive.moments in adaptive.py (invoked first in run_round_00081 in round_00081_symps_zo.py, pinned | — | — | — | — | error at runner |
-| [00377](rounds/00377.md) | Dense Multi-Scale Signal-Flow Conservation &amp; Pre-Rectification Head Repair for BatchNorm-free ViT-pyramid dense predictors, grounded in Yang et al. (NeurIPS 2024), &quot;Depth Anything | +0.00 | — | — | — | discard at quick |
-| [00376](rounds/00376.md) | Staged Internal-Invariant Provisional Keep &amp; Coupled Joint Repair (_btw_feature_00376.py), directly informed by BenchTheWeights Section 5.1 / Table 5 (https://arxiv.org/html/2611.3 | — | — | — | — | error at runner |
-| [00375](rounds/00375.md) | Directly extends exactly one measured parent repair stage of frozen Round 00081 — adaptive.branch_gates in adaptive.py (invoked by run_round_00081 in round_00081_symps_zo.py, pinne | +0.00 | — | — | — | discard at quick |
-| [00374](rounds/00374.md) | Weight-Norm-Aware Audio Codec Signal-Flow Diagnosis &amp; Closed-Form Reconstruction Repair, grounded in Défossez et al. (2022), &quot;High Fidelity Neural Audio Compression&quot; (TMLR 2023, ht | +0.00 | — | — | — | discard at quick |
-| [00373](rounds/00373.md) | Consumer-Localized Producer/Stage Repair inside frozen Round 00081&#x27;s shared episode (fallback.shared_episode(probe)), directly informed by the BenchTheWeights paper&#x27;s individual-tr | +0.00 | — | — | — | discard at quick |
-| [00372](rounds/00372.md) | Directly extends one measured parent repair stage of frozen Round 00081 — Stage 2 symps_low_dof_refine in round_00081_symps_zo.py (pinned in primary_source) — into **Activation-Ver | +0.00 | -0.05 | — | — | discard at development |
-| [00371](rounds/00371.md) | Replication-verified Heavy-Tailed Spectral Outlier Subspace Repair for image classification (Linear and non-grouped Conv2d internal operators), informed by Martin &amp; Mahoney (JMLR 2 | +0.00 | — | — | — | discard at quick |
-| [00370](rounds/00370.md) | Grounded in BenchTheWeights Section 5.3 (&quot;Budgeted Proposal Diversity&quot;, https://arxiv.org/html/2611.37936v1#S5.SS3), whose trace analysis showed that failed recovery trajectories f | -1.90 | — | — | — | discard at quick |
-| [00369](rounds/00369.md) | Directly extends one measured parent repair stage of frozen Round 00081 — adaptive.structural_priors(ep) (invoked inside run_round_00081 in round_00081_symps_zo.py, pinned in prima | +0.00 | -0.07 | — | — | discard at development |
-| [00368](rounds/00368.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00367](rounds/00367.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00366](rounds/00366.md) | Directly extends one measured parent repair stage of frozen Round 00081 (round_00081_symps_zo.py, which invokes adaptive.branch_gates(ep) in run_round_00081), informed by the froze | +0.00 | -0.10 | — | — | discard at development |
-| [00365](rounds/00365.md) | Exact Multi-Layer QK-OV Self-Attention Circuit Repair via Verified Nonlinear Encoder Replay, informed by Elhage et al. (2021), &quot;A Mathematical Framework for Transformer Circuits&quot; ( | +0.00 | — | — | — | discard at quick |
-| [00364](rounds/00364.md) | Consumer-localized sparse repair with next-block refinement, informed by the Section 5 Figure 13 individual trace of GPT-6.2 Astra in arXiv:2611.37936v1 (where, after paired checks | +0.00 | — | — | — | discard at quick |
-| [00363](rounds/00363.md) | Directly extends one measured parent repair stage of frozen Round 00081 (round_00081_symps_zo.py, &quot;Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO&quot;, informed by Kunin | +0.00 | -0.07 | — | — | discard at development |
-| [00362](rounds/00362.md) | Text-decomposed vision attention-head residual repair for Vision-Language dual encoders (TinyCLIP / CLIP ViTs), informed by Gandelsman, Efros, and Steinhardt (ICLR 2024), &quot;Interpre | +0.00 | — | — | — | discard at quick |
-| [00361](rounds/00361.md) | Motivated by the Section 5.3 trajectory-analysis trace (arXiv:2611.37936v1, budgeted-proposal-diversity) showing that in unsolved trials agents repeatedly edited implicated tensors | -17.08 | — | — | — | discard at quick |
-| [00360](rounds/00360.md) | Extend exactly one measured parent repair stage of frozen R81 (pinned in round_00081_symps_zo.py, where run_round_00081 builds priors = bn_moments(ep) + symmetries(ep) + structural | +0.00 | -0.05 | — | — | discard at development |
-| [00359](rounds/00359.md) | Repair a spatial reversal in one output filter of a timestep-conditioned denoiser. Denoising Diffusion Probabilistic Models uses squared error against a spatially aligned noise tar | +0.00 | — | — | — | discard at quick |
-| [00358](rounds/00358.md) | Keep one provisional weight repair off the task-score leaderboard until its bias companion is ready. Data-Free Quantization Through Weight Equalization and Bias Correction derives | +0.00 | — | — | — | discard at quick |
-| [00357](rounds/00357.md) | Extend frozen R81’s measured Residual Stage 2, titled Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO, with one standalone half-scale landmark. The pinned implementat | +0.00 | -0.07 | — | — | discard at development |
-| [00356](rounds/00356.md) | Remove an anomalous common-mode component from one input slice of one SegFormer decoder fusion filter. SegFormer: Simple and Efficient Design for Semantic Segmentation with Transfo | +0.00 | — | — | — | discard at quick |
-| [00355](rounds/00355.md) | Attenuate one input column of a verified downstream consumer and leave the producer untouched. SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Mod | +0.00 | — | — | — | discard at quick |
-| [00354](rounds/00354.md) | Extend only frozen R81’s BatchNorm moment-calibration stage with a standalone, one-coordinate bias-only proposal. R81’s sequential and early BN calibration proposals can change gai | +0.00 | — | — | — | discard at quick |
-| [00353](rounds/00353.md) | Clip excess temporal curvature in one output filter of the stride-two acoustic stem. Robust Speech Recognition via Large-Scale Weak Supervision describes Whisper’s two width-three | +0.00 | — | — | — | discard at quick |
-| [00352](rounds/00352.md) | Reserve one diagnostic call for terminal classifier demixing if a diagonal gain repair stalls. On Calibration of Modern Neural Networks distinguishes diagonal vector scaling from f | +0.00 | — | — | — | discard at quick |
-| [00351](rounds/00351.md) | Extend only the landmark step of frozen R81’s Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO stage. The pinned implementation measures discrete landmarks such as sig | +0.00 | -0.05 | — | — | discard at development |
-| [00350](rounds/00350.md) | Transpose two feature coefficients in one row of the terminal image classifier. Git Re-Basin: Merging Models modulo Permutation Symmetries uses coordinated permutations to reorder | +0.00 | — | — | — | discard at quick |
-| [00349](rounds/00349.md) | Keep one provisional affine-column repair if it restores the layer’s typical channel contribution on both fit halves without rotating the column’s output direction. Then test a cou | +0.00 | — | — | — | discard at quick |
-| [00348](rounds/00348.md) | Extend only Phase 2c of frozen R81’s “Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO.” The implementation tests at most one coupled move after finding two significan | +0.00 | -0.05 | — | — | discard at development |
-| [00347](rounds/00347.md) | Reconstruct one anomalous learned absolute-position embedding row from the midpoint of its two immediate neighbors. An Image is Worth 16x16 Words: Transformers for Image Recognitio | +0.00 | — | — | — | discard at quick |
-| [00346](rounds/00346.md) | Test a two-coefficient gain transfer in a verified affine consumer. The frozen R81 implementation, “Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO,” supplies the ori | +0.00 | — | — | — | discard at quick |
-| [00345](rounds/00345.md) | Extend exactly one R81 stage, Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO, with a mean-preserving variant of its sign-flip landmark. The paper Layer Normalization | +0.00 | — | — | — | discard at quick |
-| [00344](rounds/00344.md) | Test a mean-preserving repair for an isolated, high-leverage coefficient in a biased Linear layer. A Simple and Effective Pruning Approach for Large Language Models measures weight | +0.00 | — | — | 10.54% | discard at full |
-| [00343](rounds/00343.md) | Use a two-family cascade at a verified CLIP-style visual readout. Learning Transferable Visual Models From Natural Language Supervision supplies the normalized image–text scoring r | +0.00 | — | — | — | discard at quick |
-| [00342](rounds/00342.md) | Extend one stage of frozen R81, “Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO.” The pinned implementation tests a discrete boost at a measured elastic axis. This p | +0.00 | +0.00 | — | — | discard at development |
-| [00341](rounds/00341.md) | Repair a possible coordinate swap between the visual and text projections of a CLIP-style classifier. Learning Transferable Visual Models From Natural Language Supervision shows ho | +0.00 | — | — | — | discard at quick |
-| [00340](rounds/00340.md) | Keep one provisional weight edit on a terminal classifier’s two-logit contrast, then test it with its analytically determined bias companion. “Weight Normalization: A Simple Repara | — | — | — | — | error at runner |
-| [00339](rounds/00339.md) | Extend one landmark in frozen R81 Stage 2, “Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO.” The pinned implementation tests a discrete sign flip along an eligible e | +0.00 | — | — | — | discard at quick |
-| [00338](rounds/00338.md) | Try one fixed color cross-talk correction in a TAESD-like decoder&#x27;s terminal RGB convolution. Richard Zhang, Phillip Isola, and Alexei A. Efros&#x27;s paper “Colorful Image Colorization | +0.00 | — | — | — | discard at quick |
-| [00337](rounds/00337.md) | Apply one central-difference correction to the consumer of an abnormal spatial signal. “Searching Central Difference Convolutional Networks for Face Anti-Spoofing” shows that subtr | +0.00 | +0.00 | — | — | discard at development |
-| [00336](rounds/00336.md) | Extend only the landmark family in frozen R81 Stage 2, “Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO.” The implementation tests discrete axis landmarks such as Boo | +0.00 | — | — | — | discard at quick |
-| [00335](rounds/00335.md) | Test whether one output row of a terminal dense Conv2d has its 3×3 stencil reflected along the wrong spatial axis. Fully Convolutional Networks for Semantic Segmentation motivated | +0.00 | — | — | — | discard at quick |
-| [00334](rounds/00334.md) | Reserve one fit read and one paired screen for a single-coordinate repair after a local row-gain family stalls. For a Linear or pointwise convolution row, solve the positive-gain f | +0.00 | — | — | — | discard at quick |
-| [00333](rounds/00333.md) | Extend only R81’s Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO stage with one additive landmark. The pinned implementation uses two fit halves for activation-based | +0.00 | — | — | — | discard at quick |
-| [00332](rounds/00332.md) | Repair one impulsive interior tap in a speech Conv1d filter by moving it halfway toward the mean of its two adjacent taps. The paper “wav2vec 2.0: A Framework for Self-Supervised L | +0.00 | — | — | — | discard at quick |
-| [00331](rounds/00331.md) | Keep a provisional FFN column attenuation in memory on the strength of an internal invariant, then nominate only the coupled repair. Attention Is All You Need describes the positio | +0.00 | — | — | — | discard at quick |
-| [00330](rounds/00330.md) | Extend only frozen R81 Stage 2’s Boost4 landmark. The pinned implementation of Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO tries Boost4 after a positive direction | +0.00 | +0.00 | — | — | discard at development |
-| [00329](rounds/00329.md) | Remove one anomalous spatial frequency from one received 3×3 convolution stencil. Spectral Representations for Convolutional Neural Networks motivates separating a filter into spat | +0.00 | — | — | — | discard at quick |
-| [00328](rounds/00328.md) | Follow the abnormal channel into a measured consumer and attenuate only that consumer’s input column, leaving the producer and its other consumers untouched. Batch Normalization: A | +0.00 | — | — | — | discard at quick |
-| [00327](rounds/00327.md) | Extend only the frozen R81 Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO stage’s sign-flip candidate family. R81 supplies the sign-flip landmark and two-fit localiz | +0.00 | — | — | — | discard at quick |
-| [00326](rounds/00326.md) | Suppress one recurring false-winner logit through a single weight in a verified terminal Linear. Long-tail learning via logit adjustment shows how a class-specific logit offset can | +0.00 | — | — | — | discard at quick |
-| [00325](rounds/00325.md) | Reserve the second repair family for a stall in the first family&#x27;s local replay. First try clipping one isolated coefficient in a received Linear row to the runner-up deviation fro | +0.00 | — | — | — | discard at quick |
-| [00324](rounds/00324.md) | Extend only R81’s standalone Stage 2 localization-to-screen step with one atomic Boost4 candidate. The frozen implementation’s Post-Selection-Stabilized Low-DOF NWS Parabolic + Lan | +0.00 | -0.07 | — | — | discard at development |
-| [00323](rounds/00323.md) | Remove one anomalous query bias that makes an attention head favor the same key across otherwise different queries. Attention Is All You Need gives the scaled dot-product rule. In | +0.00 | — | — | — | discard at quick |
-| [00322](rounds/00322.md) | Stage one repair to an anomalous contrast channel in a Linear layer, then score only the coupled two-coefficient patch. SparseGPT: Massive Language Models Can Be Accurately Pruned | +0.00 | — | — | — | discard at quick |
-| [00321](rounds/00321.md) | Extend only frozen R81’s standalone Stage 2 localization with one discrete repair candidate. Git Re-Basin: Merging Models modulo Permutation Symmetries shows why adjacent layers mu | +0.00 | — | — | — | discard at quick |
-| [00320](rounds/00320.md) | Nominate one sparse spectral repair instead of fitting another screen-driven quadratic. Robust Principal Component Analysis? motivated separating sparse corruption from low-rank st | +0.00 | — | — | 10.53% | discard at full |
-| [00319](rounds/00319.md) | Test whether one affine consumer is amplifying an abnormally large intermediate channel. SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models sh | +0.00 | — | — | — | discard at quick |
-| [00318](rounds/00318.md) | Extend only R81’s standalone Stage 2 localization with one sparse input-column repair. Reuse its target discovery, but check that a nonempty entry-level edit fits before buying dia | +0.00 | — | — | — | error at runner |
-| [00317](rounds/00317.md) | Sparse CUR inpainting for isolated coefficient corruption. Flatten a Linear or Conv kernel into output rows, normalize magnitudes by robust row and column scales, and identify isol | +0.00 | — | — | — | discard at quick |
-| [00316](rounds/00316.md) | Reserve three calls for additive weight repair when a local signed-gain repair stalls. The probe first checks, without a forward pass, whether any signed row gain can bring an anom | +0.00 | — | — | — | discard at quick |
-| [00315](rounds/00315.md) | Extend only R81 Stage 2. Instead of applying a scalar landmark to a whole tensor, use split-fit input channel variances to locate a small set of output rows with excess gain, then | +0.00 | — | — | — | discard at quick |
-| [00314](rounds/00314.md) | Treat isolated extreme weight entries as erasures and reconstruct them by gappy projection. A small orthogonal basis comes from unflagged rows of the same received tensor. The surv | +0.00 | — | — | — | discard at quick |
-| [00313](rounds/00313.md) | Keep one provisional BatchNorm sign repair based on the dominant sign of ordinary-magnitude gains in the same layer. Do not require it to improve the task score on its own. If two | +0.00 | — | — | — | discard at quick |
-| [00312](rounds/00312.md) | Extend only R81 Stage 2’s standalone multiplicative repair with one scalar-support attenuation trial. Stage 2 can exit before scoring when the static floor fails or the block alloc | +0.00 | — | — | — | discard at quick |
-| [00311](rounds/00311.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00310](rounds/00310.md) | Localize a residual-return projection that consumes an abnormal intermediate channel. Read the projection input and the residual inputs at the current and next blocks. Nominate one | +0.00 | — | — | — | discard at quick |
-| [00309](rounds/00309.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00308](rounds/00308.md) | Screen one symmetric two-row demixing edit in a feed-forward weight matrix. If two rows carry unusually strong, diffuse copies of each other, subtract a signed fraction of each row | — | — | — | — | error at runner |
-| [00307](rounds/00307.md) | Reserve three calls for one cross-row FFN repair after a local row-gain diagnosis stalls. A victim row must lack a replicated extreme RMS gain on two coordinate folds, yet contain | +0.00 | — | — | — | discard at quick |
-| [00306](rounds/00306.md) | Extend only R81 Stage 2&#x27;s residual localization with one bias-only repair direction. Use two original-model reads of the input to a repeated feed-forward closing projection. If one | +0.00 | — | — | — | discard at quick |
-| [00305](rounds/00305.md) | Winsorize sparse coefficient spikes that are extreme relative to both their row and their column. Each selected coefficient is clipped to the more permissive of the two six-MAD bou | +0.00 | — | — | — | discard at quick |
-| [00304](rounds/00304.md) | Stage a sparse weight repair in memory by clipping isolated coefficient spikes to a robust row-and-column envelope. Keep that provisional repair without a standalone score gate. Th | +0.00 | — | — | — | discard at quick |
-| [00303](rounds/00303.md) | Extend only R81 Stage 2&#x27;s standalone residual gain repair with one row-group proposal. Reuse its module discovery and two fit-half input-moment reads. Instead of requiring a winnin | +0.00 | — | — | — | discard at quick |
-| [00302](rounds/00302.md) | Replace spike-driven contributions in one bias-free or biased linear projection with a two-coordinate compensated edit. For up to 16 output rows, zero the coefficient on a replicat | +0.00 | — | — | — | discard at quick |
-| [00301](rounds/00301.md) | Repair the consumer, not the producer. Find an input coordinate with unusually high variance on two disjoint fit halves. At each candidate consumer, use low-exposure output rows to | +0.00 | — | — | — | discard at quick |
-| [00300](rounds/00300.md) | Extend R81 Stage 2&#x27;s standalone static block allocation with one row-energy projection. When a Linear input column dominates across two disjoint sets of output rows, bound each aff | +0.00 | — | — | — | discard at quick |
-| [00299](rounds/00299.md) | Replace the magnitude distribution of one abnormally broad input column in a single biased affine layer. Normalize by each output row&#x27;s typical weight magnitude, map the suspect co | +0.00 | — | — | — | discard at quick |
-| [00298](rounds/00298.md) | Reserve three calls for bias recentering after a local coefficient-tail repair stalls. The recorded diagnosis found replicated leverage but no feasible tail, and two other branches | +0.00 | — | — | — | discard at quick |
-| [00297](rounds/00297.md) | Extend only R81 Stage 2&#x27;s input-channel leverage repair. The recorded branch found replicated leverage but produced no feasible tail. Instead of requiring a pre-existing tail mask, | -0.31 | — | — | — | discard at quick |
-| [00296](rounds/00296.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00295](rounds/00295.md) | Keep one provisional feed-forward repair on the strength of an internal invariant. Halve the contracting weights on selected high-energy rows of one anomalous input column, then of | +0.00 | — | — | — | discard at quick |
-| [00294](rounds/00294.md) | Extend only R81 Stage 2’s leverage-column support allocation. Use two fit reads to locate a replicated high-leverage input column in an R81-discovered contracting linear projection | +0.00 | — | — | 10.53% | discard at full |
-| [00293](rounds/00293.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00292](rounds/00292.md) | Treat the FFN down-projection as the consumer of a potentially abnormal intermediate, not as a tensor that must be replaced wholesale. On two disjoint fit halves, look for the same | +0.00 | — | — | — | discard at quick |
-| [00291](rounds/00291.md) | Extend only R81 Stage 2&#x27;s standalone residual-localization proposal family with one sparse weight-column repair. Reuse R81&#x27;s discovered targets and measure input-channel variance o | +0.00 | -0.05 | — | — | discard at development |
-| [00290](rounds/00290.md) | Repair isolated weight impulses by replacing individual coefficients with a signed two-way median estimate from the received projection. This is a different edit from joint FFN con | +0.00 | — | — | — | discard at quick |
-| [00289](rounds/00289.md) | Reserve three nonfinal calls for a second local repair family if the first cannot nominate an edit. The first family looks for a rare, replicated DC offset at an FFN output and cha | +0.00 | — | — | — | discard at quick |
-| [00288](rounds/00288.md) | Extend only R81’s measured standalone Stage 2 FFN repair. Test whether a centered contraction that cannot fit as a dense edit can reach screening as a sparse one. Use two original- | +0.00 | — | — | — | discard at quick |
-| [00287](rounds/00287.md) | Remove a suspected additive stripe from the weights of one linear projection. For a small minority of rows with unusually large signed means, subtract each row’s mean excess over t | +0.00 | — | — | — | discard at quick |
-| [00286](rounds/00286.md) | Retain one provisional half-shrink of an FFN contraction column based on a replicated input-variance outlier, without asking whether the shrink helps on its own. Couple it to a bia | +0.00 | — | — | — | discard at quick |
-| [00285](rounds/00285.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00284](rounds/00284.md) | Winsorize individual FFN down-projection weights whose magnitudes are abnormal in both their row and column and whose centered activation-weighted contributions dominate the same o | -0.91 | — | — | — | discard at quick |
-| [00283](rounds/00283.md) | Localize a persistent FFN residual offset to the next block&#x27;s query projection, then halve one input column of that projection. Measure the residual step directly at architecture-m | +0.00 | — | — | — | discard at quick |
-| [00282](rounds/00282.md) | Extend the Stage 2 FFN mean-offset repair to biasless down-projections. The recorded no-biased-projection branch could not express its correction as a bias edit. For one FFN input | +0.00 | — | — | — | discard at quick |
-| [00281](rounds/00281.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00280](rounds/00280.md) | Reserve a bias-only FFN repair for a local column-contraction stall. On the first fit half, identify an unusually large column whose input is active and has a substantial mean. The | — | — | — | — | error at runner |
-| [00279](rounds/00279.md) | Extend only R81 Stage 2&#x27;s residual FFN contraction proposal stage. Test whether a channel rejected by a variance-based gate instead contributes a large, replicated mean offset. Sub | +0.00 | — | — | — | discard at quick |
-| [00278](rounds/00278.md) | Repair a suspect linear fan-in column by clipping only its out-of-envelope coefficients to row-specific robust bounds. Fold the removed mean contribution into the consumer bias usi | +0.00 | — | — | — | discard at quick |
-| [00277](rounds/00277.md) | Keep one provisional attenuation of a diffuse FFN contraction column, then couple it to a bias correction. If the column changes by Δw and its mean on the first fit split is μ, set | +0.00 | — | — | — | discard at quick |
-| [00276](rounds/00276.md) | Extend only R81 Stage 2 diffuse-column repair with a single tail-clipping candidate. The recorded sparse-offset branch returned no proposal. A specific alternative is that a feed-f | +0.00 | — | — | — | discard at quick |
-| [00275](rounds/00275.md) | Subtract a replicated additive offset from a small set of input columns in one Linear, convolution, or Embedding weight tensor. Estimate the offsets independently on two halves of | +0.00 | — | — | — | discard at quick |
-| [00274](rounds/00274.md) | Localize a replicated activation excess to a specific affine fan-in path before changing any weights. Use the next width-compatible module&#x27;s input statistics to check whether the e | +0.00 | — | — | — | discard at quick |
-| [00273](rounds/00273.md) | Extend only R81 Stage 2 localization with one input-column attenuation on an existing Stage 2 Linear target. An isolated-spike detector can miss a column whose excess weight energy | +0.00 | — | — | — | discard at quick |
-| [00272](rounds/00272.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00271](rounds/00271.md) | Reserve two calls for a different repair family when the local single-coordinate impulse diagnostic produces no defensible proposal. On an anomalous 4×4 affine-weight tile, compute | +0.00 | — | — | — | discard at quick |
-| [00270](rounds/00270.md) | Extend only R81 Stage 2 standalone allocation. Replay its lean, static localization and block allocator on the received weights. If that path leaves an isolated Linear weight spike | +0.00 | — | — | 10.54% | discard at full |
-| [00269](rounds/00269.md) | Nominate a sparse coefficient reconstruction, not another affine target ranking. Apply a fixed two-way Tukey median polish to received parameter tensors, with the first axis as row | +0.00 | — | — | — | discard at quick |
-| [00268](rounds/00268.md) | Keep one provisional affine weight repair based on an internal weight-range invariant. In a biased Linear layer, shrink up to eight coefficients in one row whose magnitudes are at | +0.00 | — | — | — | discard at quick |
-| [00267](rounds/00267.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00266](rounds/00266.md) | Apply a sparse bias-only counterterm at one affine consumer. When one input channel has a large, stable mean offset on two fit splits, subtract half of its implied output offset fr | +0.00 | — | — | — | discard at quick |
-| [00265](rounds/00265.md) | Localize a consumer-side gain fault before considering a producer edit. Find a plausible affine consumer and its next channel-aligned affine stage. On two disjoint fit batches, loo | +0.00 | — | — | — | discard at quick |
-| [00264](rounds/00264.md) | Extend R81&#x27;s Stage 2 weight-block repair with one standalone, donor-free shrinkage direction. Instead of filling missing coefficients from another producer, cap a sparse set of alr | +0.00 | — | — | — | discard at quick |
-| [00263](rounds/00263.md) | Inpaint isolated weight coefficients from matching rows or filters. Find coefficients that are at least 10 robust scales from both their row center and the corresponding coordinate | +0.00 | — | — | — | discard at quick |
-| [00262](rounds/00262.md) | Reserve a three-call switch to sparse producer-row de-mixing when the center-preserving BN affine family has no admissible diagnostic at a suspected locus. The recorded unsupported | +0.00 | — | — | — | discard at quick |
-| [00261](rounds/00261.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00260](rounds/00260.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00259](rounds/00259.md) | Stage a sparse repair to one biased Linear row, then couple it to a bias correction that preserves the row&#x27;s output at the observed input mean. The first fit half selects and freez | +0.00 | — | — | — | discard at quick |
-| [00258](rounds/00258.md) | No frozen proposal | — | — | — | — | error at runner |
-| [00257](rounds/00257.md) | Route a centered key gain, a synthesis phase exchange, or an RGB polarity reversal | +0.00 | — | — | — | discard at quick |
-| [00256](rounds/00256.md) | Does a live attention read earn its call when ranking two key-row repairs? | +0.00 | — | — | — | discard at quick |
-| [00255](rounds/00255.md) | Does the attention norm-product cue follow a relabeled key lane? | +0.00 | — | — | — | discard at quick |
-| [00254](rounds/00254.md) | Undo an exchanged pair of waveform decoder phases | +0.00 | — | — | — | discard at quick |
-| [00253](rounds/00253.md) | Trace a single RGB polarity reversal through the stem | +0.00 | — | — | — | discard at quick |
-| [00252](rounds/00252.md) | Repair two signed FFN outputs before they enter the residual stream | +0.00 | — | — | — | discard at quick |
-| [00251](rounds/00251.md) | Route one traced inverse or replay the frozen parent | +0.00 | — | — | — | discard at quick |
-| [00250](rounds/00250.md) | Do coactive FFN lanes make a swap look useful when it does nothing? | +0.00 | — | — | — | discard at quick |
-| [00249](rounds/00249.md) | Distinguish attention gain damage from a harmless change of basis | +0.00 | — | — | — | discard at quick |
-| [00248](rounds/00248.md) | Undo one reflected RGB stencil without changing its gain | +0.00 | — | — | — | discard at quick |
-| [00247](rounds/00247.md) | Trace one reversed GELU discriminator lane to its logit | +0.00 | — | — | — | discard at quick |
-| [00246](rounds/00246.md) | Undo a signed gate and down swap on the same two lanes | +0.00 | — | — | — | discard at quick |
-| [00245](rounds/00245.md) | Route three corroborated repairs, with frozen-parent replay | +0.00 | — | — | — | discard at quick |
-| [00244](rounds/00244.md) | Does typical FFN activity rank sparse wiring repairs better than average activity? | +0.00 | — | — | — | discard at quick |
-| [00243](rounds/00243.md) | Can split-view norm matching recover a three-lane MLP miswire? | +0.00 | — | — | — | discard at quick |
-| [00242](rounds/00242.md) | Reconstruct an erased RGB filter plane from running moments | +0.00 | — | — | — | discard at quick |
-| [00241](rounds/00241.md) | Trace a signed gain error in one absolute-position row | +0.00 | — | — | — | discard at quick |
-| [00240](rounds/00240.md) | Repair crossed up rows and down columns together | +0.00 | — | — | — | discard at quick |
-| [00239](rounds/00239.md) | Route three sparse repairs with an exact trigger-off replay | +0.00 | — | — | — | discard at quick |
-| [00238](rounds/00238.md) | Does lane covariance identify the useful attention donor? | +0.00 | — | — | — | discard at quick |
-| [00237](rounds/00237.md) | Does a crossed attention signature identify the right donor? | +0.00 | — | — | — | discard at quick |
-| [00236](rounds/00236.md) | Restore a missing uniform coefficient in a Conv–BN stem | +0.00 | — | — | 10.54% | discard at full |
-| [00235](rounds/00235.md) | Keep other EnCodec edits only if they help after a gain swap | +0.00 | — | — | — | error at runner |
-| [00234](rounds/00234.md) | Trace a signed swap through a gated MLP | +0.00 | +0.00 | — | — | discard at development |
-| [00233](rounds/00233.md) | Route a value/output swap or a replicated Conv1d bias repair | +0.00 | — | — | — | discard at quick |
-| [00232](rounds/00232.md) | Rank the same attention repairs by live value spread or weight norm | +0.00 | — | — | — | discard at quick |
-| [00231](rounds/00231.md) | Test a value/output swap against a function-preserving relabel | +0.00 | — | — | — | discard at quick |
-| [00230](rounds/00230.md) | Reconstruct one missing temporal phase in a waveform decoder | +0.00 | — | — | — | discard at quick |
-| [00229](rounds/00229.md) | Undo a reciprocal EnCodec gain exchange | +0.00 | — | — | — | error at runner |
-| [00228](rounds/00228.md) | Trace a signed channel swap into the next residual boundary | +0.00 | +0.00 | — | — | discard at development |
-| [00227](rounds/00227.md) | Route two affine repairs and keep Moment on a tie | -3.21 | -3.41 | — | 8.49% | discard at full |
-| [00226](rounds/00226.md) | Does a dominant input direction hide a Q/K row repair? | -3.36 | — | — | — | discard at quick |
-| [00225](rounds/00225.md) | Does a query-bias spike steer attention toward the wrong keys? | -3.36 | — | -0.83 | — | discard at fresh |
-| [00224](rounds/00224.md) | Does one aligned Conv1d tap explain the channel outlier? | -9.59 | — | — | — | discard at quick |
-| [00223](rounds/00223.md) | Re-read the classifier after a LayerNorm sign repair | -9.59 | — | — | — | discard at quick |
-| [00222](rounds/00222.md) | Rank the downstream response to a staged repair | -9.59 | — | — | — | discard at quick |
-| [00221](rounds/00221.md) | Route on a live affine fault signature | -12.99 | — | — | — | discard at quick |
-| [00220](rounds/00220.md) | Rank class-row swaps before top-1 hides the evidence | -12.99 | — | — | — | discard at quick |
-| [00219](rounds/00219.md) | Undo a crossed pair of absolute position rows | -12.99 | -3.18 | — | — | discard at development |
-| [00218](rounds/00218.md) | Does a Conv1d channel&#x27;s DC offset come from its bias? | -13.17 | — | — | — | discard at quick |
-| [00217](rounds/00217.md) | Does a neutral trunk repair reveal a different class-row swap? | -13.17 | — | — | — | discard at quick |
-| [00216](rounds/00216.md) | Open the R76 trace with an activation-only prefix | -13.17 | — | — | — | discard at quick |
-| [00215](rounds/00215.md) | Route only when Moment leaves room | -2.40 | — | — | — | discard at quick |
-| [00214](rounds/00214.md) | Do neighboring tokens rank Q/K repairs better? | -2.40 | — | — | — | discard at quick |
-| [00213](rounds/00213.md) | Undo reciprocal leakage between query and key rows | -2.40 | -3.18 | -9.53 | 8.33% | discard at full |
-| [00212](rounds/00212.md) | Divide out the stored gain before ranking Conv1d repairs | -4.45 | — | — | — | discard at quick |
-| [00211](rounds/00211.md) | Re-read BatchNorm fingerprints after a neutral convolution repair | -4.45 | — | — | — | discard at quick |
-| [00210](rounds/00210.md) | Hold the activation read fixed when crossing rank and staging | -4.45 | — | — | — | discard at quick |
-| [00209](rounds/00209.md) | Freeze Moment first and spend specialist calls only on a weight cue | -5.77 | — | — | — | discard at quick |
-| [00208](rounds/00208.md) | Remove sequence offsets before ranking signed Q/K repairs | -5.77 | — | — | — | discard at quick |
-| [00207](rounds/00207.md) | Reverse a crossed input-channel fingerprint in one attention projection | -5.77 | — | +0.00 | — | discard at fresh |
-| [00206](rounds/00206.md) | Does a Conv1d gain outlier persist across audio windows? | -5.77 | — | — | — | discard at quick |
-| [00205](rounds/00205.md) | Does a muted feed-forward lane hide excess downstream gain? | -5.77 | — | — | — | discard at quick |
-| [00204](rounds/00204.md) | Cross rank and staging with one fixed prefix and one shared menu | -5.77 | -3.02 | — | — | discard at development |
-| [00203](rounds/00203.md) | Admit a specialist only on a directly paired win over Moment | -1.68 | — | — | — | discard at quick |
-| [00202](rounds/00202.md) | Cap high-norm token leverage in Q/K repair ranking | -1.68 | — | — | — | discard at quick |
-| [00201](rounds/00201.md) | Undo a three-channel cycle at a feed-forward interface | -1.58 | — | — | — | error at runner |
-| [00200](rounds/00200.md) | Match Conv1d activation and filter magnitude before choosing a channel | +1.43 | -6.05 | — | 6.68% | discard at full |
-| [00199](rounds/00199.md) | Does an edited read disambiguate a signed row swap? | -1.36 | — | — | — | discard at quick |
-| [00198](rounds/00198.md) | Re-read both orientations of a neutral Q/K repair | -1.36 | — | — | — | discard at quick |
-| [00197](rounds/00197.md) | Route only when the specialist wins a fresh comparison | +2.79 | — | — | — | discard at quick |
-| [00196](rounds/00196.md) | Does input covariance improve Q/K remap ranking? | +2.79 | — | — | — | discard at quick |
-| [00195](rounds/00195.md) | Return exchanged key/value rows to their original roles | +2.79 | — | -22.12 | — | discard at fresh |
-| [00194](rounds/00194.md) | Separate Conv1d channel variation from constant offsets | -32.71 | — | — | — | discard at quick |
-| [00193](rounds/00193.md) | Does a neutral gain repair expose a second polarity fault? | -32.71 | — | — | — | discard at quick |
-| [00192](rounds/00192.md) | Does an activation-ranked Q/K repair reveal a second repair? | +2.79 | -1.74 | — | — | discard at development |
-| [00191](rounds/00191.md) | Route from the native nominee | -0.04 | — | — | — | discard at quick |
-| [00190](rounds/00190.md) | Make a specialist beat the fallback before routing | +0.00 | — | — | — | discard at quick |
-| [00189](rounds/00189.md) | Route a screened specialist or defer to Moment + margin | +0.00 | +1.36 | — | 8.65% | discard at full |
-| [00188](rounds/00188.md) | Zero-Pass Discrete Symmetry Staging + Post-Selection-Stabilized Low-DOF NWS Parabolic ZO (SymPS-ZO) | — | — | — | 10.54% | keep at full |
-| [00187](rounds/00187.md) | Preregistered Weight-Only Ranking Control (ENABLE_ACTIVATION_WEIGHTED_RANKING = False) | — | — | — | 9.52% | keep at full |
-| [00186](rounds/00186.md) | Route a screened specialist or defer to Moment + margin | — | +30.07 | — | 8.65% | keep at full |
-| [00184](rounds/00184.md) | Route from the native nominee | — | +11.77 | — | — | error at runner |
-| [00183](rounds/00183.md) | Make a specialist beat the fallback before routing | — | +30.07 | — | — | error at runner |
-| [00182](rounds/00182.md) | Route a screened specialist or defer to Moment + margin | — | +30.07 | — | — | error at runner |
-| [00181](rounds/00181.md) | Rank the same Q/K repairs with and without activation evidence | — | +1.84 | — | — | discard at development |
-| [00180](rounds/00180.md) | Transfer Q/K row polarity with a wrong-anchor control | — | +0.00 | +0.00 | — | discard at fresh |
-| [00179](rounds/00179.md) | Read audio Conv1d evidence along the channel axis | — | +0.00 | — | — | discard at development |
-| [00178](rounds/00178.md) | Read the residual interface after a neutral repair | — | +0.00 | — | — | discard at development |
-| [00177](rounds/00177.md) | R76 matched staging and ranking factorial | — | +0.00 | — | — | discard at development |
-| [00176](rounds/00176.md) | Cap replicated activation spread without changing the fitted mean | +0.33 | — | — | — | discard at quick |
-| [00175](rounds/00175.md) | Remove the fit-invisible part of a native classifier repair | +0.00 | — | — | — | discard at quick |
-| [00174](rounds/00174.md) | Transfer few-shot head corrections to unseen class rows | +0.00 | — | — | — | discard at quick |
-| [00173](rounds/00173.md) | Take a stronger coordinate only where native repairs agree | +0.00 | — | — | — | discard at quick |
-| [00172](rounds/00172.md) | Revert coordinates where native repairs disagree on direction | +0.00 | — | — | — | discard at quick |
-| [00171](rounds/00171.md) | Cancel mean drift from a native affine repair | +2.25 | — | — | — | discard at quick |
-| [00170](rounds/00170.md) | Dampen outward row growth without damping rotation | +0.00 | — | — | — | discard at quick |
-| [00169](rounds/00169.md) | Nominate few-shot repairs on the scored class labels | +0.00 | — | — | — | discard at quick |
-| [00168](rounds/00168.md) | Cap a native repair&#x27;s overshoot on one input slot | +0.00 | — | — | — | discard at quick |
-| [00167](rounds/00167.md) | Cap oversized row updates in a native repair | +1.31 | — | — | — | discard at quick |
-| [00166](rounds/00166.md) | Remove one copied component from a weight row | +0.00 | — | — | — | discard at quick |
-| [00165](rounds/00165.md) | Trade one module repair for another under the edit cap | +0.00 | — | — | — | discard at quick |
-| [00164](rounds/00164.md) | Reverse one convolution tap with replicated polarity evidence | +0.00 | — | — | — | discard at quick |
-| [00163](rounds/00163.md) | Undo one fractional rotation of convolution outputs | +0.00 | — | — | — | discard at quick |
-| [00162](rounds/00162.md) | Keep the leading direction of a native repair | +0.00 | — | — | — | discard at quick |
-| [00161](rounds/00161.md) | Repair intersecting gains on one weight tensor | +0.00 | — | — | — | discard at quick |
-| [00160](rounds/00160.md) | Repair a normalization bias when its gain is intact | +0.00 | — | — | — | discard at quick |
-| [00159](rounds/00159.md) | Estimate an input gain without letting one output row dominate | +0.00 | — | — | — | discard at quick |
-| [00158](rounds/00158.md) | Refit a weight-normalization gain against its own filter norm | +0.00 | — | — | — | discard at quick |
-| [00157](rounds/00157.md) | Widen a probe only when every screen score is unchanged | +0.01 | — | — | — | discard at quick |
-| [00156](rounds/00156.md) | Limit the influence of hard images on the spatial refit | +0.00 | — | — | — | discard at quick |
-| [00155](rounds/00155.md) | Localize one convolution coefficient from two moments | +0.00 | — | — | — | discard at quick |
-| [00154](rounds/00154.md) | Remove only the harmful part of a shared embedding offset | +0.00 | — | — | — | discard at quick |
-| [00153](rounds/00153.md) | Split a reciprocal classifier correction across both rows | +0.00 | — | — | — | discard at quick |
-| [00152](rounds/00152.md) | Repair one visual projection column by replaying cosine logits | +0.00 | — | — | — | discard at quick |
-| [00151](rounds/00151.md) | Refit Moment against rivals that surface after repair | +0.00 | — | — | — | discard at quick |
-| [00150](rounds/00150.md) | Recover a spatial readout through channel mixing | +0.00 | — | — | — | discard at quick |
-| [00149](rounds/00149.md) | Fit reconstruction to the scored pixel grid | — | — | — | — | error at runner |
-| [00148](rounds/00148.md) | Correct one isolated attention projection gain | — | — | — | — | error at runner |
-| [00147](rounds/00147.md) | Fit the spatial readout without an unsavable bias | — | — | — | — | error at runner |
-| [00146](rounds/00146.md) | Isolate one token discriminant row against the full vocabulary | — | — | — | — | error at runner |
-| [00145](rounds/00145.md) | Restore erased terminal LayerNorm gains from their inputs | — | — | — | — | error at runner |
-| [00144](rounds/00144.md) | Repair one terminal normalization channel | — | — | — | — | error at runner |
-| [00143](rounds/00143.md) | Scale terminal token features around their received mean | +0.00 | — | — | — | discard at quick |
-| [00142](rounds/00142.md) | Fit a gain on the terminal token normalization | +0.17 | — | — | — | discard at quick |
-| [00141](rounds/00141.md) | Pack more classifier columns by removing shared logit shifts | +0.00 | — | — | — | discard at quick |
-| [00140](rounds/00140.md) | Fit a spatial repair without refitting the skip path | +0.00 | — | — | — | discard at quick |
-| [00139](rounds/00139.md) | Refit the classifier columns that survive the edit cap | +0.00 | — | — | — | discard at quick |
-| [00138](rounds/00138.md) | Repair position embeddings on their inferred 2D grid | +0.00 | — | — | — | discard at quick |
-| [00137](rounds/00137.md) | Rebalance token priors after softmax renormalizes | +0.00 | — | — | — | discard at quick |
-| [00136](rounds/00136.md) | Account for both norms when fitting a cosine repair | +0.00 | — | — | — | discard at quick |
-| [00135](rounds/00135.md) | Fit CTC readouts to alignment probabilities | +0.00 | — | — | — | discard at quick |
-| [00134](rounds/00134.md) | Fit through a verified clipped spatial readout | +0.00 | — | — | — | discard at quick |
-| [00133](rounds/00133.md) | Repair a classifier row&#x27;s gain without refitting its direction | — | — | — | — | error at runner |
-| [00132](rounds/00132.md) | Find classifier repair steps between decision crossings | — | — | — | — | error at runner |
-| [00131](rounds/00131.md) | Preserve slack in Moment&#x27;s paired-margin fit | +0.00 | — | — | — | discard at quick |
-| [00130](rounds/00130.md) | Preserve mean logits in a biasless token readout | +0.00 | — | — | — | discard at quick |
-| [00129](rounds/00129.md) | Recover a reciprocal channel swap below Moment’s layer threshold | +0.00 | — | — | — | discard at quick |
-| [00128](rounds/00128.md) | Match only convolution channel moves that replicate | +0.17 | — | — | — | discard at quick |
-| [00127](rounds/00127.md) | Spend the classifier edit budget on decision crossings | — | — | — | — | error at runner |
-| [00126](rounds/00126.md) | Invert one classifier feature gain | — | — | — | — | error at runner |
-| [00125](rounds/00125.md) | Recover the spatial readout&#x27;s convolution geometry | +0.00 | — | — | — | discard at quick |
-| [00124](rounds/00124.md) | Center the spatial ridge penalty on the received kernel | +0.00 | — | — | — | discard at quick |
-| [00123](rounds/00123.md) | Give a contextual readout the first shot at the remaining calls | +0.00 | — | — | — | discard at quick |
-| [00122](rounds/00122.md) | Roll back a jointly harmful Moment edit | -0.05 | — | — | — | discard at quick |
-| [00121](rounds/00121.md) | Nominate on replicated, tail-trimmed paired contrasts | +0.00 | — | — | — | discard at quick |
-| [00120](rounds/00120.md) | Pick the second readout weight from the residual | +0.00 | — | — | — | discard at quick |
-| [00119](rounds/00119.md) | Undo one transposed input-feature pair at the classifier | +0.00 | — | — | — | discard at quick |
-| [00118](rounds/00118.md) | Fit one convolution input gain with the exact variance response | +0.00 | — | — | — | discard at quick |
-| [00117](rounds/00117.md) | Recalibrate only BatchNorm channels with a replicated shift | +0.00 | — | — | — | discard at quick |
-| [00116](rounds/00116.md) | Reconstruct an isolated weight spike from an intact row | +0.00 | — | — | — | discard at quick |
-| [00115](rounds/00115.md) | Invert one shared convolution gain from BatchNorm moments | +0.00 | — | — | — | discard at quick |
-| [00114](rounds/00114.md) | Test two sibling repairs that lose on their own | +0.00 | — | — | — | discard at quick |
-| [00113](rounds/00113.md) | Extend a winning Moment repair by a fitted step | +0.30 | +0.14 | — | — | error at runner |
-| [00112](rounds/00112.md) | Try the opposite half-step of a losing Moment repair | +0.00 | — | — | — | discard at quick |
-| [00111](rounds/00111.md) | Leave one module out of a winning Moment repair | +0.00 | — | — | — | discard at quick |
-| [00110](rounds/00110.md) | Compose repairs that help different examples | +0.04 | — | — | — | discard at quick |
-| [00109](rounds/00109.md) | Backtrack one winning Moment repair | +0.00 | — | — | — | discard at quick |
-| [00108](rounds/00108.md) | Split one losing Moment repair into complementary row patches | +0.00 | — | — | — | discard at quick |
-| [00107](rounds/00107.md) | Fit fractional steps from paired block probes | +0.17 | +0.04 | +0.00 | — | discard at fresh |
-| [00106](rounds/00106.md) | Decode a sparse repair from eight paired sign probes | +0.02 | — | — | — | discard at quick |
-| [00105](rounds/00105.md) | Repair one classifier bias at a replicated decision threshold | +0.00 | — | — | — | discard at quick |
-| [00104](rounds/00104.md) | Remove replicated additive offsets from weight slices | +0.00 | — | — | — | discard at quick |
-| [00103](rounds/00103.md) | Undo one reciprocal classifier row swap | +0.00 | — | — | — | discard at quick |
-| [00102](rounds/00102.md) | Reconstruct one erased weight rectangle | +0.00 | — | — | — | discard at quick |
-| [00101](rounds/00101.md) | Confirm one accuracy-tied repair with better log loss | +0.00 | — | — | — | discard at quick |
-| [00100](rounds/00100.md) | Undo one localized convolution input sign inversion | -0.05 | — | — | — | discard at quick |
-| [00099](rounds/00099.md) | Reclaim duplicate Moment screens | +0.00 | — | — | — | discard at quick |
-| [00098](rounds/00098.md) | Undo one replicated center-tap swap | +0.00 | — | — | — | discard at quick |
-| [00097](rounds/00097.md) | Rescreen two Moment finalists on disjoint examples | -0.01 | — | — | — | discard at quick |
-| [00096](rounds/00096.md) | Attenuate an anomalous spatial band in one convolution | +0.00 | — | — | — | discard at quick |
-| [00095](rounds/00095.md) | Deflate one spectral spike in a repeated projection | +0.00 | — | — | — | discard at quick |
-| [00094](rounds/00094.md) | Graft unused coordinates onto the Moment leader | +0.00 | — | — | — | discard at quick |
-| [00093](rounds/00093.md) | Test the midpoint of two overlapping Moment repairs | +0.00 | — | — | — | discard at quick |
-| [00092](rounds/00092.md) | Rank Moment finalists by paired gain minus one SE | +0.00 | — | — | — | discard at quick |
-| [00091](rounds/00091.md) | Can a losing pool hide a winning singleton? | +0.15 | — | — | — | discard at quick |
-| [00090](rounds/00090.md) | Route the same LayerScale specialist early or after Moment | +0.15 | — | — | — | discard at quick |
-| [00089](rounds/00089.md) | Universal Residual-Gate Adaptive Group-Testing &amp; Closed-Form 3-Point Parabolic Branch Scaling (LayerScaleBisect-SymPS) | +14.91 | +7.79 | +0.00 | — | discard at fresh |
-| [00088](rounds/00088.md) | Adaptive Binary Group-Testing Over Universal Residual Branch Gates (GroupBisect-SymPS) | +14.91 | +7.79 | +0.00 | — | discard at fresh |
-| [00087](rounds/00087.md) | Zero-Extra-Read Closed-Form Interface Procrustes &amp; Output-Row Assignment (ProcrustesInterface-SymPS) | +14.91 | +7.79 | +0.00 | — | discard at fresh |
-| [00086](rounds/00086.md) | Parent-Safe Staged BN Cascade + Guarded Compound Pairing on Clean SymPS-ZO (StagedCompound-SymPS) | +14.91 | +7.79 | +0.00 | — | discard at fresh |
-| [00085](rounds/00085.md) | Risk-Controlled Fixed-Sequence Early Routing &amp; Compound-Fault Staging (LTT-EarlyCompoundSym) | +14.72 | +7.54 | — | — | discard at development |
-| [00084](rounds/00084.md) | Diagnostic-Evidence-Gated Early Routing &amp; Intertwiner Compound-Fault Staging (EarlyRoute-CompoundSym) | +15.21 | +7.68 | — | — | discard at development |
-| [00083](rounds/00083.md) | Closed-Form Diagonal Per-Channel, Bias, Norm &amp; Sparse-Spike Repair on Top of SymPS-ZO (SmoothSym-ZO) | +14.74 | +7.77 | +0.00 | — | discard at fresh |
-| [00082](rounds/00082.md) | Autoresearch Round 00082 — Split-Screen Out-of-Sample Validated `SymPS-ZO` + GQA &amp; `MultiheadAttention` Zero-Pass Symmetries (`SplitSymPS-ZO`) | +14.60 | +7.29 | +0.00 | — | discard at fresh |
-| [00081](rounds/00081.md) | Autoresearch Round 00081 — Zero-Pass Discrete Symmetry Staging + Post-Selection-Stabilized Low-DOF NWS Parabolic ZO (`SymPS-ZO`) | +15.06 | +7.84 | +0.00 | — | discard at fresh |
-| [00080](rounds/00080.md) | Autoresearch Round 00080 — Conservation-Law Discrete Symmetry Bank + Guarded Post-Repair Interface Recalibration (`ConsLaw-SymZO`) | +14.31 | — | — | — | discard at quick |
-| [00079](rounds/00079.md) | Autoresearch Round 00079 — TIES-Trim Elastic Composition for Parent-First Residual `CorrobSym-ZO` (`TIES-CorrobSym`) | +14.31 | — | — | — | discard at quick |
-| [00078](rounds/00078.md) | Autoresearch Round 00078 — Parent-First Residual `CorrobSym-ZO` with Width-Invariant Fan-In Peer Grouping &amp; SNR-Preserving Leader Guard | +14.31 | — | — | — | discard at quick |
-| [00077](rounds/00077.md) | Autoresearch Round 00077 — Weight-Symmetry Staging + Peer-Stat Next-Block Corroborated Discrete Landmark Repair (`CorrobSym-ZO`) | +14.52 | +5.94 | — | — | discard at development |
-| [00076](rounds/00076.md) | Autoresearch Round 00076 — Preregistered Weight-Only Ranking Control (`ENABLE_ACTIVATION_WEIGHTED_RANKING = False`) | +14.31 | — | — | — | discard at quick |
-| [00075](rounds/00075.md) | Autoresearch Round 00075 — Preregistered Greedy Acceptance Control (`ENABLE_PROVISIONAL_STAGING = False`) | +0.21 | — | — | — | discard at quick |
-| [00074](rounds/00074.md) | Autoresearch Round 00074 — Corrected Combined Candidate A Repeat (`StagedSym-LAP` with Upfront Byte-Bounded Raw Reads) | +0.00 | — | — | — | discard at quick |
-| [00073](rounds/00073.md) | Autoresearch Round 00073 — Candidate A: Provisional Invariant Staging + Activation-Weighted Discrete Symmetry Recovery (`StagedSym-LAP`) | — | — | — | — | error at runner |
-| [00067](rounds/00067.md) | Repair-Aware Residual Localization + NWS-Trimmed Elastic Composition + Grouped-MEAZO ZO | +1.27 | +3.05 | +0.00 | — | discard at fresh |
-| [00066](rounds/00066.md) | Elastic-Budget Cross-Layer Localization + Soft-MAP BUP-TR ZO | +1.75 | +1.71 | +3.31 | — | discard at fresh |
-| [00065](rounds/00065.md) | Structural-Onset Localization + Momentum Subspace Trust-Region ZO (MpSub) | +0.75 | +1.75 | +17.08 | — | discard at fresh |
-| [00064](rounds/00064.md) | Reference-Free Activation-Shift Localization + Block-Wise CurvZO | +0.33 | — | — | — | discard at quick |
-| [00063](rounds/00063.md) | Peer-Role Onset Localization + Adaptive Bayesian Subspace ZO | +0.41 | — | — | — | discard at quick |
-| [00062](rounds/00062.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00061](rounds/00061.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00060](rounds/00060.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00059](rounds/00059.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00058](rounds/00058.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00057](rounds/00057.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00056](rounds/00056.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00055](rounds/00055.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00054](rounds/00054.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00053](rounds/00053.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00052](rounds/00052.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00051](rounds/00051.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00050](rounds/00050.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00049](rounds/00049.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00048](rounds/00048.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00047](rounds/00047.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00046](rounds/00046.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00045](rounds/00045.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00044](rounds/00044.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00043](rounds/00043.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00042](rounds/00042.md) | Autoresearch Round 00042 — Reference-Free BLINK-Shift Localization + 2D Subspace Approximate Hessian ZO (ZO-SAH) | +0.65 | — | — | — | discard at quick |
-| [00041](rounds/00041.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00040](rounds/00040.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00039](rounds/00039.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00038](rounds/00038.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00037](rounds/00037.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00036](rounds/00036.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00035](rounds/00035.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00034](rounds/00034.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00033](rounds/00033.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00032](rounds/00032.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00031](rounds/00031.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00030](rounds/00030.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00029](rounds/00029.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00028](rounds/00028.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00027](rounds/00027.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00026](rounds/00026.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00025](rounds/00025.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00024](rounds/00024.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00023](rounds/00023.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00022](rounds/00022.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00021](rounds/00021.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00020](rounds/00020.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00019](rounds/00019.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00018](rounds/00018.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00017](rounds/00017.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00016](rounds/00016.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00015](rounds/00015.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00014](rounds/00014.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00013](rounds/00013.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00012](rounds/00012.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00011](rounds/00011.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00010](rounds/00010.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00009](rounds/00009.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00008](rounds/00008.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00007](rounds/00007.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00006](rounds/00006.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00005](rounds/00005.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00004](rounds/00004.md) | Autoresearch Round 00004 — Activation-Hinted Control-Variate Zeroth-Order Descent (CV-ZOD) | +0.59 | — | — | — | discard at quick |
-| [00003](rounds/00003.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00002](rounds/00002.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00001](rounds/00001.md) | Runner error before scoring | — | — | — | — | error at runner |
-| [00000](waves/search-protocol.md) | Frozen Moment + margin | — | — | — | 7.44% | baseline |
+| Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
+| --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00475](rounds/00475.md) | Codex | Extend exactly one search stage, R415&#x27;s diversity candidate generation, with a continuation of the already successful sparse incumbent. Salimans and Kingma&#x27;s paper “Weight Normaliz | +0.00 | — | — | — | discard at quick |
+| [00474](rounds/00474.md) | Codex | Test for a shared additive error across a small group of hidden projection channels. Owen and Perry’s “Bi-cross-validation of the SVD and the nonnegative matrix factorization” moti | +0.00 | — | — | — | discard at quick |
+| [00473](rounds/00473.md) | Codex | Conditional consumer variance correction. Sun et al., “A Simple and Effective Pruning Approach for Large Language Models,” motivates measuring the importance of a weight through it | +0.00 | — | — | — | discard at quick |
+| [00472](rounds/00472.md) | Codex | Extend only R443&#x27;s replicated hidden-affine centroid reflection. Kevin Meng et al., “Locating and Editing Factual Associations in GPT,” motivates a constrained rank-one edit that m | +0.00 | +0.00 | — | — | discard at development |
+| [00471](rounds/00471.md) | Codex | Repair an excessive query-independent attention preference. Yin et al., “Disentangled Non-Local Neural Networks”, decompose attention into pairwise and unary terms. Their decomposi | +0.00 | — | — | — | discard at quick |
+| [00470](rounds/00470.md) | Codex | Conditional hidden-layer mean correction. Nagel et al., “Data-Free Quantization Through Weight Equalization and Bias Correction,” motivates compensating systematic changes in affin | +0.00 | — | — | — | discard at quick |
+| [00469](rounds/00469.md) | Codex | Extend R415’s existing diversity candidate generation with one signed Q/K permutation. Ainsworth, Hayase and Srinivasa’s “Git Re-Basin: Merging Models modulo Permutation Symmetries | +0.00 | +0.00 | — | — | discard at development |
+| [00468](rounds/00468.md) | Codex | Repair isolated multiplicative errors in dot-product attention by attenuating selected key-weight rows. Vaswani et al., “Attention Is All You Need”, Section 3.2.1, motivates contro | +0.00 | — | — | — | discard at quick |
+| [00467](rounds/00467.md) | Codex | Conditional signed channel cycles. Section 5.1 of “BenchTheWeights” motivates retaining a useful first edit while investigating complementary damage. The proposed estimator is new. | +0.00 | — | — | — | discard at quick |
+| [00466](rounds/00466.md) | Codex | Extend only R81&#x27;s residual weight-symmetry stage with a signed Q/K permutation restricted to supported cycles. Singh and Jaggi&#x27;s “Model Fusion via Optimal Transport” motivates deri | +0.00 | — | — | — | discard at quick |
+| [00465](rounds/00465.md) | Codex | Spatial Wiener repair for an anomalously noisy convolution. Lebrun, Buades and Morel’s paper “Implementation of the ‘Non-Local Bayes’ (NL-Bayes) Image Denoising Algorithm” motivate | +0.00 | — | — | 11.45% | discard at full |
+| [00464](rounds/00464.md) | Codex | Fit a complementary orthogonal correction to two untouched input channels of a hidden consumer after a successful first repair. Figure 13 of “BenchTheWeights” motivates looking dow | +0.00 | — | — | — | discard at quick |
+| [00463](rounds/00463.md) | Codex | Extend the incumbent&#x27;s residual weight-symmetry stage with the smaller R457 activation-ranked Q/K repair. Singh and Jaggi&#x27;s “Model Fusion via Optimal Transport” motivates matching | +0.00 | +0.05 | — | — | discard at development |
+| [00462](rounds/00462.md) | Codex | Recover a shared gain error at one spatial position of a hidden convolution. Ding et al.&#x27;s “RepVGG: Making VGG-style ConvNets Great Again” shows how a pointwise branch can be embed | +0.00 | — | — | — | discard at quick |
+| [00461](rounds/00461.md) | Codex | Mean-preserving repair of a residual hidden-channel gain error. The supplied trace from “BenchTheWeights”, section 5.3, motivates spending a scarce remaining screen on a complement | +0.00 | — | — | — | discard at quick |
+| [00460](rounds/00460.md) | Codex | Extend only Round 00443&#x27;s centroid-reflection stage with one variance-regularized estimate of reflection strength. Its existing comparison between strengths 1 and 2 implies a conti | +0.00 | +0.00 | — | — | discard at development |
+| [00459](rounds/00459.md) | Codex | Repair isolated impulses in spectrally concentrated temporal weights. Knapp and Carter’s “The generalized correlation method for estimation of time delay” supplies the phase transf | +0.00 | — | — | — | discard at quick |
+| [00458](rounds/00458.md) | Codex | Conditional hidden-channel exchange after a successful first repair. The paper “BenchTheWeights”, section 5.1, motivates retaining intermediate repairs for joint trials. My propose | +0.00 | — | — | — | discard at quick |
+| [00457](rounds/00457.md) | Codex | Extend only the incumbent&#x27;s residual weight-symmetry stage with R182&#x27;s activation-ranked Q/K assignment union. Singh and Jaggi&#x27;s “Model Fusion via Optimal Transport” motivates matc | +0.00 | +0.03 | — | 11.45% | discard at full |
+| [00456](rounds/00456.md) | Codex | Spatial tap exchange. Cohen and Welling’s “Group Equivariant Convolutional Networks” supplies the eight rotations and reflections of the square. My hypothesis is that a learned ima | +0.00 | — | — | — | discard at quick |
+| [00455](rounds/00455.md) | Codex | Consumer-side variance equalization. Figure 13 of “BenchTheWeights” motivates moving from an abnormal intermediate signal to the downstream operation that actually transmits it. Th | +0.00 | +0.04 | — | 11.42% | discard at full |
+| [00454](rounds/00454.md) | Codex | Extend only Round 00443&#x27;s replicated centroid-reflection planner. SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models establishes the equivalen | +0.00 | — | — | — | discard at quick |
+| [00453](rounds/00453.md) | Codex | Repair a shared, input-dependent displacement of hidden feed-forward gates. Noam Shazeer&#x27;s “GLU Variants Improve Transformer” describes the nonlinear and multiplicative operations | +0.00 | — | — | — | discard at quick |
+| [00452](rounds/00452.md) | Codex | Replicated hidden-filter subtraction. Section 5.3 of “BenchTheWeights” motivates reserving part of the search budget for a different repair family after progress stalls. The propos | +0.00 | — | — | — | discard at quick |
+| [00451](rounds/00451.md) | Codex | Extend only Round 00443&#x27;s centroid-reflection proposal stage with a localized, power-preserving output-row correction. The incumbent requires the sum of its per-output advantages t | +0.00 | +0.00 | — | — | discard at development |
+| [00450](rounds/00450.md) | Codex | Compensate excess attention gain through sparse key-projection edits. Vaswani et al., “Attention Is All You Need,” §3.2.1–3.2.2, defines attention through scaled query–key dot prod | +0.00 | — | — | — | discard at quick |
+| [00449](rounds/00449.md) | Codex | Conditional signed channel exchange. Section 5.1 of “BenchTheWeights” motivates retaining a structurally supported first repair despite a flat score. The proposed tensor mechanism | +0.00 | — | — | — | discard at quick |
+| [00448](rounds/00448.md) | Codex | Extend only Round 00443&#x27;s centroid-reflection proposal stage with a sign-preserving column gain correction. Xiao et al.&#x27;s “SmoothQuant: Accurate and Efficient Post-Training Quantiz | +0.00 | — | — | — | discard at quick |
+| [00447](rounds/00447.md) | Codex | Paired projection coordinate exchange. Radford et al., “Learning Transferable Visual Models From Natural Language Supervision,” Figure 3, shows how separately projected image and t | +0.00 | — | — | — | discard at quick |
+| [00446](rounds/00446.md) | Codex | Consumer contrast exchange. Figure 13 of “BenchTheWeights” motivates testing the receiving layer when evidence for changing an upstream producer is weak. I propose an input-channel | +0.00 | — | — | — | discard at quick |
+| [00445](rounds/00445.md) | Codex | Extend only Round 00443&#x27;s centroid-reflection proposal stage with a mean-matched alternative. Nagel et al.&#x27;s “Data-Free Quantization Through Weight Equalization and Bias Correction | +0.00 | -0.01 | — | — | discard at development |
+| [00444](rounds/00444.md) | Codex | Ho, Jain and Abbeel&#x27;s “Denoising Diffusion Probabilistic Models” motivates using the simplified noise-prediction loss in Eq. 14 to test spatial repairs against development targets. | +0.00 | — | — | — | discard at quick |
+| [00443](rounds/00443.md) | Codex | Replicated centroid reflection. The supplied trajectory analysis in §5.3 of “BenchTheWeights” motivates reserving screens for a different repair family when the incumbent stalls. T | +0.00 | +0.06 | — | 11.45% | keep at full |
+| [00442](rounds/00442.md) | Codex | Extend Round 00415&#x27;s D2 spectral candidate generation with sparse completion of interrupted low-rank structure. Owen and Perry&#x27;s “Bi-cross-validation of the SVD and the nonnegative | +0.00 | — | — | — | discard at quick |
+| [00441](rounds/00441.md) | Codex | Depth Anything V2 uses relative-depth comparisons in its DA-2K evaluation. That motivates testing spatial ordering as evidence for a misplaced decoder coefficient. The proposed rep | +0.00 | — | — | 11.00% | discard at full |
+| [00440](rounds/00440.md) | Codex | Round 00440 tests coupled channel-length and correlation repair. The supplied §5.1 trace from “BenchTheWeights” motivates retaining a provisional edit across a flat paired comparis | -0.20 | — | — | — | discard at quick |
+| [00439](rounds/00439.md) | Codex | Extend only D2 spectral deflation in Round 00415&#x27;s _generate_diverse_candidates. The parent requires peer matrices and enough room for a whole-matrix edit. I propose estimating an | +0.15 | +0.05 | — | — | discard at development |
+| [00438](rounds/00438.md) | Codex | Fold a short, measured waveform correction into the final synthesis convolution. Défossez et al., “High Fidelity Neural Audio Compression”, motivates the choice of a temporal decod | +0.00 | — | — | — | discard at quick |
+| [00437](rounds/00437.md) | Codex | The supplied Figure 13 trajectory from “BenchTheWeights” motivates moving from an unsuccessful producer hypothesis to the consuming block. I propose a sparse correction of individu | +0.00 | +0.00 | — | — | discard at development |
+| [00436](rounds/00436.md) | Codex | Extend only the D2 spectral repair inside Round 00415’s _generate_diverse_candidates. Its existing deflation requires peer tensors and enough budget for the whole matrix. A coheren | +0.00 | — | — | — | discard at quick |
+| [00435](rounds/00435.md) | — | Budgeted proposal diversity after first-family stall (budgeted_proposal_diversity). Informed by the supplied BenchTheWeights evaluation preprint excerpt for Section 5.3 (https://ar | — | — | — | 11.00% | keep at full |
+| [00434](rounds/00434.md) | Codex | Replicated fan-in gain inversion for convolutional classifiers. He, Zhang and Sun’s “Channel Pruning for Accelerating Very Deep Neural Networks” decomposes a convolution into input | +0.00 | — | — | — | discard at quick |
+| [00433](rounds/00433.md) | Codex | Round 00433 reserves three paired screens for signed common-component removal after the incumbent search stalls. The supplied BenchTheWeights trajectory analysis (§5.3, identified | +0.00 | +0.56 | — | 10.58% | discard at full |
+| [00432](rounds/00432.md) | Codex | Extend only Round 00420&#x27;s static axis-anomaly stage with a sparse inverse for attenuated weight channels. In the supplied implementation, individual channel RMS tests look upward, | +0.00 | — | — | — | discard at quick |
+| [00431](rounds/00431.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00430](rounds/00430.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00429](rounds/00429.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00428](rounds/00428.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00427](rounds/00427.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00426](rounds/00426.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00425](rounds/00425.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00424](rounds/00424.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00423](rounds/00423.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00422](rounds/00422.md) | Neon | Compact independent-mechanism specialist (_btw_feature_00422.py, ~34 KB UTF-8, well under the 120,000-byte cap, replacing the oversized 171,412-byte draft without duplicating any f | +0.00 | — | — | — | discard at quick |
+| [00421](rounds/00421.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00420](rounds/00420.md) | Neon | Wave 68 slot 1 incumbent-extension wrapping and extending exactly one measured parent repair stage: adaptive.structural_priors in the frozen Round 00081 SymPS-ZO implementation (ro | +0.00 | +0.02 | — | 10.58% | keep at full |
+| [00419](rounds/00419.md) | Neon | Multi-scale pyramid BatchNorm running-moment inverse and hierarchical stage-interface repair (_btw_feature_00419.py, ~36 KB UTF-8, replacing the oversized 153,376-byte draft withou | +0.00 | — | — | — | discard at quick |
+| [00418](rounds/00418.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00417](rounds/00417.md) | Neon | Compact incumbent-extension (~36 KB, replacing the oversized 137,209-byte copy by importing the immutable R81 parent modules instead of duplicating them) that wraps and extends exa | +0.00 | +0.00 | — | — | discard at development |
+| [00416](rounds/00416.md) | Neon | Gauge-invariant head-space multi-head attention (MHA) repair for speech and audio transformers (e.g., Whisper), executed inside R81&#x27;s shared episode via fallback.shared_episode(pro | +0.00 | — | — | — | discard at quick |
+| [00415](rounds/00415.md) | Neon | Budgeted proposal diversity after first-family stall (budgeted_proposal_diversity). Informed by the supplied BenchTheWeights evaluation preprint excerpt for Section 5.3 (https://ar | +0.02 | +0.27 | — | — | discard at development |
+| [00414](rounds/00414.md) | Neon | Direct incumbent-extension of the frozen Round 00081 implementation (round_00081_symps_zo.py, pinned at primary_source, and its immutable companion adaptive.py). No external arXiv | -0.84 | — | — | 10.51% | discard at full |
+| [00413](rounds/00413.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00412](rounds/00412.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00411](rounds/00411.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00410](rounds/00410.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00409](rounds/00409.md) | Neon | Compact consumer-localization and next-block refinement specialist integrated cleanly into frozen R81 (round_00081_symps_zo.py), replacing the oversized 132,766-byte prior draft wi | +0.00 | — | — | — | discard at quick |
+| [00408](rounds/00408.md) | Neon | Incumbent-extension of exactly one measured parent repair stage: Frozen Round 00081 Stage 2 (symps_low_dof_refine in round_00081_symps_zo.py, pinned in primary_source).  Diagnosis | +0.00 | +0.00 | — | — | discard at development |
+| [00407](rounds/00407.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00406](rounds/00406.md) | Neon | Budgeted Post-Stall Proposal Diversity extending Frozen R81 (round_00081_symps_zo.py), grounded in the BenchTheWeights paper (&quot;BenchTheWeights&quot;, Section 5.3, https://arxiv.org/html | -0.04 | — | — | — | discard at quick |
+| [00405](rounds/00405.md) | Neon | Incumbent-extension of exactly one measured parent repair stage: frozen Round 00081 Stage 2 (symps_low_dof_refine in round_00081_symps_zo.py, pinned in primary_source). The extensi | +0.00 | +0.06 | — | — | discard at development |
+| [00404](rounds/00404.md) | Neon | Dual-Encoder Cross-Modal Affinity &amp; Residual-Stream Repair (_btw_feature_00404.py), grounded in Kan Wu, Houwen Peng, Zhenghong Zhou, Bin Xiao, Mengchen Liu, Lu Yuan, Hong Xuan, Mic | +0.00 | — | — | — | discard at quick |
+| [00403](rounds/00403.md) | Neon | Staged Internal-Invariant Coupled Repair (_btw_feature_00403.py), directly grounded in the BenchTheWeights paper (&quot;BenchTheWeights&quot;, Section 5.1, https://arxiv.org/html/2611.37936v | +0.00 | — | — | — | discard at quick |
+| [00402](rounds/00402.md) | Neon | Incumbent-extension of exactly one measured parent repair stage: frozen Round 00081 Stage 2 (symps_low_dof_refine in round_00081_symps_zo.py, pinned in primary_source), complemente | +0.00 | -0.05 | — | — | discard at development |
+| [00401](rounds/00401.md) | Neon | Diffusion U-Net Signal-Flow &amp; Conditioning Repair (ddpm_unet_flow_repair), grounded in Jonathan Ho, Ajay Jain, and Pieter Abbeel (NeurIPS 2020), &quot;Denoising Diffusion Probabilistic | +0.00 | — | — | — | discard at quick |
+| [00400](rounds/00400.md) | Neon | Consumer-First Signal Localization with Next-Block Independent Verification (_btw_feature_00400.py), packaged as a read-only fallback.shared_episode(probe) specialist over exact fr | +0.00 | — | — | — | discard at quick |
+| [00399](rounds/00399.md) | Neon | Incumbent-extension of exactly one measured parent repair stage: frozen Round 00081 Stage 0a structural_priors (adaptive.py, invoked in round_00081_symps_zo.py, pinned in primary_s | +0.00 | -0.07 | — | — | discard at development |
+| [00398](rounds/00398.md) | Neon | Spectral Correlation-Trap &amp; Causal Signal-Propagation Repair (SCPR) for the dense prediction domain (segmentation, depth, and spatial dense map prediction), grounded in Charles H. | +0.00 | — | — | — | discard at quick |
+| [00397](rounds/00397.md) | Neon | Budgeted Post-Stall Local Diverse Repair (budgeted_local_diverse) for single-head image classifiers, directly motivated by the BenchTheWeights Section 5.3 trajectory analysis (&quot;Ben | +0.00 | -0.03 | — | — | discard at development |
+| [00396](rounds/00396.md) | Neon | Structured Sub-Tensor Residual Extension of Frozen R81 Stage 2 (symps_low_dof_refine in round_00081_symps_zo.py, pinned in primary_source).  1. Grounding in Frozen R81 and Literatu | +0.00 | — | — | — | discard at quick |
+| [00395](rounds/00395.md) | Neon | Causal First-Onset Channel Equalization &amp; Bias Correction (CEBC) for the Speech and Audio domain, grounded in Markus Nagel, Mart van Baalen, Tijmen Blankevoort, and Max Welling (IC | +0.00 | +0.00 | — | — | discard at development |
+| [00394](rounds/00394.md) | Neon | Staged Joint Repair via Internal Structural Invariants (SJIR), directly informed by the BenchTheWeights Section 5.1 and Table 5 trace analysis (https://arxiv.org/html/2611.37936v1# | -1.04 | — | — | — | discard at quick |
+| [00393](rounds/00393.md) | Neon | Incumbent-extension of exactly one measured parent repair stage — Stage 0 of frozen Round 00081 (run_round_00081 in round_00081_symps_zo.py, pinned at primary_source, together with | — | — | — | — | error at runner |
+| [00392](rounds/00392.md) | Neon | Probe-Guided Representation Trajectory &amp; Exact Counterfactual Intervention (PRTI) for image classification, grounded in Guillaume Alain and Yoshua Bengio (ICLR 2017 Workshop), &quot;Und | +0.00 | — | — | — | error at runner |
+| [00391](rounds/00391.md) | Neon | Grounded in &quot;BenchTheWeights&quot; (Section 5, Figure 13, https://arxiv.org/html/2611.37936v1#S5.F13) — specifically the GPT-6.2 Astra consumer-localization trajectory where paired chec | — | — | — | — | error at runner |
+| [00390](rounds/00390.md) | Neon | Incumbent-extension of exactly one measured parent repair stage — Stage 0 of frozen Round 00081 (run_round_00081 in round_00081_symps_zo.py, pinned at primary_source, together with | +0.00 | -0.11 | — | — | discard at development |
+| [00389](rounds/00389.md) | Neon | Residual-Stream Sublayer Moment Conservation &amp; Surgical Component Repair (RS-SMCR) for language transformers, implemented as a compact (~34 KB, replacing the rejected 137,185-byte | +0.00 | — | — | — | discard at quick |
+| [00388](rounds/00388.md) | Neon | Budgeted Dual-Family Local Repair after Stall, grounded in &quot;BenchTheWeights&quot; Section 5.3 (&quot;budgeted-proposal-diversity&quot;, https://arxiv.org/html/2611.37936v1#S5.SS3) and extending f | +0.00 | — | — | — | discard at quick |
+| [00387](rounds/00387.md) | Neon | Incumbent-extension of exactly one measured frozen Round 00081 repair stage -- Stage 2 (symps_low_dof_refine in round_00081_symps_zo.py, pinned at primary_source, building on low-D | +0.00 | +0.00 | — | — | discard at development |
+| [00386](rounds/00386.md) | Neon | Peer-Manifold Spectral &amp; Affine Signal-Conservation Repair with Exact Readout Verification for scientific neural networks (protein/DNA/molecule transformers such as ESM-2/ChemBERTa | +0.01 | -0.07 | — | — | discard at development |
+| [00385](rounds/00385.md) | Neon | Staged-Joint-Repair with Internal Structural Invariant Retention, grounded in &quot;BenchTheWeights&quot; Section 5.1 and Table 5 (https://arxiv.org/html/2611.37936v1#S5.SS1) and built as a | +0.00 | — | — | — | discard at quick |
+| [00384](rounds/00384.md) | Neon | Incumbent-extension of exactly one measured frozen R81 repair stage — Stage 2 (symps_low_dof_refine in frozen Round 00081, round_00081_symps_zo.py, pinned at primary_source) — pres | -0.13 | — | — | — | discard at quick |
+| [00383](rounds/00383.md) | Neon | Cross-Modal Cone Geometry, Pre-Projection Affine Pullback, and Dual-Tower Signal-Conservation Repair for Vision-and-Language models (e.g., CLIP, OpenCLIP, SigLIP, BLIP, ViLT, TrOCR | +0.00 | — | — | — | discard at quick |
+| [00382](rounds/00382.md) | Neon | Consumer-First Intermediate Signal Localization with Independent Next-Block Witness, grounded in the BenchTheWeights trajectory study (&quot;BenchTheWeights&quot;, Section 5, Figure 13, http | +0.00 | — | — | — | discard at quick |
+| [00381](rounds/00381.md) | Neon | Incumbent-extension of exactly one measured frozen R81 repair stage — Stage 2 (symps_low_dof_refine in frozen Round 00081, round_00081_symps_zo.py, pinned at the primary_source URL | +0.00 | +0.00 | — | — | discard at development |
+| [00380](rounds/00380.md) | Neon | Unnormalized Conv2d Signal-Propagation Conservation (SPP) Repair for the image generation domain (exemplified by TAESD, Ollin Boer Bohan&#x27;s norm-free Tiny AutoEncoder for Stable Dif | +0.00 | +0.00 | — | — | discard at development |
+| [00379](rounds/00379.md) | Neon | Budgeted post-stall proposal diversity directly grounded in the BenchTheWeights trajectory analysis (Section 5.3 &amp; Figure 7, https://arxiv.org/html/2611.37936v1#S5.SS3) and inspect | +0.00 | — | — | — | discard at quick |
+| [00378](rounds/00378.md) | Neon | Directly extends exactly one measured parent repair stage of frozen Round 00081—adaptive.moments in adaptive.py (invoked first in run_round_00081 in round_00081_symps_zo.py, pinned | — | — | — | — | error at runner |
+| [00377](rounds/00377.md) | Neon | Dense Multi-Scale Signal-Flow Conservation &amp; Pre-Rectification Head Repair for BatchNorm-free ViT-pyramid dense predictors, grounded in Yang et al. (NeurIPS 2024), &quot;Depth Anything | +0.00 | — | — | — | discard at quick |
+| [00376](rounds/00376.md) | Neon | Staged Internal-Invariant Provisional Keep &amp; Coupled Joint Repair (_btw_feature_00376.py), directly informed by BenchTheWeights Section 5.1 / Table 5 (https://arxiv.org/html/2611.3 | — | — | — | — | error at runner |
+| [00375](rounds/00375.md) | Neon | Directly extends exactly one measured parent repair stage of frozen Round 00081 — adaptive.branch_gates in adaptive.py (invoked by run_round_00081 in round_00081_symps_zo.py, pinne | +0.00 | — | — | — | discard at quick |
+| [00374](rounds/00374.md) | Neon | Weight-Norm-Aware Audio Codec Signal-Flow Diagnosis &amp; Closed-Form Reconstruction Repair, grounded in Défossez et al. (2022), &quot;High Fidelity Neural Audio Compression&quot; (TMLR 2023, ht | +0.00 | — | — | — | discard at quick |
+| [00373](rounds/00373.md) | Neon | Consumer-Localized Producer/Stage Repair inside frozen Round 00081&#x27;s shared episode (fallback.shared_episode(probe)), directly informed by the BenchTheWeights paper&#x27;s individual-tr | +0.00 | — | — | — | discard at quick |
+| [00372](rounds/00372.md) | Neon | Directly extends one measured parent repair stage of frozen Round 00081 — Stage 2 symps_low_dof_refine in round_00081_symps_zo.py (pinned in primary_source) — into **Activation-Ver | +0.00 | -0.05 | — | — | discard at development |
+| [00371](rounds/00371.md) | Neon | Replication-verified Heavy-Tailed Spectral Outlier Subspace Repair for image classification (Linear and non-grouped Conv2d internal operators), informed by Martin &amp; Mahoney (JMLR 2 | +0.00 | — | — | — | discard at quick |
+| [00370](rounds/00370.md) | Neon | Grounded in BenchTheWeights Section 5.3 (&quot;Budgeted Proposal Diversity&quot;, https://arxiv.org/html/2611.37936v1#S5.SS3), whose trace analysis showed that failed recovery trajectories f | -1.90 | — | — | — | discard at quick |
+| [00369](rounds/00369.md) | Neon | Directly extends one measured parent repair stage of frozen Round 00081 — adaptive.structural_priors(ep) (invoked inside run_round_00081 in round_00081_symps_zo.py, pinned in prima | +0.00 | -0.07 | — | — | discard at development |
+| [00368](rounds/00368.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00367](rounds/00367.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00366](rounds/00366.md) | Neon | Directly extends one measured parent repair stage of frozen Round 00081 (round_00081_symps_zo.py, which invokes adaptive.branch_gates(ep) in run_round_00081), informed by the froze | +0.00 | -0.10 | — | — | discard at development |
+| [00365](rounds/00365.md) | Neon | Exact Multi-Layer QK-OV Self-Attention Circuit Repair via Verified Nonlinear Encoder Replay, informed by Elhage et al. (2021), &quot;A Mathematical Framework for Transformer Circuits&quot; ( | +0.00 | — | — | — | discard at quick |
+| [00364](rounds/00364.md) | Neon | Consumer-localized sparse repair with next-block refinement, informed by the Section 5 Figure 13 individual trace of GPT-6.2 Astra in arXiv:2611.37936v1 (where, after paired checks | +0.00 | — | — | — | discard at quick |
+| [00363](rounds/00363.md) | Neon | Directly extends one measured parent repair stage of frozen Round 00081 (round_00081_symps_zo.py, &quot;Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO&quot;, informed by Kunin | +0.00 | -0.07 | — | — | discard at development |
+| [00362](rounds/00362.md) | Neon | Text-decomposed vision attention-head residual repair for Vision-Language dual encoders (TinyCLIP / CLIP ViTs), informed by Gandelsman, Efros, and Steinhardt (ICLR 2024), &quot;Interpre | +0.00 | — | — | — | discard at quick |
+| [00361](rounds/00361.md) | Neon | Motivated by the Section 5.3 trajectory-analysis trace (arXiv:2611.37936v1, budgeted-proposal-diversity) showing that in unsolved trials agents repeatedly edited implicated tensors | -17.08 | — | — | — | discard at quick |
+| [00360](rounds/00360.md) | Neon | Extend exactly one measured parent repair stage of frozen R81 (pinned in round_00081_symps_zo.py, where run_round_00081 builds priors = bn_moments(ep) + symmetries(ep) + structural | +0.00 | -0.05 | — | — | discard at development |
+| [00359](rounds/00359.md) | Codex | Repair a spatial reversal in one output filter of a timestep-conditioned denoiser. Denoising Diffusion Probabilistic Models uses squared error against a spatially aligned noise tar | +0.00 | — | — | — | discard at quick |
+| [00358](rounds/00358.md) | Codex | Keep one provisional weight repair off the task-score leaderboard until its bias companion is ready. Data-Free Quantization Through Weight Equalization and Bias Correction derives | +0.00 | — | — | — | discard at quick |
+| [00357](rounds/00357.md) | Codex | Extend frozen R81’s measured Residual Stage 2, titled Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO, with one standalone half-scale landmark. The pinned implementat | +0.00 | -0.07 | — | — | discard at development |
+| [00356](rounds/00356.md) | Codex | Remove an anomalous common-mode component from one input slice of one SegFormer decoder fusion filter. SegFormer: Simple and Efficient Design for Semantic Segmentation with Transfo | +0.00 | — | — | — | discard at quick |
+| [00355](rounds/00355.md) | Codex | Attenuate one input column of a verified downstream consumer and leave the producer untouched. SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Mod | +0.00 | — | — | — | discard at quick |
+| [00354](rounds/00354.md) | Codex | Extend only frozen R81’s BatchNorm moment-calibration stage with a standalone, one-coordinate bias-only proposal. R81’s sequential and early BN calibration proposals can change gai | +0.00 | — | — | — | discard at quick |
+| [00353](rounds/00353.md) | Codex | Clip excess temporal curvature in one output filter of the stride-two acoustic stem. Robust Speech Recognition via Large-Scale Weak Supervision describes Whisper’s two width-three | +0.00 | — | — | — | discard at quick |
+| [00352](rounds/00352.md) | Codex | Reserve one diagnostic call for terminal classifier demixing if a diagonal gain repair stalls. On Calibration of Modern Neural Networks distinguishes diagonal vector scaling from f | +0.00 | — | — | — | discard at quick |
+| [00351](rounds/00351.md) | Codex | Extend only the landmark step of frozen R81’s Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO stage. The pinned implementation measures discrete landmarks such as sig | +0.00 | -0.05 | — | — | discard at development |
+| [00350](rounds/00350.md) | Codex | Transpose two feature coefficients in one row of the terminal image classifier. Git Re-Basin: Merging Models modulo Permutation Symmetries uses coordinated permutations to reorder | +0.00 | — | — | — | discard at quick |
+| [00349](rounds/00349.md) | Codex | Keep one provisional affine-column repair if it restores the layer’s typical channel contribution on both fit halves without rotating the column’s output direction. Then test a cou | +0.00 | — | — | — | discard at quick |
+| [00348](rounds/00348.md) | Codex | Extend only Phase 2c of frozen R81’s “Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO.” The implementation tests at most one coupled move after finding two significan | +0.00 | -0.05 | — | — | discard at development |
+| [00347](rounds/00347.md) | Codex | Reconstruct one anomalous learned absolute-position embedding row from the midpoint of its two immediate neighbors. An Image is Worth 16x16 Words: Transformers for Image Recognitio | +0.00 | — | — | — | discard at quick |
+| [00346](rounds/00346.md) | Codex | Test a two-coefficient gain transfer in a verified affine consumer. The frozen R81 implementation, “Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO,” supplies the ori | +0.00 | — | — | — | discard at quick |
+| [00345](rounds/00345.md) | Codex | Extend exactly one R81 stage, Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO, with a mean-preserving variant of its sign-flip landmark. The paper Layer Normalization | +0.00 | — | — | — | discard at quick |
+| [00344](rounds/00344.md) | Codex | Test a mean-preserving repair for an isolated, high-leverage coefficient in a biased Linear layer. A Simple and Effective Pruning Approach for Large Language Models measures weight | +0.00 | — | — | 10.54% | discard at full |
+| [00343](rounds/00343.md) | Codex | Use a two-family cascade at a verified CLIP-style visual readout. Learning Transferable Visual Models From Natural Language Supervision supplies the normalized image–text scoring r | +0.00 | — | — | — | discard at quick |
+| [00342](rounds/00342.md) | Codex | Extend one stage of frozen R81, “Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO.” The pinned implementation tests a discrete boost at a measured elastic axis. This p | +0.00 | +0.00 | — | — | discard at development |
+| [00341](rounds/00341.md) | Codex | Repair a possible coordinate swap between the visual and text projections of a CLIP-style classifier. Learning Transferable Visual Models From Natural Language Supervision shows ho | +0.00 | — | — | — | discard at quick |
+| [00340](rounds/00340.md) | Codex | Keep one provisional weight edit on a terminal classifier’s two-logit contrast, then test it with its analytically determined bias companion. “Weight Normalization: A Simple Repara | — | — | — | — | error at runner |
+| [00339](rounds/00339.md) | Codex | Extend one landmark in frozen R81 Stage 2, “Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO.” The pinned implementation tests a discrete sign flip along an eligible e | +0.00 | — | — | — | discard at quick |
+| [00338](rounds/00338.md) | Codex | Try one fixed color cross-talk correction in a TAESD-like decoder&#x27;s terminal RGB convolution. Richard Zhang, Phillip Isola, and Alexei A. Efros&#x27;s paper “Colorful Image Colorization | +0.00 | — | — | — | discard at quick |
+| [00337](rounds/00337.md) | Codex | Apply one central-difference correction to the consumer of an abnormal spatial signal. “Searching Central Difference Convolutional Networks for Face Anti-Spoofing” shows that subtr | +0.00 | +0.00 | — | — | discard at development |
+| [00336](rounds/00336.md) | Codex | Extend only the landmark family in frozen R81 Stage 2, “Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO.” The implementation tests discrete axis landmarks such as Boo | +0.00 | — | — | — | discard at quick |
+| [00335](rounds/00335.md) | Codex | Test whether one output row of a terminal dense Conv2d has its 3×3 stencil reflected along the wrong spatial axis. Fully Convolutional Networks for Semantic Segmentation motivated | +0.00 | — | — | — | discard at quick |
+| [00334](rounds/00334.md) | Codex | Reserve one fit read and one paired screen for a single-coordinate repair after a local row-gain family stalls. For a Linear or pointwise convolution row, solve the positive-gain f | +0.00 | — | — | — | discard at quick |
+| [00333](rounds/00333.md) | Codex | Extend only R81’s Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO stage with one additive landmark. The pinned implementation uses two fit halves for activation-based | +0.00 | — | — | — | discard at quick |
+| [00332](rounds/00332.md) | Codex | Repair one impulsive interior tap in a speech Conv1d filter by moving it halfway toward the mean of its two adjacent taps. The paper “wav2vec 2.0: A Framework for Self-Supervised L | +0.00 | — | — | — | discard at quick |
+| [00331](rounds/00331.md) | Codex | Keep a provisional FFN column attenuation in memory on the strength of an internal invariant, then nominate only the coupled repair. Attention Is All You Need describes the positio | +0.00 | — | — | — | discard at quick |
+| [00330](rounds/00330.md) | Codex | Extend only frozen R81 Stage 2’s Boost4 landmark. The pinned implementation of Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO tries Boost4 after a positive direction | +0.00 | +0.00 | — | — | discard at development |
+| [00329](rounds/00329.md) | Codex | Remove one anomalous spatial frequency from one received 3×3 convolution stencil. Spectral Representations for Convolutional Neural Networks motivates separating a filter into spat | +0.00 | — | — | — | discard at quick |
+| [00328](rounds/00328.md) | Codex | Follow the abnormal channel into a measured consumer and attenuate only that consumer’s input column, leaving the producer and its other consumers untouched. Batch Normalization: A | +0.00 | — | — | — | discard at quick |
+| [00327](rounds/00327.md) | Codex | Extend only the frozen R81 Post-Selection-Stabilized Low-DOF NWS Parabolic + Landmark ZO stage’s sign-flip candidate family. R81 supplies the sign-flip landmark and two-fit localiz | +0.00 | — | — | — | discard at quick |
+| [00326](rounds/00326.md) | Codex | Suppress one recurring false-winner logit through a single weight in a verified terminal Linear. Long-tail learning via logit adjustment shows how a class-specific logit offset can | +0.00 | — | — | — | discard at quick |
+| [00325](rounds/00325.md) | Codex | Reserve the second repair family for a stall in the first family&#x27;s local replay. First try clipping one isolated coefficient in a received Linear row to the runner-up deviation fro | +0.00 | — | — | — | discard at quick |
+| [00324](rounds/00324.md) | Codex | Extend only R81’s standalone Stage 2 localization-to-screen step with one atomic Boost4 candidate. The frozen implementation’s Post-Selection-Stabilized Low-DOF NWS Parabolic + Lan | +0.00 | -0.07 | — | — | discard at development |
+| [00323](rounds/00323.md) | Codex | Remove one anomalous query bias that makes an attention head favor the same key across otherwise different queries. Attention Is All You Need gives the scaled dot-product rule. In | +0.00 | — | — | — | discard at quick |
+| [00322](rounds/00322.md) | Codex | Stage one repair to an anomalous contrast channel in a Linear layer, then score only the coupled two-coefficient patch. SparseGPT: Massive Language Models Can Be Accurately Pruned | +0.00 | — | — | — | discard at quick |
+| [00321](rounds/00321.md) | Codex | Extend only frozen R81’s standalone Stage 2 localization with one discrete repair candidate. Git Re-Basin: Merging Models modulo Permutation Symmetries shows why adjacent layers mu | +0.00 | — | — | — | discard at quick |
+| [00320](rounds/00320.md) | Codex | Nominate one sparse spectral repair instead of fitting another screen-driven quadratic. Robust Principal Component Analysis? motivated separating sparse corruption from low-rank st | +0.00 | — | — | 10.53% | discard at full |
+| [00319](rounds/00319.md) | Codex | Test whether one affine consumer is amplifying an abnormally large intermediate channel. SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models sh | +0.00 | — | — | — | discard at quick |
+| [00318](rounds/00318.md) | Codex | Extend only R81’s standalone Stage 2 localization with one sparse input-column repair. Reuse its target discovery, but check that a nonempty entry-level edit fits before buying dia | +0.00 | — | — | — | error at runner |
+| [00317](rounds/00317.md) | Codex | Sparse CUR inpainting for isolated coefficient corruption. Flatten a Linear or Conv kernel into output rows, normalize magnitudes by robust row and column scales, and identify isol | +0.00 | — | — | — | discard at quick |
+| [00316](rounds/00316.md) | Codex | Reserve three calls for additive weight repair when a local signed-gain repair stalls. The probe first checks, without a forward pass, whether any signed row gain can bring an anom | +0.00 | — | — | — | discard at quick |
+| [00315](rounds/00315.md) | Codex | Extend only R81 Stage 2. Instead of applying a scalar landmark to a whole tensor, use split-fit input channel variances to locate a small set of output rows with excess gain, then | +0.00 | — | — | — | discard at quick |
+| [00314](rounds/00314.md) | Codex | Treat isolated extreme weight entries as erasures and reconstruct them by gappy projection. A small orthogonal basis comes from unflagged rows of the same received tensor. The surv | +0.00 | — | — | — | discard at quick |
+| [00313](rounds/00313.md) | Codex | Keep one provisional BatchNorm sign repair based on the dominant sign of ordinary-magnitude gains in the same layer. Do not require it to improve the task score on its own. If two | +0.00 | — | — | — | discard at quick |
+| [00312](rounds/00312.md) | Codex | Extend only R81 Stage 2’s standalone multiplicative repair with one scalar-support attenuation trial. Stage 2 can exit before scoring when the static floor fails or the block alloc | +0.00 | — | — | — | discard at quick |
+| [00311](rounds/00311.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00310](rounds/00310.md) | Codex | Localize a residual-return projection that consumes an abnormal intermediate channel. Read the projection input and the residual inputs at the current and next blocks. Nominate one | +0.00 | — | — | — | discard at quick |
+| [00309](rounds/00309.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00308](rounds/00308.md) | Codex | Screen one symmetric two-row demixing edit in a feed-forward weight matrix. If two rows carry unusually strong, diffuse copies of each other, subtract a signed fraction of each row | — | — | — | — | error at runner |
+| [00307](rounds/00307.md) | Codex | Reserve three calls for one cross-row FFN repair after a local row-gain diagnosis stalls. A victim row must lack a replicated extreme RMS gain on two coordinate folds, yet contain | +0.00 | — | — | — | discard at quick |
+| [00306](rounds/00306.md) | Codex | Extend only R81 Stage 2&#x27;s residual localization with one bias-only repair direction. Use two original-model reads of the input to a repeated feed-forward closing projection. If one | +0.00 | — | — | — | discard at quick |
+| [00305](rounds/00305.md) | Codex | Winsorize sparse coefficient spikes that are extreme relative to both their row and their column. Each selected coefficient is clipped to the more permissive of the two six-MAD bou | +0.00 | — | — | — | discard at quick |
+| [00304](rounds/00304.md) | Codex | Stage a sparse weight repair in memory by clipping isolated coefficient spikes to a robust row-and-column envelope. Keep that provisional repair without a standalone score gate. Th | +0.00 | — | — | — | discard at quick |
+| [00303](rounds/00303.md) | Codex | Extend only R81 Stage 2&#x27;s standalone residual gain repair with one row-group proposal. Reuse its module discovery and two fit-half input-moment reads. Instead of requiring a winnin | +0.00 | — | — | — | discard at quick |
+| [00302](rounds/00302.md) | Codex | Replace spike-driven contributions in one bias-free or biased linear projection with a two-coordinate compensated edit. For up to 16 output rows, zero the coefficient on a replicat | +0.00 | — | — | — | discard at quick |
+| [00301](rounds/00301.md) | Codex | Repair the consumer, not the producer. Find an input coordinate with unusually high variance on two disjoint fit halves. At each candidate consumer, use low-exposure output rows to | +0.00 | — | — | — | discard at quick |
+| [00300](rounds/00300.md) | Codex | Extend R81 Stage 2&#x27;s standalone static block allocation with one row-energy projection. When a Linear input column dominates across two disjoint sets of output rows, bound each aff | +0.00 | — | — | — | discard at quick |
+| [00299](rounds/00299.md) | Codex | Replace the magnitude distribution of one abnormally broad input column in a single biased affine layer. Normalize by each output row&#x27;s typical weight magnitude, map the suspect co | +0.00 | — | — | — | discard at quick |
+| [00298](rounds/00298.md) | Codex | Reserve three calls for bias recentering after a local coefficient-tail repair stalls. The recorded diagnosis found replicated leverage but no feasible tail, and two other branches | +0.00 | — | — | — | discard at quick |
+| [00297](rounds/00297.md) | Codex | Extend only R81 Stage 2&#x27;s input-channel leverage repair. The recorded branch found replicated leverage but produced no feasible tail. Instead of requiring a pre-existing tail mask, | -0.31 | — | — | — | discard at quick |
+| [00296](rounds/00296.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00295](rounds/00295.md) | Codex | Keep one provisional feed-forward repair on the strength of an internal invariant. Halve the contracting weights on selected high-energy rows of one anomalous input column, then of | +0.00 | — | — | — | discard at quick |
+| [00294](rounds/00294.md) | Codex | Extend only R81 Stage 2’s leverage-column support allocation. Use two fit reads to locate a replicated high-leverage input column in an R81-discovered contracting linear projection | +0.00 | — | — | 10.53% | discard at full |
+| [00293](rounds/00293.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00292](rounds/00292.md) | Codex | Treat the FFN down-projection as the consumer of a potentially abnormal intermediate, not as a tensor that must be replaced wholesale. On two disjoint fit halves, look for the same | +0.00 | — | — | — | discard at quick |
+| [00291](rounds/00291.md) | Codex | Extend only R81 Stage 2&#x27;s standalone residual-localization proposal family with one sparse weight-column repair. Reuse R81&#x27;s discovered targets and measure input-channel variance o | +0.00 | -0.05 | — | — | discard at development |
+| [00290](rounds/00290.md) | Codex | Repair isolated weight impulses by replacing individual coefficients with a signed two-way median estimate from the received projection. This is a different edit from joint FFN con | +0.00 | — | — | — | discard at quick |
+| [00289](rounds/00289.md) | Codex | Reserve three nonfinal calls for a second local repair family if the first cannot nominate an edit. The first family looks for a rare, replicated DC offset at an FFN output and cha | +0.00 | — | — | — | discard at quick |
+| [00288](rounds/00288.md) | Codex | Extend only R81’s measured standalone Stage 2 FFN repair. Test whether a centered contraction that cannot fit as a dense edit can reach screening as a sparse one. Use two original- | +0.00 | — | — | — | discard at quick |
+| [00287](rounds/00287.md) | Codex | Remove a suspected additive stripe from the weights of one linear projection. For a small minority of rows with unusually large signed means, subtract each row’s mean excess over t | +0.00 | — | — | — | discard at quick |
+| [00286](rounds/00286.md) | Codex | Retain one provisional half-shrink of an FFN contraction column based on a replicated input-variance outlier, without asking whether the shrink helps on its own. Couple it to a bia | +0.00 | — | — | — | discard at quick |
+| [00285](rounds/00285.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00284](rounds/00284.md) | Codex | Winsorize individual FFN down-projection weights whose magnitudes are abnormal in both their row and column and whose centered activation-weighted contributions dominate the same o | -0.91 | — | — | — | discard at quick |
+| [00283](rounds/00283.md) | Codex | Localize a persistent FFN residual offset to the next block&#x27;s query projection, then halve one input column of that projection. Measure the residual step directly at architecture-m | +0.00 | — | — | — | discard at quick |
+| [00282](rounds/00282.md) | Codex | Extend the Stage 2 FFN mean-offset repair to biasless down-projections. The recorded no-biased-projection branch could not express its correction as a bias edit. For one FFN input | +0.00 | — | — | — | discard at quick |
+| [00281](rounds/00281.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00280](rounds/00280.md) | Codex | Reserve a bias-only FFN repair for a local column-contraction stall. On the first fit half, identify an unusually large column whose input is active and has a substantial mean. The | — | — | — | — | error at runner |
+| [00279](rounds/00279.md) | Codex | Extend only R81 Stage 2&#x27;s residual FFN contraction proposal stage. Test whether a channel rejected by a variance-based gate instead contributes a large, replicated mean offset. Sub | +0.00 | — | — | — | discard at quick |
+| [00278](rounds/00278.md) | Codex | Repair a suspect linear fan-in column by clipping only its out-of-envelope coefficients to row-specific robust bounds. Fold the removed mean contribution into the consumer bias usi | +0.00 | — | — | — | discard at quick |
+| [00277](rounds/00277.md) | Codex | Keep one provisional attenuation of a diffuse FFN contraction column, then couple it to a bias correction. If the column changes by Δw and its mean on the first fit split is μ, set | +0.00 | — | — | — | discard at quick |
+| [00276](rounds/00276.md) | Codex | Extend only R81 Stage 2 diffuse-column repair with a single tail-clipping candidate. The recorded sparse-offset branch returned no proposal. A specific alternative is that a feed-f | +0.00 | — | — | — | discard at quick |
+| [00275](rounds/00275.md) | Codex | Subtract a replicated additive offset from a small set of input columns in one Linear, convolution, or Embedding weight tensor. Estimate the offsets independently on two halves of | +0.00 | — | — | — | discard at quick |
+| [00274](rounds/00274.md) | Codex | Localize a replicated activation excess to a specific affine fan-in path before changing any weights. Use the next width-compatible module&#x27;s input statistics to check whether the e | +0.00 | — | — | — | discard at quick |
+| [00273](rounds/00273.md) | Codex | Extend only R81 Stage 2 localization with one input-column attenuation on an existing Stage 2 Linear target. An isolated-spike detector can miss a column whose excess weight energy | +0.00 | — | — | — | discard at quick |
+| [00272](rounds/00272.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00271](rounds/00271.md) | Codex | Reserve two calls for a different repair family when the local single-coordinate impulse diagnostic produces no defensible proposal. On an anomalous 4×4 affine-weight tile, compute | +0.00 | — | — | — | discard at quick |
+| [00270](rounds/00270.md) | Codex | Extend only R81 Stage 2 standalone allocation. Replay its lean, static localization and block allocator on the received weights. If that path leaves an isolated Linear weight spike | +0.00 | — | — | 10.54% | discard at full |
+| [00269](rounds/00269.md) | Codex | Nominate a sparse coefficient reconstruction, not another affine target ranking. Apply a fixed two-way Tukey median polish to received parameter tensors, with the first axis as row | +0.00 | — | — | — | discard at quick |
+| [00268](rounds/00268.md) | Codex | Keep one provisional affine weight repair based on an internal weight-range invariant. In a biased Linear layer, shrink up to eight coefficients in one row whose magnitudes are at | +0.00 | — | — | — | discard at quick |
+| [00267](rounds/00267.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00266](rounds/00266.md) | Codex | Apply a sparse bias-only counterterm at one affine consumer. When one input channel has a large, stable mean offset on two fit splits, subtract half of its implied output offset fr | +0.00 | — | — | — | discard at quick |
+| [00265](rounds/00265.md) | Codex | Localize a consumer-side gain fault before considering a producer edit. Find a plausible affine consumer and its next channel-aligned affine stage. On two disjoint fit batches, loo | +0.00 | — | — | — | discard at quick |
+| [00264](rounds/00264.md) | Codex | Extend R81&#x27;s Stage 2 weight-block repair with one standalone, donor-free shrinkage direction. Instead of filling missing coefficients from another producer, cap a sparse set of alr | +0.00 | — | — | — | discard at quick |
+| [00263](rounds/00263.md) | Codex | Inpaint isolated weight coefficients from matching rows or filters. Find coefficients that are at least 10 robust scales from both their row center and the corresponding coordinate | +0.00 | — | — | — | discard at quick |
+| [00262](rounds/00262.md) | Codex | Reserve a three-call switch to sparse producer-row de-mixing when the center-preserving BN affine family has no admissible diagnostic at a suspected locus. The recorded unsupported | +0.00 | — | — | — | discard at quick |
+| [00261](rounds/00261.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00260](rounds/00260.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00259](rounds/00259.md) | Codex | Stage a sparse repair to one biased Linear row, then couple it to a bias correction that preserves the row&#x27;s output at the observed input mean. The first fit half selects and freez | +0.00 | — | — | — | discard at quick |
+| [00258](rounds/00258.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00257](rounds/00257.md) | — | Route a centered key gain, a synthesis phase exchange, or an RGB polarity reversal | +0.00 | — | — | — | discard at quick |
+| [00256](rounds/00256.md) | — | Does a live attention read earn its call when ranking two key-row repairs? | +0.00 | — | — | — | discard at quick |
+| [00255](rounds/00255.md) | — | Does the attention norm-product cue follow a relabeled key lane? | +0.00 | — | — | — | discard at quick |
+| [00254](rounds/00254.md) | — | Undo an exchanged pair of waveform decoder phases | +0.00 | — | — | — | discard at quick |
+| [00253](rounds/00253.md) | — | Trace a single RGB polarity reversal through the stem | +0.00 | — | — | — | discard at quick |
+| [00252](rounds/00252.md) | — | Repair two signed FFN outputs before they enter the residual stream | +0.00 | — | — | — | discard at quick |
+| [00251](rounds/00251.md) | — | Route one traced inverse or replay the frozen parent | +0.00 | — | — | — | discard at quick |
+| [00250](rounds/00250.md) | — | Do coactive FFN lanes make a swap look useful when it does nothing? | +0.00 | — | — | — | discard at quick |
+| [00249](rounds/00249.md) | — | Distinguish attention gain damage from a harmless change of basis | +0.00 | — | — | — | discard at quick |
+| [00248](rounds/00248.md) | — | Undo one reflected RGB stencil without changing its gain | +0.00 | — | — | — | discard at quick |
+| [00247](rounds/00247.md) | — | Trace one reversed GELU discriminator lane to its logit | +0.00 | — | — | — | discard at quick |
+| [00246](rounds/00246.md) | — | Undo a signed gate and down swap on the same two lanes | +0.00 | — | — | — | discard at quick |
+| [00245](rounds/00245.md) | — | Route three corroborated repairs, with frozen-parent replay | +0.00 | — | — | — | discard at quick |
+| [00244](rounds/00244.md) | — | Does typical FFN activity rank sparse wiring repairs better than average activity? | +0.00 | — | — | — | discard at quick |
+| [00243](rounds/00243.md) | — | Can split-view norm matching recover a three-lane MLP miswire? | +0.00 | — | — | — | discard at quick |
+| [00242](rounds/00242.md) | — | Reconstruct an erased RGB filter plane from running moments | +0.00 | — | — | — | discard at quick |
+| [00241](rounds/00241.md) | — | Trace a signed gain error in one absolute-position row | +0.00 | — | — | — | discard at quick |
+| [00240](rounds/00240.md) | — | Repair crossed up rows and down columns together | +0.00 | — | — | — | discard at quick |
+| [00239](rounds/00239.md) | — | Route three sparse repairs with an exact trigger-off replay | +0.00 | — | — | — | discard at quick |
+| [00238](rounds/00238.md) | — | Does lane covariance identify the useful attention donor? | +0.00 | — | — | — | discard at quick |
+| [00237](rounds/00237.md) | — | Does a crossed attention signature identify the right donor? | +0.00 | — | — | — | discard at quick |
+| [00236](rounds/00236.md) | — | Restore a missing uniform coefficient in a Conv–BN stem | +0.00 | — | — | 10.54% | discard at full |
+| [00235](rounds/00235.md) | — | Keep other EnCodec edits only if they help after a gain swap | +0.00 | — | — | — | error at runner |
+| [00234](rounds/00234.md) | — | Trace a signed swap through a gated MLP | +0.00 | +0.00 | — | — | discard at development |
+| [00233](rounds/00233.md) | — | Route a value/output swap or a replicated Conv1d bias repair | +0.00 | — | — | — | discard at quick |
+| [00232](rounds/00232.md) | — | Rank the same attention repairs by live value spread or weight norm | +0.00 | — | — | — | discard at quick |
+| [00231](rounds/00231.md) | — | Test a value/output swap against a function-preserving relabel | +0.00 | — | — | — | discard at quick |
+| [00230](rounds/00230.md) | — | Reconstruct one missing temporal phase in a waveform decoder | +0.00 | — | — | — | discard at quick |
+| [00229](rounds/00229.md) | — | Undo a reciprocal EnCodec gain exchange | +0.00 | — | — | — | error at runner |
+| [00228](rounds/00228.md) | — | Trace a signed channel swap into the next residual boundary | +0.00 | +0.00 | — | — | discard at development |
+| [00227](rounds/00227.md) | — | Route two affine repairs and keep Moment on a tie | -3.21 | -3.41 | — | 8.49% | discard at full |
+| [00226](rounds/00226.md) | — | Does a dominant input direction hide a Q/K row repair? | -3.36 | — | — | — | discard at quick |
+| [00225](rounds/00225.md) | — | Does a query-bias spike steer attention toward the wrong keys? | -3.36 | — | -0.83 | — | discard at fresh |
+| [00224](rounds/00224.md) | — | Does one aligned Conv1d tap explain the channel outlier? | -9.59 | — | — | — | discard at quick |
+| [00223](rounds/00223.md) | — | Re-read the classifier after a LayerNorm sign repair | -9.59 | — | — | — | discard at quick |
+| [00222](rounds/00222.md) | — | Rank the downstream response to a staged repair | -9.59 | — | — | — | discard at quick |
+| [00221](rounds/00221.md) | — | Route on a live affine fault signature | -12.99 | — | — | — | discard at quick |
+| [00220](rounds/00220.md) | — | Rank class-row swaps before top-1 hides the evidence | -12.99 | — | — | — | discard at quick |
+| [00219](rounds/00219.md) | — | Undo a crossed pair of absolute position rows | -12.99 | -3.18 | — | — | discard at development |
+| [00218](rounds/00218.md) | — | Does a Conv1d channel&#x27;s DC offset come from its bias? | -13.17 | — | — | — | discard at quick |
+| [00217](rounds/00217.md) | — | Does a neutral trunk repair reveal a different class-row swap? | -13.17 | — | — | — | discard at quick |
+| [00216](rounds/00216.md) | — | Open the R76 trace with an activation-only prefix | -13.17 | — | — | — | discard at quick |
+| [00215](rounds/00215.md) | — | Route only when Moment leaves room | -2.40 | — | — | — | discard at quick |
+| [00214](rounds/00214.md) | — | Do neighboring tokens rank Q/K repairs better? | -2.40 | — | — | — | discard at quick |
+| [00213](rounds/00213.md) | — | Undo reciprocal leakage between query and key rows | -2.40 | -3.18 | -9.53 | 8.33% | discard at full |
+| [00212](rounds/00212.md) | — | Divide out the stored gain before ranking Conv1d repairs | -4.45 | — | — | — | discard at quick |
+| [00211](rounds/00211.md) | — | Re-read BatchNorm fingerprints after a neutral convolution repair | -4.45 | — | — | — | discard at quick |
+| [00210](rounds/00210.md) | — | Hold the activation read fixed when crossing rank and staging | -4.45 | — | — | — | discard at quick |
+| [00209](rounds/00209.md) | — | Freeze Moment first and spend specialist calls only on a weight cue | -5.77 | — | — | — | discard at quick |
+| [00208](rounds/00208.md) | — | Remove sequence offsets before ranking signed Q/K repairs | -5.77 | — | — | — | discard at quick |
+| [00207](rounds/00207.md) | — | Reverse a crossed input-channel fingerprint in one attention projection | -5.77 | — | +0.00 | — | discard at fresh |
+| [00206](rounds/00206.md) | — | Does a Conv1d gain outlier persist across audio windows? | -5.77 | — | — | — | discard at quick |
+| [00205](rounds/00205.md) | — | Does a muted feed-forward lane hide excess downstream gain? | -5.77 | — | — | — | discard at quick |
+| [00204](rounds/00204.md) | — | Cross rank and staging with one fixed prefix and one shared menu | -5.77 | -3.02 | — | — | discard at development |
+| [00203](rounds/00203.md) | — | Admit a specialist only on a directly paired win over Moment | -1.68 | — | — | — | discard at quick |
+| [00202](rounds/00202.md) | — | Cap high-norm token leverage in Q/K repair ranking | -1.68 | — | — | — | discard at quick |
+| [00201](rounds/00201.md) | — | Undo a three-channel cycle at a feed-forward interface | -1.58 | — | — | — | error at runner |
+| [00200](rounds/00200.md) | — | Match Conv1d activation and filter magnitude before choosing a channel | +1.43 | -6.05 | — | 6.68% | discard at full |
+| [00199](rounds/00199.md) | — | Does an edited read disambiguate a signed row swap? | -1.36 | — | — | — | discard at quick |
+| [00198](rounds/00198.md) | — | Re-read both orientations of a neutral Q/K repair | -1.36 | — | — | — | discard at quick |
+| [00197](rounds/00197.md) | — | Route only when the specialist wins a fresh comparison | +2.79 | — | — | — | discard at quick |
+| [00196](rounds/00196.md) | — | Does input covariance improve Q/K remap ranking? | +2.79 | — | — | — | discard at quick |
+| [00195](rounds/00195.md) | — | Return exchanged key/value rows to their original roles | +2.79 | — | -22.12 | — | discard at fresh |
+| [00194](rounds/00194.md) | — | Separate Conv1d channel variation from constant offsets | -32.71 | — | — | — | discard at quick |
+| [00193](rounds/00193.md) | — | Does a neutral gain repair expose a second polarity fault? | -32.71 | — | — | — | discard at quick |
+| [00192](rounds/00192.md) | — | Does an activation-ranked Q/K repair reveal a second repair? | +2.79 | -1.74 | — | — | discard at development |
+| [00191](rounds/00191.md) | — | Route from the native nominee | -0.04 | — | — | — | discard at quick |
+| [00190](rounds/00190.md) | — | Make a specialist beat the fallback before routing | +0.00 | — | — | — | discard at quick |
+| [00189](rounds/00189.md) | — | Route a screened specialist or defer to Moment + margin | +0.00 | +1.36 | — | 8.65% | discard at full |
+| [00188](rounds/00188.md) | — | Zero-Pass Discrete Symmetry Staging + Post-Selection-Stabilized Low-DOF NWS Parabolic ZO (SymPS-ZO) | — | — | — | 10.54% | keep at full |
+| [00187](rounds/00187.md) | — | Preregistered Weight-Only Ranking Control (ENABLE_ACTIVATION_WEIGHTED_RANKING = False) | — | — | — | 9.52% | keep at full |
+| [00186](rounds/00186.md) | — | Route a screened specialist or defer to Moment + margin | — | +30.07 | — | 8.65% | keep at full |
+| [00184](rounds/00184.md) | — | Route from the native nominee | — | +11.77 | — | — | error at runner |
+| [00183](rounds/00183.md) | — | Make a specialist beat the fallback before routing | — | +30.07 | — | — | error at runner |
+| [00182](rounds/00182.md) | — | Route a screened specialist or defer to Moment + margin | — | +30.07 | — | — | error at runner |
+| [00181](rounds/00181.md) | — | Rank the same Q/K repairs with and without activation evidence | — | +1.84 | — | — | discard at development |
+| [00180](rounds/00180.md) | — | Transfer Q/K row polarity with a wrong-anchor control | — | +0.00 | +0.00 | — | discard at fresh |
+| [00179](rounds/00179.md) | — | Read audio Conv1d evidence along the channel axis | — | +0.00 | — | — | discard at development |
+| [00178](rounds/00178.md) | — | Read the residual interface after a neutral repair | — | +0.00 | — | — | discard at development |
+| [00177](rounds/00177.md) | — | R76 matched staging and ranking factorial | — | +0.00 | — | — | discard at development |
+| [00176](rounds/00176.md) | — | Cap replicated activation spread without changing the fitted mean | +0.33 | — | — | — | discard at quick |
+| [00175](rounds/00175.md) | — | Remove the fit-invisible part of a native classifier repair | +0.00 | — | — | — | discard at quick |
+| [00174](rounds/00174.md) | — | Transfer few-shot head corrections to unseen class rows | +0.00 | — | — | — | discard at quick |
+| [00173](rounds/00173.md) | — | Take a stronger coordinate only where native repairs agree | +0.00 | — | — | — | discard at quick |
+| [00172](rounds/00172.md) | — | Revert coordinates where native repairs disagree on direction | +0.00 | — | — | — | discard at quick |
+| [00171](rounds/00171.md) | — | Cancel mean drift from a native affine repair | +2.25 | — | — | — | discard at quick |
+| [00170](rounds/00170.md) | — | Dampen outward row growth without damping rotation | +0.00 | — | — | — | discard at quick |
+| [00169](rounds/00169.md) | — | Nominate few-shot repairs on the scored class labels | +0.00 | — | — | — | discard at quick |
+| [00168](rounds/00168.md) | — | Cap a native repair&#x27;s overshoot on one input slot | +0.00 | — | — | — | discard at quick |
+| [00167](rounds/00167.md) | — | Cap oversized row updates in a native repair | +1.31 | — | — | — | discard at quick |
+| [00166](rounds/00166.md) | — | Remove one copied component from a weight row | +0.00 | — | — | — | discard at quick |
+| [00165](rounds/00165.md) | — | Trade one module repair for another under the edit cap | +0.00 | — | — | — | discard at quick |
+| [00164](rounds/00164.md) | — | Reverse one convolution tap with replicated polarity evidence | +0.00 | — | — | — | discard at quick |
+| [00163](rounds/00163.md) | — | Undo one fractional rotation of convolution outputs | +0.00 | — | — | — | discard at quick |
+| [00162](rounds/00162.md) | — | Keep the leading direction of a native repair | +0.00 | — | — | — | discard at quick |
+| [00161](rounds/00161.md) | — | Repair intersecting gains on one weight tensor | +0.00 | — | — | — | discard at quick |
+| [00160](rounds/00160.md) | — | Repair a normalization bias when its gain is intact | +0.00 | — | — | — | discard at quick |
+| [00159](rounds/00159.md) | — | Estimate an input gain without letting one output row dominate | +0.00 | — | — | — | discard at quick |
+| [00158](rounds/00158.md) | — | Refit a weight-normalization gain against its own filter norm | +0.00 | — | — | — | discard at quick |
+| [00157](rounds/00157.md) | — | Widen a probe only when every screen score is unchanged | +0.01 | — | — | — | discard at quick |
+| [00156](rounds/00156.md) | — | Limit the influence of hard images on the spatial refit | +0.00 | — | — | — | discard at quick |
+| [00155](rounds/00155.md) | — | Localize one convolution coefficient from two moments | +0.00 | — | — | — | discard at quick |
+| [00154](rounds/00154.md) | — | Remove only the harmful part of a shared embedding offset | +0.00 | — | — | — | discard at quick |
+| [00153](rounds/00153.md) | — | Split a reciprocal classifier correction across both rows | +0.00 | — | — | — | discard at quick |
+| [00152](rounds/00152.md) | — | Repair one visual projection column by replaying cosine logits | +0.00 | — | — | — | discard at quick |
+| [00151](rounds/00151.md) | — | Refit Moment against rivals that surface after repair | +0.00 | — | — | — | discard at quick |
+| [00150](rounds/00150.md) | — | Recover a spatial readout through channel mixing | +0.00 | — | — | — | discard at quick |
+| [00149](rounds/00149.md) | — | Fit reconstruction to the scored pixel grid | — | — | — | — | error at runner |
+| [00148](rounds/00148.md) | — | Correct one isolated attention projection gain | — | — | — | — | error at runner |
+| [00147](rounds/00147.md) | — | Fit the spatial readout without an unsavable bias | — | — | — | — | error at runner |
+| [00146](rounds/00146.md) | — | Isolate one token discriminant row against the full vocabulary | — | — | — | — | error at runner |
+| [00145](rounds/00145.md) | — | Restore erased terminal LayerNorm gains from their inputs | — | — | — | — | error at runner |
+| [00144](rounds/00144.md) | — | Repair one terminal normalization channel | — | — | — | — | error at runner |
+| [00143](rounds/00143.md) | — | Scale terminal token features around their received mean | +0.00 | — | — | — | discard at quick |
+| [00142](rounds/00142.md) | — | Fit a gain on the terminal token normalization | +0.17 | — | — | — | discard at quick |
+| [00141](rounds/00141.md) | — | Pack more classifier columns by removing shared logit shifts | +0.00 | — | — | — | discard at quick |
+| [00140](rounds/00140.md) | — | Fit a spatial repair without refitting the skip path | +0.00 | — | — | — | discard at quick |
+| [00139](rounds/00139.md) | — | Refit the classifier columns that survive the edit cap | +0.00 | — | — | — | discard at quick |
+| [00138](rounds/00138.md) | — | Repair position embeddings on their inferred 2D grid | +0.00 | — | — | — | discard at quick |
+| [00137](rounds/00137.md) | — | Rebalance token priors after softmax renormalizes | +0.00 | — | — | — | discard at quick |
+| [00136](rounds/00136.md) | — | Account for both norms when fitting a cosine repair | +0.00 | — | — | — | discard at quick |
+| [00135](rounds/00135.md) | — | Fit CTC readouts to alignment probabilities | +0.00 | — | — | — | discard at quick |
+| [00134](rounds/00134.md) | — | Fit through a verified clipped spatial readout | +0.00 | — | — | — | discard at quick |
+| [00133](rounds/00133.md) | — | Repair a classifier row&#x27;s gain without refitting its direction | — | — | — | — | error at runner |
+| [00132](rounds/00132.md) | — | Find classifier repair steps between decision crossings | — | — | — | — | error at runner |
+| [00131](rounds/00131.md) | — | Preserve slack in Moment&#x27;s paired-margin fit | +0.00 | — | — | — | discard at quick |
+| [00130](rounds/00130.md) | — | Preserve mean logits in a biasless token readout | +0.00 | — | — | — | discard at quick |
+| [00129](rounds/00129.md) | — | Recover a reciprocal channel swap below Moment’s layer threshold | +0.00 | — | — | — | discard at quick |
+| [00128](rounds/00128.md) | — | Match only convolution channel moves that replicate | +0.17 | — | — | — | discard at quick |
+| [00127](rounds/00127.md) | — | Spend the classifier edit budget on decision crossings | — | — | — | — | error at runner |
+| [00126](rounds/00126.md) | — | Invert one classifier feature gain | — | — | — | — | error at runner |
+| [00125](rounds/00125.md) | — | Recover the spatial readout&#x27;s convolution geometry | +0.00 | — | — | — | discard at quick |
+| [00124](rounds/00124.md) | — | Center the spatial ridge penalty on the received kernel | +0.00 | — | — | — | discard at quick |
+| [00123](rounds/00123.md) | — | Give a contextual readout the first shot at the remaining calls | +0.00 | — | — | — | discard at quick |
+| [00122](rounds/00122.md) | — | Roll back a jointly harmful Moment edit | -0.05 | — | — | — | discard at quick |
+| [00121](rounds/00121.md) | — | Nominate on replicated, tail-trimmed paired contrasts | +0.00 | — | — | — | discard at quick |
+| [00120](rounds/00120.md) | — | Pick the second readout weight from the residual | +0.00 | — | — | — | discard at quick |
+| [00119](rounds/00119.md) | — | Undo one transposed input-feature pair at the classifier | +0.00 | — | — | — | discard at quick |
+| [00118](rounds/00118.md) | — | Fit one convolution input gain with the exact variance response | +0.00 | — | — | — | discard at quick |
+| [00117](rounds/00117.md) | — | Recalibrate only BatchNorm channels with a replicated shift | +0.00 | — | — | — | discard at quick |
+| [00116](rounds/00116.md) | — | Reconstruct an isolated weight spike from an intact row | +0.00 | — | — | — | discard at quick |
+| [00115](rounds/00115.md) | — | Invert one shared convolution gain from BatchNorm moments | +0.00 | — | — | — | discard at quick |
+| [00114](rounds/00114.md) | — | Test two sibling repairs that lose on their own | +0.00 | — | — | — | discard at quick |
+| [00113](rounds/00113.md) | — | Extend a winning Moment repair by a fitted step | +0.30 | +0.14 | — | — | error at runner |
+| [00112](rounds/00112.md) | — | Try the opposite half-step of a losing Moment repair | +0.00 | — | — | — | discard at quick |
+| [00111](rounds/00111.md) | — | Leave one module out of a winning Moment repair | +0.00 | — | — | — | discard at quick |
+| [00110](rounds/00110.md) | — | Compose repairs that help different examples | +0.04 | — | — | — | discard at quick |
+| [00109](rounds/00109.md) | — | Backtrack one winning Moment repair | +0.00 | — | — | — | discard at quick |
+| [00108](rounds/00108.md) | — | Split one losing Moment repair into complementary row patches | +0.00 | — | — | — | discard at quick |
+| [00107](rounds/00107.md) | — | Fit fractional steps from paired block probes | +0.17 | +0.04 | +0.00 | — | discard at fresh |
+| [00106](rounds/00106.md) | — | Decode a sparse repair from eight paired sign probes | +0.02 | — | — | — | discard at quick |
+| [00105](rounds/00105.md) | — | Repair one classifier bias at a replicated decision threshold | +0.00 | — | — | — | discard at quick |
+| [00104](rounds/00104.md) | — | Remove replicated additive offsets from weight slices | +0.00 | — | — | — | discard at quick |
+| [00103](rounds/00103.md) | — | Undo one reciprocal classifier row swap | +0.00 | — | — | — | discard at quick |
+| [00102](rounds/00102.md) | — | Reconstruct one erased weight rectangle | +0.00 | — | — | — | discard at quick |
+| [00101](rounds/00101.md) | — | Confirm one accuracy-tied repair with better log loss | +0.00 | — | — | — | discard at quick |
+| [00100](rounds/00100.md) | — | Undo one localized convolution input sign inversion | -0.05 | — | — | — | discard at quick |
+| [00099](rounds/00099.md) | — | Reclaim duplicate Moment screens | +0.00 | — | — | — | discard at quick |
+| [00098](rounds/00098.md) | — | Undo one replicated center-tap swap | +0.00 | — | — | — | discard at quick |
+| [00097](rounds/00097.md) | — | Rescreen two Moment finalists on disjoint examples | -0.01 | — | — | — | discard at quick |
+| [00096](rounds/00096.md) | — | Attenuate an anomalous spatial band in one convolution | +0.00 | — | — | — | discard at quick |
+| [00095](rounds/00095.md) | — | Deflate one spectral spike in a repeated projection | +0.00 | — | — | — | discard at quick |
+| [00094](rounds/00094.md) | — | Graft unused coordinates onto the Moment leader | +0.00 | — | — | — | discard at quick |
+| [00093](rounds/00093.md) | — | Test the midpoint of two overlapping Moment repairs | +0.00 | — | — | — | discard at quick |
+| [00092](rounds/00092.md) | — | Rank Moment finalists by paired gain minus one SE | +0.00 | — | — | — | discard at quick |
+| [00091](rounds/00091.md) | — | Can a losing pool hide a winning singleton? | +0.15 | — | — | — | discard at quick |
+| [00090](rounds/00090.md) | — | Route the same LayerScale specialist early or after Moment | +0.15 | — | — | — | discard at quick |
+| [00089](rounds/00089.md) | — | Universal Residual-Gate Adaptive Group-Testing &amp; Closed-Form 3-Point Parabolic Branch Scaling (LayerScaleBisect-SymPS) | +14.91 | +7.79 | +0.00 | — | discard at fresh |
+| [00088](rounds/00088.md) | — | Adaptive Binary Group-Testing Over Universal Residual Branch Gates (GroupBisect-SymPS) | +14.91 | +7.79 | +0.00 | — | discard at fresh |
+| [00087](rounds/00087.md) | — | Zero-Extra-Read Closed-Form Interface Procrustes &amp; Output-Row Assignment (ProcrustesInterface-SymPS) | +14.91 | +7.79 | +0.00 | — | discard at fresh |
+| [00086](rounds/00086.md) | — | Parent-Safe Staged BN Cascade + Guarded Compound Pairing on Clean SymPS-ZO (StagedCompound-SymPS) | +14.91 | +7.79 | +0.00 | — | discard at fresh |
+| [00085](rounds/00085.md) | — | Risk-Controlled Fixed-Sequence Early Routing &amp; Compound-Fault Staging (LTT-EarlyCompoundSym) | +14.72 | +7.54 | — | — | discard at development |
+| [00084](rounds/00084.md) | — | Diagnostic-Evidence-Gated Early Routing &amp; Intertwiner Compound-Fault Staging (EarlyRoute-CompoundSym) | +15.21 | +7.68 | — | — | discard at development |
+| [00083](rounds/00083.md) | — | Closed-Form Diagonal Per-Channel, Bias, Norm &amp; Sparse-Spike Repair on Top of SymPS-ZO (SmoothSym-ZO) | +14.74 | +7.77 | +0.00 | — | discard at fresh |
+| [00082](rounds/00082.md) | — | Autoresearch Round 00082 — Split-Screen Out-of-Sample Validated `SymPS-ZO` + GQA &amp; `MultiheadAttention` Zero-Pass Symmetries (`SplitSymPS-ZO`) | +14.60 | +7.29 | +0.00 | — | discard at fresh |
+| [00081](rounds/00081.md) | — | Autoresearch Round 00081 — Zero-Pass Discrete Symmetry Staging + Post-Selection-Stabilized Low-DOF NWS Parabolic ZO (`SymPS-ZO`) | +15.06 | +7.84 | +0.00 | — | discard at fresh |
+| [00080](rounds/00080.md) | — | Autoresearch Round 00080 — Conservation-Law Discrete Symmetry Bank + Guarded Post-Repair Interface Recalibration (`ConsLaw-SymZO`) | +14.31 | — | — | — | discard at quick |
+| [00079](rounds/00079.md) | — | Autoresearch Round 00079 — TIES-Trim Elastic Composition for Parent-First Residual `CorrobSym-ZO` (`TIES-CorrobSym`) | +14.31 | — | — | — | discard at quick |
+| [00078](rounds/00078.md) | — | Autoresearch Round 00078 — Parent-First Residual `CorrobSym-ZO` with Width-Invariant Fan-In Peer Grouping &amp; SNR-Preserving Leader Guard | +14.31 | — | — | — | discard at quick |
+| [00077](rounds/00077.md) | — | Autoresearch Round 00077 — Weight-Symmetry Staging + Peer-Stat Next-Block Corroborated Discrete Landmark Repair (`CorrobSym-ZO`) | +14.52 | +5.94 | — | — | discard at development |
+| [00076](rounds/00076.md) | — | Autoresearch Round 00076 — Preregistered Weight-Only Ranking Control (`ENABLE_ACTIVATION_WEIGHTED_RANKING = False`) | +14.31 | — | — | — | discard at quick |
+| [00075](rounds/00075.md) | — | Autoresearch Round 00075 — Preregistered Greedy Acceptance Control (`ENABLE_PROVISIONAL_STAGING = False`) | +0.21 | — | — | — | discard at quick |
+| [00074](rounds/00074.md) | — | Autoresearch Round 00074 — Corrected Combined Candidate A Repeat (`StagedSym-LAP` with Upfront Byte-Bounded Raw Reads) | +0.00 | — | — | — | discard at quick |
+| [00073](rounds/00073.md) | — | Autoresearch Round 00073 — Candidate A: Provisional Invariant Staging + Activation-Weighted Discrete Symmetry Recovery (`StagedSym-LAP`) | — | — | — | — | error at runner |
+| [00067](rounds/00067.md) | — | Repair-Aware Residual Localization + NWS-Trimmed Elastic Composition + Grouped-MEAZO ZO | +1.27 | +3.05 | +0.00 | — | discard at fresh |
+| [00066](rounds/00066.md) | — | Elastic-Budget Cross-Layer Localization + Soft-MAP BUP-TR ZO | +1.75 | +1.71 | +3.31 | — | discard at fresh |
+| [00065](rounds/00065.md) | — | Structural-Onset Localization + Momentum Subspace Trust-Region ZO (MpSub) | +0.75 | +1.75 | +17.08 | — | discard at fresh |
+| [00064](rounds/00064.md) | — | Reference-Free Activation-Shift Localization + Block-Wise CurvZO | +0.33 | — | — | — | discard at quick |
+| [00063](rounds/00063.md) | — | Peer-Role Onset Localization + Adaptive Bayesian Subspace ZO | +0.41 | — | — | — | discard at quick |
+| [00062](rounds/00062.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00061](rounds/00061.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00060](rounds/00060.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00059](rounds/00059.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00058](rounds/00058.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00057](rounds/00057.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00056](rounds/00056.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00055](rounds/00055.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00054](rounds/00054.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00053](rounds/00053.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00052](rounds/00052.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00051](rounds/00051.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00050](rounds/00050.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00049](rounds/00049.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00048](rounds/00048.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00047](rounds/00047.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00046](rounds/00046.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00045](rounds/00045.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00044](rounds/00044.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00043](rounds/00043.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00042](rounds/00042.md) | — | Autoresearch Round 00042 — Reference-Free BLINK-Shift Localization + 2D Subspace Approximate Hessian ZO (ZO-SAH) | +0.65 | — | — | — | discard at quick |
+| [00041](rounds/00041.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00040](rounds/00040.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00039](rounds/00039.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00038](rounds/00038.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00037](rounds/00037.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00036](rounds/00036.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00035](rounds/00035.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00034](rounds/00034.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00033](rounds/00033.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00032](rounds/00032.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00031](rounds/00031.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00030](rounds/00030.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00029](rounds/00029.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00028](rounds/00028.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00027](rounds/00027.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00026](rounds/00026.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00025](rounds/00025.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00024](rounds/00024.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00023](rounds/00023.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00022](rounds/00022.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00021](rounds/00021.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00020](rounds/00020.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00019](rounds/00019.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00018](rounds/00018.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00017](rounds/00017.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00016](rounds/00016.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00015](rounds/00015.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00014](rounds/00014.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00013](rounds/00013.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00012](rounds/00012.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00011](rounds/00011.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00010](rounds/00010.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00009](rounds/00009.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00008](rounds/00008.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00007](rounds/00007.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00006](rounds/00006.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00005](rounds/00005.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00004](rounds/00004.md) | — | Autoresearch Round 00004 — Activation-Hinted Control-Variate Zeroth-Order Descent (CV-ZOD) | +0.59 | — | — | — | discard at quick |
+| [00003](rounds/00003.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00002](rounds/00002.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00001](rounds/00001.md) | — | Runner error before scoring | — | — | — | — | error at runner |
+| [00000](waves/search-protocol.md) | — | Frozen Moment + margin | — | — | — | 7.44% | baseline |
 
 Source and executable snapshots from earlier waves remain under [checkpoints](checkpoints). Verify a published executable with sha256sum -c SHA256SUMS in its checkpoint directory.
