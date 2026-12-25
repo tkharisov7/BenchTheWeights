@@ -19,7 +19,7 @@ On 42 tasks, the starting solver recovered **7.44%** of the lost performance on 
 $$
 d_i=s_i(W+\Delta)-s_i(W),\qquad
 g_B(\Delta)=\frac{1}{|B|}\sum_{i\in B}d_i,\qquad
-e_B=\frac{\operatorname{sd}(d_i)}{\sqrt{|B|}}.
+e_B=\frac{\mathrm{sd}(d_i)}{\sqrt{|B|}}.
 $$
 
 The [score](../src/benchtheweights/engine.py#L398-L410) can be classification accuracy, negative token loss or a reconstruction score. On a language model, maximizing $g_B$ minimizes token loss. On a classifier, a change in logits can leave accuracy flat until a prediction flips. Pairing lets us estimate uncertainty from the *differences*.
@@ -66,7 +66,7 @@ $$
 D(\sigma\bar m_{\pi(i)},\bar v_{\pi(i)};\mu_i,s_i).
 $$
 
-It then ranks whole cycles by how much $\log(1+D)$ falls on the weaker half. Keeping cycles intact prevents duplicated channels. A second [BatchNorm repair](autoresearch/checkpoints/00081/source/adaptive.py#L163-L204) directly matches moments. For $\rho=\operatorname{clip}(s/v,1/16,16)$ it sets $\gamma'=\rho\gamma$ and $\beta'=\beta+\rho\gamma(\mu-m)/s$, then remeasures downstream layers.
+It then ranks whole cycles by how much $\log(1+D)$ falls on the weaker half. Keeping cycles intact prevents duplicated channels. A second [BatchNorm repair](autoresearch/checkpoints/00081/source/adaptive.py#L163-L204) directly matches moments. For $\rho=\mathrm{clip}(s/v,1/16,16)$ it sets $\gamma'=\rho\gamma$ and $\beta'=\beta+\rho\gamma(\mu-m)/s$, then remeasures downstream layers.
 
 **Classification margins.** Let $z_{iy}$ and $z_{ir}$ be the correct and rival logits. The [margin solver](autoresearch/checkpoints/00081/source/margin_repair.py#L8-L127) asks for a displacement $a_{ir}=[\tau-(z_{iy}-z_{ir})]_+$ toward a target gap $\tau$. A satisfied pair gets target zero. The solver samples high-ranking and random rivals and caps the targets at their 98th percentile.
 
@@ -76,7 +76,7 @@ $$
 b^{\star}=\arg\min_b \lVert Xb-a\rVert_2^2+k\lVert b\rVert_2^2.
 $$
 
-This gives a logit change $\delta z$. On held-out rows **within the fit split**, choose $\alpha$ from $0,0.25,0.6,1,1.75$ to minimize the mean of the cross-entropy losses $\ell_i=-\log\operatorname{softmax}(z_i+\alpha\delta z_i)_{y_i}$. The five steps reuse cached activations. The network still has to score the resulting edit on the screen.
+This gives a logit change $\delta z$. On held-out rows **within the fit split**, choose $\alpha$ from $0,0.25,0.6,1,1.75$ to minimize the mean of the cross-entropy losses $\ell_i=-\log\mathrm{softmax}(z_i+\alpha\delta z_i)_{y_i}$. The five steps reuse cached activations. The network still has to score the resulting edit on the screen.
 
 ### 2. Match query and key heads
 
@@ -85,8 +85,8 @@ Within [scaled dot-product attention](https://arxiv.org/abs/1706.03762) (Vaswani
 How could the solver guess the old order? The [R76 matcher](autoresearch/checkpoints/00081/source/round_00081_stage1_sym.py#L824-L902) carried into R81 compares **rows of the projection weights**. For heads $i,j$, let $C_{ij}$ contain the cosine similarities between their rows, computed using just the even input columns. Repeat on the odd columns. For each half independently, solve
 
 $$
-A_{ij}=\frac{\operatorname{mean}_{a,b} C_{ij,ab}^2+
-\operatorname{mean}_a C_{ij,aa}^2}{2},\qquad
+A_{ij}=\frac{\mathrm{mean}_{a,b} C_{ij,ab}^2+
+\mathrm{mean}_a C_{ij,aa}^2}{2},\qquad
 \pi^{\star}\in\arg\max_\pi\sum_i A_{i,\pi(i)}.
 $$
 
@@ -218,7 +218,7 @@ The [R81 proposal](autoresearch/rounds/00081.md) gained 7.84 percentage points o
 **R420 estimated a common scale.** Multiply an entire normalization vector $w$ by three. A within-layer outlier test may find nothing. Let $m$ be a reference from comparable layers. On reliable coordinates the estimate
 
 $$
-\hat\alpha=\operatorname{median}_j(w_j/m_j)
+\hat\alpha=\mathrm{median}_j(w_j/m_j)
 \in\arg\min_\alpha\sum_j |w_j/m_j-\alpha|
 $$
 
@@ -231,7 +231,7 @@ is near three if the peers agree. Dividing $w$ by $\hat\alpha$ gives a candidate
 Suppose a few input channels push many output means away from their peers. For output means $y_i$ and variances $v_i$, define the spread
 
 $$
-E(y)=\sum_i\frac{(y_i-\bar y)^2}{\max(v_i,\operatorname{median}_{j:v_j\gt 0} v_j)}.
+E(y)=\sum_i\frac{(y_i-\bar y)^2}{\max(v_i,\mathrm{median}_{j:v_j\gt 0} v_j)}.
 $$
 
 **Choose columns.** Using one fitting subset and even output rows, R443 greedily selects up to eight input columns. At each step it looks for the largest credible decrease in $E$ from reversing a column’s contribution. In centered, variance-scaled coordinates, with residual $r$ and column contribution $a_j$, the decrease is $\lVert r\rVert^2-\lVert r-2a_j\rVert^2=4(r^\top a_j-\lVert a_j\rVert^2)$.
