@@ -182,13 +182,13 @@ R81 allows up to **12 extra refinement screens** within the 49 calls, including 
 <details>
 <summary>How large a screening gain is enough?</summary>
 
-Write $g,e$ for the candidate gain and standard error, $g_p,e_p$ for the current leader, and $\eta=\tfrac12\log(\max(2,q))$ after $q$ queries. With positive standard errors and no leader, the [screening rule](autoresearch/checkpoints/00081/source/round_00081_symps_zo.py#L1059-L1097) requires $g/e\gt \sqrt{2.25^2+1.5\eta}$. Adding an edit to a leader requires
+Write $g,e$ for the candidate gain and standard error, $g_p,e_p$ for the current leader, and $\eta=\tfrac12\log(\max(2,q))$ after $q$ queries. With positive standard errors and no leader, the [screening rule](autoresearch/checkpoints/00081/source/round_00081_symps_zo.py#L1059-L1097) requires $g/e\gt \sqrt{2.25^2+1.5\eta}$. To add an edit to a leader, the improvement $g-g_p$ must exceed all three thresholds below.
 
-$$
-g-g_p\gt \max\left(0.02\lvert g_p\rvert, 0.45\sqrt{1+\eta}\max(e,e_p), 10^{-7}\right).
-$$
+- $0.02\lvert g_p\rvert$ for a relative improvement
+- $0.45\sqrt{1+\eta}\max(e,e_p)$ to account for noise and repeated queries
+- $10^{-7}$ as a numerical floor
 
-It also requires $g/e\gt \sqrt{2^2+\eta}$ and $g/e\ge\min(0.92g_p/e_p,3)$ for a positive parent gain. A standalone replacement of a weak leader uses 0.04 and 0.55 in the margin and a floor of $\sqrt{2.1^2+\eta}$.
+The solver also requires $g/e\gt \sqrt{2^2+\eta}$ and $g/e\ge\min(0.92g_p/e_p,3)$ for a positive parent gain. A standalone replacement of a weak leader uses 0.04 and 0.55 in the margin and a floor of $\sqrt{2.1^2+\eta}$.
 
 </details>
 
