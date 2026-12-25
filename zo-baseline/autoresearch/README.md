@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**469 finalized rounds** through round 00475. 6 kept, 347 discarded, 116 runner errors.
+**470 finalized rounds** through round 00476. 6 kept, 348 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -39,7 +39,7 @@ These checks compare each candidate with its own parent. The second seed runs on
 
 ## Signed comparisons
 
-Mean-first incumbent [00443](rounds/00443.md). Solve-first signed champion [00443](rounds/00443.md). This is the local signed ranking, not an official eligibility ruling.
+Mean-first incumbent [00443](rounds/00443.md). Solve-first signed champion [00476](rounds/00476.md). This is the local signed ranking, not an official eligibility ruling.
 
 | Source | Verified in | Design parent | Evaluation incumbent | Seed 1 | Seed 2 | Solves | Both seeds | Recovery | Δ vs Moment | Δ vs incumbent |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -65,6 +65,7 @@ Mean-first incumbent [00443](rounds/00443.md). Solve-first signed champion [0044
 | 00455 | [00455](rounds/00455.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.42% | +3.98 | -0.03 |
 | 00457 | [00457](rounds/00457.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.45% | +4.01 | -0.00 |
 | 00465 | [00465](rounds/00465.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.45% | +4.01 | +0.00 |
+| 00476 | [00476](rounds/00476.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.56% | +4.12 | +0.10 |
 
 ## Wave 2 matched R81 reference
 
@@ -180,11 +181,13 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00467](rounds/00467.md) | +0.00 pp | untested (no proposal scored) |
 | [00470](rounds/00470.md) | +0.00 pp | tested (proposal scored) |
 | [00473](rounds/00473.md) | +0.00 pp | untested (no proposal scored) |
+| [00476](rounds/00476.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00476](rounds/00476.md) | Codex | Conditional replay of a complementary sparse repair. Yadav et al., “TIES-Merging: Resolving Interference When Merging Models,” motivates separating compatible parameter changes bef | +0.00 | +0.12 | +0.00 | 11.56% | discard at full |
 | [00475](rounds/00475.md) | Codex | Extend exactly one search stage, R415&#x27;s diversity candidate generation, with a continuation of the already successful sparse incumbent. Salimans and Kingma&#x27;s paper “Weight Normaliz | +0.00 | — | — | — | discard at quick |
 | [00474](rounds/00474.md) | Codex | Test for a shared additive error across a small group of hidden projection channels. Owen and Perry’s “Bi-cross-validation of the SVD and the nonnegative matrix factorization” moti | +0.00 | — | — | — | discard at quick |
 | [00473](rounds/00473.md) | Codex | Conditional consumer variance correction. Sun et al., “A Simple and Effective Pruning Approach for Large Language Models,” motivates measuring the importance of a weight through it | +0.00 | — | — | — | discard at quick |
