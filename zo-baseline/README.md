@@ -35,14 +35,14 @@ $$
 
 Negative recovery counts. Both seeds see the same corruption. Hidden recovery ranks programs after evaluation. The inner solver never sees the clean score.
 
-**3. Solve more tasks reliably.** Our target is four distinct tasks with $R_{t,j}\ge 0.75$ on **both** seeds. The count is $N_{75}=\sum_t \mathbf{1}\{\min_j R_{t,j}\ge 0.75\}$. Raising both seeds of one task from 93% to 100% adds roughly $7/42=0.17$ points to the mean and zero solves. Crossing from 74% to 76% adds only $2/42=0.048$ points and one solve.
+**3. Solve more tasks reliably.** Our target is four distinct tasks with $R_{t,j}\ge 0.75$ on **both** seeds. The count is $N_{75}=\sum_t \mathbf{1}\lbrace \min_j R_{t,j}\ge 0.75\rbrace$. Raising both seeds of one task from 93% to 100% adds roughly $7/42=0.17$ points to the mean and zero solves. Crossing from 74% to 76% adds only $2/42=0.048$ points and one solve.
 
 ### Why choose a direction before tuning a step?
 
 In [stochastic three-points search](https://arxiv.org/abs/1902.03591) (Bergou, Gorbunov & Richtárik), draw a direction $d$ and choose the best measured step
 
 $$
-\alpha^*\in\arg\max_{\alpha\in\{-h,0,h\}} g_{\rm screen}(\Delta+\alpha d).
+\alpha^{\star}\in\arg\max_{\alpha\in\lbrace -h,0,h\rbrace} g_{\rm screen}(\Delta+\alpha d).
 $$
 
 A cached center leaves two new measurements. If every sampled direction misses the damaged coordinates, tuning $h$ cannot fix the omission. In a [seven-task development pilot](autoresearch/waves/2026-12-01-exp1-pilot-report.md), fixed steps recovered 1.82% on average and adaptive steps 1.22% on the same random support. R81 uses the structure of the network to choose which coordinates can move.
@@ -62,7 +62,7 @@ $$
 For up to 640 channels, one proposal matches convolution outputs to reference channels. The bars below average statistics from two fitting halves. Each possible match gets the cheaper of two signs. The solver minimizes the sum over one-to-one permutations.
 
 $$
-\pi^*\in\arg\min_\pi \sum_i\min_{\sigma\in\{-1,1\}}
+\pi^{\star}\in\arg\min_\pi \sum_i\min_{\sigma\in\lbrace -1,1\rbrace}
 D(\sigma\bar m_{\pi(i)},\bar v_{\pi(i)};\mu_i,s_i).
 $$
 
@@ -73,10 +73,10 @@ It then ranks whole cycles by how much $\log(1+D)$ falls on the weaker half. Kee
 The $k$ columns of $X$ describe how candidate feature shifts, scalings and interactions change these margins. After normalizing the columns by root mean square, it solves [ridge regression](https://doi.org/10.1080/00401706.1970.10488634) (Hoerl & Kennard).
 
 $$
-b^*=\arg\min_b \|Xb-a\|_2^2+k\|b\|_2^2.
+b^{\star}=\arg\min_b \lVert Xb-a\rVert_2^2+k\lVert b\rVert_2^2.
 $$
 
-This gives a logit change $\delta z$. On held-out rows **within the fit split**, choose $\alpha$ from $0,0.25,0.6,1,1.75$ to minimize mean cross-entropy $-\operatorname{mean}_i\log\operatorname{softmax}(z_i+\alpha\delta z_i)_{y_i}$. The five steps reuse cached activations. The network still has to score the resulting edit on the screen.
+This gives a logit change $\delta z$. On held-out rows **within the fit split**, choose $\alpha$ from $0,0.25,0.6,1,1.75$ to minimize the mean of the cross-entropy losses $\ell_i=-\log\operatorname{softmax}(z_i+\alpha\delta z_i)_{y_i}$. The five steps reuse cached activations. The network still has to score the resulting edit on the screen.
 
 ### 2. Match query and key heads
 
@@ -87,7 +87,7 @@ How could the solver guess the old order? The [R76 matcher](autoresearch/checkpo
 $$
 A_{ij}=\frac{\operatorname{mean}_{a,b} C_{ij,ab}^2+
 \operatorname{mean}_a C_{ij,aa}^2}{2},\qquad
-\pi^*\in\arg\max_\pi\sum_i A_{i,\pi(i)}.
+\pi^{\star}\in\arg\max_\pi\sum_i A_{i,\pi(i)}.
 $$
 
 <picture>
@@ -110,7 +110,7 @@ When the call budget permits, [two fitting subsets](autoresearch/checkpoints/000
 
 $$
 L=Z_{\rm gain}+Z_{\rm dispersion}+0.80 Z_{\rm DC}
-  +0.65 Z_{\rm weight}+0.80 Z_{\rm zero}.
++0.65 Z_{\rm weight}+0.80 Z_{\rm zero}.
 $$
 
 The terms measure amplification, channel spread, mean offset, weight magnitude and unusual zero columns. High $L$ prioritizes a layer for inspection. The coefficients are hand chosen. No model loss was minimized to fit them.
@@ -135,7 +135,7 @@ a=\frac{f_+-2f_0+f_-}{h^2},\qquad
 p(u)=f_0+bu+\tfrac12 au^2.
 $$
 
-For $a<0$, maximize $p(x-x_0)$ over the allowed interval by clipping $x_\star=x_0-b/a$ to its bounds. The [implementation](autoresearch/checkpoints/00081/source/round_00081_symps_zo.py#L948-L970) also fits unequal steps, including $-0.35$ and $+0.45$ for the existing repair’s core. A flat response can trigger a direct test of removal or sign reversal.
+For $a\lt 0$, maximize $p(x-x_0)$ over the allowed interval by clipping $x_\star=x_0-b/a$ to its bounds. The [implementation](autoresearch/checkpoints/00081/source/round_00081_symps_zo.py#L948-L970) also fits unequal steps, including $-0.35$ and $+0.45$ for the existing repair’s core. A flat response can trigger a direct test of removal or sign reversal.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/three-probes-dark.svg">
@@ -182,17 +182,17 @@ R81 allows up to **12 extra refinement screens** within the 49 calls, including 
 <details>
 <summary>How large a screening gain is enough?</summary>
 
-Write $g,e$ for the candidate gain and standard error, $g_p,e_p$ for the current leader, and $\eta=\tfrac12\log(\max(2,q))$ after $q$ queries. With positive standard errors and no leader, the [screening rule](autoresearch/checkpoints/00081/source/round_00081_symps_zo.py#L1059-L1097) requires $g/e>\sqrt{2.25^2+1.5\eta}$. Adding an edit to a leader requires
+Write $g,e$ for the candidate gain and standard error, $g_p,e_p$ for the current leader, and $\eta=\tfrac12\log(\max(2,q))$ after $q$ queries. With positive standard errors and no leader, the [screening rule](autoresearch/checkpoints/00081/source/round_00081_symps_zo.py#L1059-L1097) requires $g/e\gt \sqrt{2.25^2+1.5\eta}$. Adding an edit to a leader requires
 
 $$
-g-g_p>\max\left(0.02|g_p|,\;0.45\sqrt{1+\eta}\max(e,e_p),\;10^{-7}\right).
+g-g_p\gt \max\left(0.02\lvert g_p\rvert, 0.45\sqrt{1+\eta}\max(e,e_p), 10^{-7}\right).
 $$
 
-It also requires $g/e>\sqrt{2^2+\eta}$ and $g/e\ge\min(0.92g_p/e_p,3)$ for a positive parent gain. A standalone replacement of a weak leader uses 0.04 and 0.55 in the margin and a floor of $\sqrt{2.1^2+\eta}$.
+It also requires $g/e\gt \sqrt{2^2+\eta}$ and $g/e\ge\min(0.92g_p/e_p,3)$ for a positive parent gain. A standalone replacement of a weak leader uses 0.04 and 0.55 in the margin and a floor of $\sqrt{2.1^2+\eta}$.
 
 </details>
 
-The [final check](autoresearch/checkpoints/00081/source/round_00081_symps_zo.py#L1884-L1909) compares one finalist with the received model on untouched examples. Keep it if $g_{\rm check}>2e_{\rm check}$. Otherwise restore $W$. The [few-shot classifier](autoresearch/checkpoints/00081/source/fewshot.py) has its own confirmation rule.
+The [final check](autoresearch/checkpoints/00081/source/round_00081_symps_zo.py#L1884-L1909) compares one finalist with the received model on untouched examples. Keep it if $g_{\rm check}\gt 2e_{\rm check}$. Otherwise restore $W$. The [few-shot classifier](autoresearch/checkpoints/00081/source/fewshot.py) has its own confirmation rule.
 
 **What won in the replay?** The 84 trials used 3,900 calls. In 46 trials the solver used all 49. Continuous refinement won 16 screens and passed 15 checks. Both trials reaching 75% came from a discrete query permutation with 48-channel head blocks on the same task. In a separate [fresh ablation](autoresearch/README.md#fresh-ablation--qk-permutation-off), disabling whole-head matching tied the full solver in four of four cases. One fault was highly repairable. Those four cases give little evidence about how often it recurs.
 
@@ -231,20 +231,20 @@ is near three if the peers agree. Dividing $w$ by $\hat\alpha$ gives a candidate
 Suppose a few input channels push many output means away from their peers. For output means $y_i$ and variances $v_i$, define the spread
 
 $$
-E(y)=\sum_i\frac{(y_i-\bar y)^2}{\max(v_i,\operatorname{median}_{j:v_j>0} v_j)}.
+E(y)=\sum_i\frac{(y_i-\bar y)^2}{\max(v_i,\operatorname{median}_{j:v_j\gt 0} v_j)}.
 $$
 
-**Choose columns.** Using one fitting subset and even output rows, R443 greedily selects up to eight input columns. At each step it looks for the largest credible decrease in $E$ from reversing a column’s contribution. In centered, variance-scaled coordinates, with residual $r$ and column contribution $a_j$, the decrease is $\|r\|^2-\|r-2a_j\|^2=4(r^\top a_j-\|a_j\|^2)$.
+**Choose columns.** Using one fitting subset and even output rows, R443 greedily selects up to eight input columns. At each step it looks for the largest credible decrease in $E$ from reversing a column’s contribution. In centered, variance-scaled coordinates, with residual $r$ and column contribution $a_j$, the decrease is $\lVert r\rVert^2-\lVert r-2a_j\rVert^2=4(r^\top a_j-\lVert a_j\rVert^2)$.
 
 **Choose a rank-one change.** Let $A$ contain those columns, $\mu$ their input mean and $c=A\mu$. We need $q^\top\mu=1$ to remove $c$ exactly. Among such vectors, minimize the variance of the scalar projection using a diagonal matrix $D$ of floored input variances.
 
 $$
-q^*=\arg\min_{q^\top\mu=1}q^\top Dq
+q^{\star}=\arg\min_{q^\top\mu=1}q^\top Dq
 =\frac{D^{-1}\mu}{\mu^\top D^{-1}\mu},\qquad
-A(t)=A-tc(q^*)^\top.
+A(t)=A-tc(q^{\star})^\top.
 $$
 
-Now $A(t)\mu=(1-t)c$. At $t=1$ the mean contribution disappears. At $t=2$ it reverses. To see the geometry, set $u=D^{-1/2}\mu/\|D^{-1/2}\mu\|$. Then
+Now $A(t)\mu=(1-t)c$. At $t=1$ the mean contribution disappears. At $t=2$ it reverses. To see the geometry, set $u=D^{-1/2}\mu/\lVert D^{-1/2}\mu\rVert$. Then
 
 $$
 A(t)D^{1/2}=AD^{1/2}(I-tuu^\top).
@@ -260,9 +260,9 @@ At $t=1$ this projects out $u$. At $t=2$ it is a [Householder reflection](https:
   <img src="figures/centroid.svg" alt="Projection removes the horizontal component and reflection reverses it. On task 12 the screening gain peaks at removal, 0.026958. The separate check gives 0.020383." width="748">
 </picture>
 
-*Figure 3. Left, one row in variance-scaled coordinates. Right, R443 on BERT, development task 12, seed 1. Bars show one paired standard error. The two estimates at $t=1$ are offset for visibility.*
+*Figure 3.* Left, one row in variance-scaled coordinates. Right, R443 on BERT, development task 12, seed 1. Bars show one paired standard error. The two estimates at $t=1$ are offset for visibility.
 
-The proxy favored reflection. **Removal won the screen** with gain 0.026958, versus 0.025246 for both damping and reflection. The separate check measured $0.020383>2\times0.004911$. That check compares removal with the damaged model. It cannot establish that removal beats reflection. On the development evaluation, recovery rose from 10.37% to 11.62%.
+The proxy favored reflection. **Removal won the screen** with gain 0.026958, versus 0.025246 for both damping and reflection. The separate check measured $0.020383\gt 2\times0.004911$. That check compares removal with the damaged model. It cannot establish that removal beats reflection. On the development evaluation, recovery rose from 10.37% to 11.62%.
 
 ### Why 11.56% did not replace 11.45%
 
