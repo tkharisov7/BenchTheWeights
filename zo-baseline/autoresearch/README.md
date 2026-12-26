@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**495 finalized rounds** through round 00501. 6 kept, 373 discarded, 116 runner errors.
+**496 finalized rounds** through round 00502. 6 kept, 374 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -67,6 +67,7 @@ Mean-first incumbent [00443](rounds/00443.md). Solve-first signed champion [0047
 | 00465 | [00465](rounds/00465.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.45% | +4.01 | +0.00 |
 | 00476 | [00476](rounds/00476.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.56% | +4.12 | +0.10 |
 | 00489 | [00489](rounds/00489.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.45% | +4.01 | +0.00 |
+| 00502 | [00502](rounds/00502.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.47% | +4.03 | +0.01 |
 
 ## Wave 2 matched R81 reference
 
@@ -196,6 +197,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00502](rounds/00502.md) | Codex | Isolate Neon R488&#x27;s out_var refinement in R443&#x27;s diversity stage. Mishkin and Matas&#x27;s paper “All you need is a good init” uses measured activation variance to rescale weights. I ad | +0.05 | +0.03 | +0.00 | 11.47% | discard at full |
 | [00501](rounds/00501.md) | Codex | Estimate a short temporal correction from the cross-spectrum of a reconstructed waveform and its development reference. Welch&#x27;s paper “The Use of Fast Fourier Transform for the Est | +0.00 | — | — | — | discard at quick |
 | [00500](rounds/00500.md) | Codex | Fold a missing feature into an untouched producer while retaining the entire first repair. Ding et al., in “RepVGG: Making VGG-style ConvNets Great Again,” show how a pointwise bra | +0.00 | — | — | — | discard at quick |
 | [00499](rounds/00499.md) | Codex | Extend only R415&#x27;s diversity candidate generation through R443&#x27;s _plan hook. Wang et al.&#x27;s “ATOMO: Communication-efficient Learning via Atomic Sparsification” derives magnitude-pro | +0.00 | +0.00 | — | — | discard at development |
