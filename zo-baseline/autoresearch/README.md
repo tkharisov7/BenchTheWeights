@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**502 finalized rounds** through round 00508. 6 kept, 380 discarded, 116 runner errors.
+**503 finalized rounds** through round 00509. 6 kept, 381 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -194,11 +194,13 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00500](rounds/00500.md) | +0.00 pp | untested (no proposal scored) |
 | [00503](rounds/00503.md) | +0.00 pp | tested (proposal scored) |
 | [00506](rounds/00506.md) | +0.00 pp | tested (proposal scored) |
+| [00509](rounds/00509.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00509](rounds/00509.md) | Codex | Replicated partial whitening of the incumbent&#x27;s normalization output. Su et al.&#x27;s paper “Whitening Sentence Representations for Better Semantics and Faster Retrieval” motivates rem | +0.00 | — | — | — | discard at quick |
 | [00508](rounds/00508.md) | Codex | Extend R443&#x27;s diversity stage with a discrete change to the features entering a spatial readout. Shang et al.&#x27;s paper “Understanding and Improving Convolutional Neural Networks via | +0.00 | — | — | — | discard at quick |
 | [00507](rounds/00507.md) | Codex | Spatially averaged associative-memory editing of a reconstruction convolution. Meng et al.&#x27;s paper “Mass-Editing Memory in a Transformer” derives a simultaneous key-value correctio | +0.00 | — | — | — | discard at quick |
 | [00506](rounds/00506.md) | Codex | Residual class-mass repair. Berthelot et al.&#x27;s “ReMixMatch: Semi-Supervised Learning with Distribution Alignment and Augmentation Anchoring” motivates matching the marginal distrib | +0.00 | — | — | — | discard at quick |
