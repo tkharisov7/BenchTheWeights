@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**489 finalized rounds** through round 00495. 6 kept, 367 discarded, 116 runner errors.
+**490 finalized rounds** through round 00496. 6 kept, 368 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -194,6 +194,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00496](rounds/00496.md) | Codex | Extend only R415&#x27;s diversity candidate generation through R443&#x27;s _plan hook. Luo, Wu and Lin&#x27;s paper “ThiNet: A Filter Level Pruning Method for Deep Neural Network Compression” mot | +0.00 | — | — | — | discard at quick |
 | [00495](rounds/00495.md) | Codex | Test signed coordinate gain errors inside attention. Du, Hu and Lee’s “Algorithmic Regularization in Learning Deep Homogeneous Models: Layers are Automatically Balanced” motivates | +0.00 | — | — | — | discard at quick |
 | [00494](rounds/00494.md) | Codex | Exposure-weighted completion of a screened repair. Sun et al., “A Simple and Effective Pruning Approach for Large Language Models” (Wanda), rank weights by magnitude times input ac | +0.00 | — | — | — | discard at quick |
 | [00493](rounds/00493.md) | Codex | Extend exactly R415&#x27;s diversity candidate generation through R443&#x27;s _plan hook. Frantar and Alistarh&#x27;s paper “SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Sho | +0.00 | +0.00 | — | — | discard at development |
