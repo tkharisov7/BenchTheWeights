@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**501 finalized rounds** through round 00507. 6 kept, 379 discarded, 116 runner errors.
+**502 finalized rounds** through round 00508. 6 kept, 380 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -199,6 +199,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00508](rounds/00508.md) | Codex | Extend R443&#x27;s diversity stage with a discrete change to the features entering a spatial readout. Shang et al.&#x27;s paper “Understanding and Improving Convolutional Neural Networks via | +0.00 | — | — | — | discard at quick |
 | [00507](rounds/00507.md) | Codex | Spatially averaged associative-memory editing of a reconstruction convolution. Meng et al.&#x27;s paper “Mass-Editing Memory in a Transformer” derives a simultaneous key-value correctio | +0.00 | — | — | — | discard at quick |
 | [00506](rounds/00506.md) | Codex | Residual class-mass repair. Berthelot et al.&#x27;s “ReMixMatch: Semi-Supervised Learning with Distribution Alignment and Augmentation Anchoring” motivates matching the marginal distrib | +0.00 | — | — | — | discard at quick |
 | [00505](rounds/00505.md) | Codex | Extend R443&#x27;s diversity stage with a signed inverse gain at a BatchNorm input. Schneider et al.&#x27;s paper “Improving robustness against common corruptions by covariate shift adaptati | +0.00 | +0.00 | — | — | discard at development |
