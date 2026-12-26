@@ -125,3 +125,4 @@ round	author	case	task	seeds	min_gain_pp	calls	scored	new_solve
 00498	Codex	target	task-05	1	0.000000	49	no	0
 00498	Neon	target	task-05	1	0.000000	49	yes	0
 00499	Codex	target	task-01	1	0.000000	49	yes	0
+00500	Codex	target	task-03	1	0.000000	42	no	0
