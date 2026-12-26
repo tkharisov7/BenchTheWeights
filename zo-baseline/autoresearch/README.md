@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**496 finalized rounds** through round 00502. 6 kept, 374 discarded, 116 runner errors.
+**498 finalized rounds** through round 00504. 6 kept, 376 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -17,15 +17,17 @@ These checks compare each candidate with its own parent. The second seed runs on
 
 | Author | Targets | Transfer checks | Two-seed gains | New two-seed solves |
 | --- | ---: | ---: | ---: | ---: |
-| Codex | 48 | 11 | 2 | 0 |
-| Neon | 43 | 80 | 2 | 0 |
+| Codex | 48 | 13 | 2 | 0 |
+| Neon | 43 | 83 | 2 | 0 |
 
 [All paired development checks](development.tsv) · Most recent source rounds
 
 | Round | Author | Case | Task | Seeds | Minimum Δ (pp) | Scored edit |
 | --- | --- | --- | --- | ---: | ---: | --- |
 | 00504 | Codex | target | task-31 | 1 | +0.00 | no |
+| 00503 | Codex | transfer | task-41 | 1 | +0.00 | no |
 | 00503 | Codex | transfer | task-10 | 1 | +0.00 | no |
+| 00503 | Codex | transfer | task-01 | 1 | +0.00 | no |
 | 00503 | Codex | target | task-16 | 1 | +0.00 | yes |
 | 00502 | Codex | target | task-35 | 2 | +0.55 | yes |
 | 00501 | Codex | target | task-20 | 1 | +0.00 | no |
@@ -34,8 +36,6 @@ These checks compare each candidate with its own parent. The second seed runs on
 | 00500 | Codex | target | task-03 | 1 | +0.00 | no |
 | 00499 | Codex | target | task-01 | 1 | +0.00 | yes |
 | 00498 | Neon | target | task-05 | 1 | +0.00 | yes |
-| 00498 | Codex | target | task-05 | 1 | +0.00 | no |
-| 00497 | Neon | transfer | task-13 | 1 | +0.00 | no |
 
 ## Signed comparisons
 
@@ -192,11 +192,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00494](rounds/00494.md) | +0.00 pp | untested (no proposal scored) |
 | [00497](rounds/00497.md) | +0.00 pp | untested (no proposal scored) |
 | [00500](rounds/00500.md) | +0.00 pp | untested (no proposal scored) |
+| [00503](rounds/00503.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00504](rounds/00504.md) | Codex | Ordinal slices for a damaged scalar spatial readout. Li&#x27;s paper “Sliced Inverse Regression for Dimension Reduction” motivates estimating a feature direction from differences betwee | +0.00 | — | — | — | discard at quick |
+| [00503](rounds/00503.md) | Codex | Apply a second, covariance-based correction to the screened classifier repair. Jerome H. Friedman&#x27;s paper “Regularized Discriminant Analysis” motivates shrinking within-class covar | +0.00 | — | — | — | discard at quick |
 | [00502](rounds/00502.md) | Codex | Isolate Neon R488&#x27;s out_var refinement in R443&#x27;s diversity stage. Mishkin and Matas&#x27;s paper “All you need is a good init” uses measured activation variance to rescale weights. I ad | +0.05 | +0.03 | +0.00 | 11.47% | discard at full |
 | [00501](rounds/00501.md) | Codex | Estimate a short temporal correction from the cross-spectrum of a reconstructed waveform and its development reference. Welch&#x27;s paper “The Use of Fast Fourier Transform for the Est | +0.00 | — | — | — | discard at quick |
 | [00500](rounds/00500.md) | Codex | Fold a missing feature into an untouched producer while retaining the entire first repair. Ding et al., in “RepVGG: Making VGG-style ConvNets Great Again,” show how a pointwise bra | +0.00 | — | — | — | discard at quick |
