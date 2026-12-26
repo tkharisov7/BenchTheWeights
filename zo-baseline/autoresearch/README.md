@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**487 finalized rounds** through round 00493. 6 kept, 365 discarded, 116 runner errors.
+**489 finalized rounds** through round 00495. 6 kept, 367 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -188,11 +188,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00485](rounds/00485.md) | +0.00 pp | tested (proposal scored) |
 | [00488](rounds/00488.md) | +0.00 pp | untested (no proposal scored) |
 | [00491](rounds/00491.md) | +0.00 pp | untested (no proposal scored) |
+| [00494](rounds/00494.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00495](rounds/00495.md) | Codex | Test signed coordinate gain errors inside attention. Du, Hu and Lee’s “Algorithmic Regularization in Learning Deep Homogeneous Models: Layers are Automatically Balanced” motivates | +0.00 | — | — | — | discard at quick |
+| [00494](rounds/00494.md) | Codex | Exposure-weighted completion of a screened repair. Sun et al., “A Simple and Effective Pruning Approach for Large Language Models” (Wanda), rank weights by magnitude times input ac | +0.00 | — | — | — | discard at quick |
 | [00493](rounds/00493.md) | Codex | Extend exactly R415&#x27;s diversity candidate generation through R443&#x27;s _plan hook. Frantar and Alistarh&#x27;s paper “SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Sho | +0.00 | +0.00 | — | — | discard at development |
 | [00492](rounds/00492.md) | Codex | LayerNorm-aware sparse gain completion. Ba, Kiros and Hinton’s “Layer Normalization” gives the centering identity used here. A constant added across the coordinates entering LayerN | +0.00 | — | — | — | discard at quick |
 | [00491](rounds/00491.md) | Codex | Add a sparse residual path through the convolution immediately feeding a successful spatial readout repair. Mallat and Zhang’s “Matching Pursuits with Time-Frequency Dictionaries” | +0.00 | — | — | — | discard at quick |
