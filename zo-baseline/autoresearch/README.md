@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**499 finalized rounds** through round 00505. 6 kept, 377 discarded, 116 runner errors.
+**501 finalized rounds** through round 00507. 6 kept, 379 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -17,7 +17,7 @@ These checks compare each candidate with its own parent. The second seed runs on
 
 | Author | Targets | Transfer checks | Two-seed gains | New two-seed solves |
 | --- | ---: | ---: | ---: | ---: |
-| Codex | 51 | 81 | 2 | 0 |
+| Codex | 51 | 87 | 2 | 0 |
 | Neon | 43 | 237 | 2 | 0 |
 
 [All paired development checks](development.tsv) · Most recent source rounds
@@ -25,17 +25,17 @@ These checks compare each candidate with its own parent. The second seed runs on
 | Round | Author | Case | Task | Seeds | Minimum Δ (pp) | Scored edit |
 | --- | --- | --- | --- | ---: | ---: | --- |
 | 00507 | Codex | target | task-15 | 1 | +0.00 | no |
+| 00506 | Codex | transfer | task-35 | 1 | +0.00 | no |
+| 00506 | Codex | transfer | task-28 | 1 | +0.00 | no |
+| 00506 | Codex | transfer | task-16 | 1 | +0.00 | no |
 | 00506 | Codex | transfer | task-10 | 1 | +0.00 | no |
+| 00506 | Codex | transfer | task-05 | 1 | +0.00 | no |
+| 00506 | Codex | transfer | task-01 | 1 | +0.00 | no |
 | 00506 | Codex | target | task-41 | 1 | +0.00 | yes |
 | 00505 | Codex | target | task-05 | 1 | +0.00 | yes |
 | 00504 | Codex | target | task-31 | 1 | +0.00 | no |
 | 00503 | Codex | transfer | task-41 | 1 | +0.00 | no |
 | 00503 | Codex | transfer | task-30 | 1 | +0.00 | no |
-| 00503 | Codex | transfer | task-28 | 1 | +0.00 | no |
-| 00503 | Codex | transfer | task-11 | 1 | +0.00 | no |
-| 00503 | Codex | transfer | task-10 | 1 | +0.00 | no |
-| 00503 | Codex | transfer | task-05 | 1 | +0.00 | yes |
-| 00503 | Codex | transfer | task-03 | 1 | +0.00 | no |
 
 ## Signed comparisons
 
@@ -193,11 +193,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00497](rounds/00497.md) | +0.00 pp | untested (no proposal scored) |
 | [00500](rounds/00500.md) | +0.00 pp | untested (no proposal scored) |
 | [00503](rounds/00503.md) | +0.00 pp | tested (proposal scored) |
+| [00506](rounds/00506.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00507](rounds/00507.md) | Codex | Spatially averaged associative-memory editing of a reconstruction convolution. Meng et al.&#x27;s paper “Mass-Editing Memory in a Transformer” derives a simultaneous key-value correctio | +0.00 | — | — | — | discard at quick |
+| [00506](rounds/00506.md) | Codex | Residual class-mass repair. Berthelot et al.&#x27;s “ReMixMatch: Semi-Supervised Learning with Distribution Alignment and Augmentation Anchoring” motivates matching the marginal distrib | +0.00 | — | — | — | discard at quick |
 | [00505](rounds/00505.md) | Codex | Extend R443&#x27;s diversity stage with a signed inverse gain at a BatchNorm input. Schneider et al.&#x27;s paper “Improving robustness against common corruptions by covariate shift adaptati | +0.00 | +0.00 | — | — | discard at development |
 | [00504](rounds/00504.md) | Codex | Ordinal slices for a damaged scalar spatial readout. Li&#x27;s paper “Sliced Inverse Regression for Dimension Reduction” motivates estimating a feature direction from differences betwee | +0.00 | — | — | — | discard at quick |
 | [00503](rounds/00503.md) | Codex | Apply a second, covariance-based correction to the screened classifier repair. Jerome H. Friedman&#x27;s paper “Regularized Discriminant Analysis” motivates shrinking within-class covar | +0.00 | — | — | — | discard at quick |
