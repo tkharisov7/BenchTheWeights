@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**478 finalized rounds** through round 00484. 6 kept, 356 discarded, 116 runner errors.
+**480 finalized rounds** through round 00486. 6 kept, 358 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -184,11 +184,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00476](rounds/00476.md) | +0.00 pp | untested (no proposal scored) |
 | [00479](rounds/00479.md) | +0.00 pp | tested (proposal scored) |
 | [00482](rounds/00482.md) | +0.00 pp | untested (no proposal scored) |
+| [00485](rounds/00485.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00486](rounds/00486.md) | Codex | Transfer a replicated spatial readout gain through a nonlinear activation. Ramachandran, Zoph and Le&#x27;s “Searching for Activation Functions” introduces Swish, x·sigmoid(βx). This su | +0.00 | — | — | — | discard at quick |
+| [00485](rounds/00485.md) | Codex | Complete a partially successful repair by matching the remaining weight moments while holding every first-stage edit fixed. Huang and Belongie’s “Arbitrary Style Transfer in Real-t | +0.00 | — | — | — | discard at quick |
 | [00484](rounds/00484.md) | Codex | Extend R415&#x27;s diversity screen with one correction confined to the strong incumbent&#x27;s existing edit support. Salimans and Kingma&#x27;s paper “Weight Normalization: A Simple Reparameter | +0.00 | +0.00 | — | — | discard at development |
 | [00483](rounds/00483.md) | Codex | Recover a signed gain error in one branch of a multiscale decoder. Xie et al., “SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers,” describe projec | +0.00 | +0.00 | — | — | discard at development |
 | [00482](rounds/00482.md) | Codex | Use matching pursuit on measured hidden-channel responses after the first dense repair. Mallat and Zhang’s paper “Matching Pursuits with Time-Frequency Dictionaries” motivates choo | +0.00 | — | — | — | discard at quick |
