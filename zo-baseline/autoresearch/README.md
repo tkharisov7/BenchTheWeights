@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**490 finalized rounds** through round 00496. 6 kept, 368 discarded, 116 runner errors.
+**492 finalized rounds** through round 00498. 6 kept, 370 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -189,11 +189,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00488](rounds/00488.md) | +0.00 pp | untested (no proposal scored) |
 | [00491](rounds/00491.md) | +0.00 pp | untested (no proposal scored) |
 | [00494](rounds/00494.md) | +0.00 pp | untested (no proposal scored) |
+| [00497](rounds/00497.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00498](rounds/00498.md) | Codex | Infer a sparse error in the mean of a hidden rectified channel from the running statistics of the next BatchNorm. Nagel et al., “Data-Free Quantization Through Weight Equalization | +0.00 | — | — | — | discard at quick |
+| [00497](rounds/00497.md) | Codex | Recover the missing action of a partially successful matrix repair using measured input correlations. He, Zhang and Sun’s “Channel Pruning for Accelerating Very Deep Neural Network | +0.00 | — | — | — | discard at quick |
 | [00496](rounds/00496.md) | Codex | Extend only R415&#x27;s diversity candidate generation through R443&#x27;s _plan hook. Luo, Wu and Lin&#x27;s paper “ThiNet: A Filter Level Pruning Method for Deep Neural Network Compression” mot | +0.00 | — | — | — | discard at quick |
 | [00495](rounds/00495.md) | Codex | Test signed coordinate gain errors inside attention. Du, Hu and Lee’s “Algorithmic Regularization in Learning Deep Homogeneous Models: Layers are Automatically Balanced” motivates | +0.00 | — | — | — | discard at quick |
 | [00494](rounds/00494.md) | Codex | Exposure-weighted completion of a screened repair. Sun et al., “A Simple and Effective Pruning Approach for Large Language Models” (Wanda), rank weights by magnitude times input ac | +0.00 | — | — | — | discard at quick |
