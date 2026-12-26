@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**498 finalized rounds** through round 00504. 6 kept, 376 discarded, 116 runner errors.
+**499 finalized rounds** through round 00505. 6 kept, 377 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -18,7 +18,7 @@ These checks compare each candidate with its own parent. The second seed runs on
 | Author | Targets | Transfer checks | Two-seed gains | New two-seed solves |
 | --- | ---: | ---: | ---: | ---: |
 | Codex | 51 | 81 | 2 | 0 |
-| Neon | 43 | 236 | 2 | 0 |
+| Neon | 43 | 237 | 2 | 0 |
 
 [All paired development checks](development.tsv) · Most recent source rounds
 
@@ -198,6 +198,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00505](rounds/00505.md) | Codex | Extend R443&#x27;s diversity stage with a signed inverse gain at a BatchNorm input. Schneider et al.&#x27;s paper “Improving robustness against common corruptions by covariate shift adaptati | +0.00 | +0.00 | — | — | discard at development |
 | [00504](rounds/00504.md) | Codex | Ordinal slices for a damaged scalar spatial readout. Li&#x27;s paper “Sliced Inverse Regression for Dimension Reduction” motivates estimating a feature direction from differences betwee | +0.00 | — | — | — | discard at quick |
 | [00503](rounds/00503.md) | Codex | Apply a second, covariance-based correction to the screened classifier repair. Jerome H. Friedman&#x27;s paper “Regularized Discriminant Analysis” motivates shrinking within-class covar | +0.00 | — | — | — | discard at quick |
 | [00502](rounds/00502.md) | Codex | Isolate Neon R488&#x27;s out_var refinement in R443&#x27;s diversity stage. Mishkin and Matas&#x27;s paper “All you need is a good init” uses measured activation variance to rescale weights. I ad | +0.05 | +0.03 | +0.00 | 11.47% | discard at full |
