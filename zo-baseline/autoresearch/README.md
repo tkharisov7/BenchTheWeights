@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**483 finalized rounds** through round 00489. 6 kept, 361 discarded, 116 runner errors.
+**484 finalized rounds** through round 00490. 6 kept, 362 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -192,6 +192,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00490](rounds/00490.md) | Codex | Extend exactly one stage, R415&#x27;s diversity candidate generation, with a paired test of the support size of an already screened repair. The observed incumbent uses floor(0.9 × 68139 | +0.00 | — | — | — | discard at quick |
 | [00489](rounds/00489.md) | Codex | Recover a signed exchange of shared embedding coordinates. Radford et al., “Learning Transferable Visual Models From Natural Language Supervision,” use two normalized linear projec | +0.00 | — | — | 11.45% | discard at full |
 | [00488](rounds/00488.md) | Codex | Owen and Perry’s “Bi-cross-validation of the SVD and the nonnegative matrix factorization” predicts a held-out matrix block using the other three blocks. I adapt that construction | +0.00 | — | — | — | discard at quick |
 | [00487](rounds/00487.md) | Codex | Extend only R415&#x27;s diversity candidate generator with a finite search over opposite hidden-channel responses. Shang et al., “Understanding and Improving Convolutional Neural Networ | +0.00 | — | — | — | discard at quick |
