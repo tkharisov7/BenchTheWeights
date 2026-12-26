@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**504 finalized rounds** through round 00510. 6 kept, 382 discarded, 116 runner errors.
+**505 finalized rounds** through round 00511. 6 kept, 383 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -200,6 +200,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00511](rounds/00511.md) | Codex | Extend the incumbent&#x27;s classifier repair with one alternative readout built from class directions in a regularized within-class covariance metric. Chen, Wiesel, Eldar and Hero&#x27;s pa | +0.00 | — | — | — | discard at quick |
 | [00510](rounds/00510.md) | Codex | Repair a broken correspondence between feed-forward keys and values by exchanging columns of the contraction matrix. Geva et al.&#x27;s paper “Transformer Feed-Forward Layers Are Key-Va | +0.00 | +0.00 | — | — | discard at development |
 | [00509](rounds/00509.md) | Codex | Replicated partial whitening of the incumbent&#x27;s normalization output. Su et al.&#x27;s paper “Whitening Sentence Representations for Better Semantics and Faster Retrieval” motivates rem | +0.00 | — | — | — | discard at quick |
 | [00508](rounds/00508.md) | Codex | Extend R443&#x27;s diversity stage with a discrete change to the features entering a spatial readout. Shang et al.&#x27;s paper “Understanding and Improving Convolutional Neural Networks via | +0.00 | — | — | — | discard at quick |
