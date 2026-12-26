@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**480 finalized rounds** through round 00486. 6 kept, 358 discarded, 116 runner errors.
+**481 finalized rounds** through round 00487. 6 kept, 359 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -190,6 +190,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00487](rounds/00487.md) | Codex | Extend only R415&#x27;s diversity candidate generator with a finite search over opposite hidden-channel responses. Shang et al., “Understanding and Improving Convolutional Neural Networ | +0.00 | — | — | — | discard at quick |
 | [00486](rounds/00486.md) | Codex | Transfer a replicated spatial readout gain through a nonlinear activation. Ramachandran, Zoph and Le&#x27;s “Searching for Activation Functions” introduces Swish, x·sigmoid(βx). This su | +0.00 | — | — | — | discard at quick |
 | [00485](rounds/00485.md) | Codex | Complete a partially successful repair by matching the remaining weight moments while holding every first-stage edit fixed. Huang and Belongie’s “Arbitrary Style Transfer in Real-t | +0.00 | — | — | — | discard at quick |
 | [00484](rounds/00484.md) | Codex | Extend R415&#x27;s diversity screen with one correction confined to the strong incumbent&#x27;s existing edit support. Salimans and Kingma&#x27;s paper “Weight Normalization: A Simple Reparameter | +0.00 | +0.00 | — | — | discard at development |
