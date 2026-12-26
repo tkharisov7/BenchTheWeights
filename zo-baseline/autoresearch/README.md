@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**493 finalized rounds** through round 00499. 6 kept, 371 discarded, 116 runner errors.
+**495 finalized rounds** through round 00501. 6 kept, 373 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -190,11 +190,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00491](rounds/00491.md) | +0.00 pp | untested (no proposal scored) |
 | [00494](rounds/00494.md) | +0.00 pp | untested (no proposal scored) |
 | [00497](rounds/00497.md) | +0.00 pp | untested (no proposal scored) |
+| [00500](rounds/00500.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00501](rounds/00501.md) | Codex | Estimate a short temporal correction from the cross-spectrum of a reconstructed waveform and its development reference. Welch&#x27;s paper “The Use of Fast Fourier Transform for the Est | +0.00 | — | — | — | discard at quick |
+| [00500](rounds/00500.md) | Codex | Fold a missing feature into an untouched producer while retaining the entire first repair. Ding et al., in “RepVGG: Making VGG-style ConvNets Great Again,” show how a pointwise bra | +0.00 | — | — | — | discard at quick |
 | [00499](rounds/00499.md) | Codex | Extend only R415&#x27;s diversity candidate generation through R443&#x27;s _plan hook. Wang et al.&#x27;s “ATOMO: Communication-efficient Learning via Atomic Sparsification” derives magnitude-pro | +0.00 | +0.00 | — | — | discard at development |
 | [00498](rounds/00498.md) | Codex | Infer a sparse error in the mean of a hidden rectified channel from the running statistics of the next BatchNorm. Nagel et al., “Data-Free Quantization Through Weight Equalization | +0.00 | — | — | — | discard at quick |
 | [00497](rounds/00497.md) | Codex | Recover the missing action of a partially successful matrix repair using measured input correlations. He, Zhang and Sun’s “Channel Pruning for Accelerating Very Deep Neural Network | +0.00 | — | — | — | discard at quick |
