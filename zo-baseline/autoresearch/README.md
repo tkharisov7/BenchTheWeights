@@ -17,13 +17,14 @@ These checks compare each candidate with its own parent. The second seed runs on
 
 | Author | Targets | Transfer checks | Two-seed gains | New two-seed solves |
 | --- | ---: | ---: | ---: | ---: |
-| Codex | 48 | 21 | 2 | 0 |
-| Neon | 43 | 134 | 2 | 0 |
+| Codex | 49 | 23 | 2 | 0 |
+| Neon | 43 | 139 | 2 | 0 |
 
 [All paired development checks](development.tsv) · Most recent source rounds
 
 | Round | Author | Case | Task | Seeds | Minimum Δ (pp) | Scored edit |
 | --- | --- | --- | --- | ---: | ---: | --- |
+| 00505 | Codex | target | task-05 | 1 | +0.00 | yes |
 | 00504 | Codex | target | task-31 | 1 | +0.00 | no |
 | 00503 | Codex | transfer | task-41 | 1 | +0.00 | no |
 | 00503 | Codex | transfer | task-10 | 1 | +0.00 | no |
@@ -35,7 +36,6 @@ These checks compare each candidate with its own parent. The second seed runs on
 | 00500 | Neon | transfer | task-35 | 1 | +0.00 | no |
 | 00500 | Neon | transfer | task-16 | 1 | +0.00 | no |
 | 00500 | Neon | transfer | task-15 | 1 | +0.00 | no |
-| 00500 | Neon | transfer | task-01 | 1 | +0.00 | no |
 
 ## Signed comparisons
 
