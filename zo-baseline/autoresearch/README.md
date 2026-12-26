@@ -17,8 +17,8 @@ These checks compare each candidate with its own parent. The second seed runs on
 
 | Author | Targets | Transfer checks | Two-seed gains | New two-seed solves |
 | --- | ---: | ---: | ---: | ---: |
-| Codex | 51 | 61 | 2 | 0 |
-| Neon | 43 | 208 | 2 | 0 |
+| Codex | 51 | 63 | 2 | 0 |
+| Neon | 43 | 210 | 2 | 0 |
 
 [All paired development checks](development.tsv) · Most recent source rounds
 
