@@ -73,4 +73,5 @@ round	author	case	task	seeds	min_gain_pp	calls	scored	new_solve
 00480	Neon	target	task-19	1	0.000000	49	no	0
 00481	Codex	target	task-01	1	0.000000	49	no	0
 00482	Codex	target	task-03	1	0.000000	42	no	0
+00482	Codex	transfer	task-15	1	0.000000	41	yes	0
 00483	Codex	target	task-14	1	0.000000	49	yes	0
