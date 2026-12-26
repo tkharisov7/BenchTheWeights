@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**472 finalized rounds** through round 00478. 6 kept, 350 discarded, 116 runner errors.
+**473 finalized rounds** through round 00479. 6 kept, 351 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -182,11 +182,13 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00470](rounds/00470.md) | +0.00 pp | tested (proposal scored) |
 | [00473](rounds/00473.md) | +0.00 pp | untested (no proposal scored) |
 | [00476](rounds/00476.md) | +0.00 pp | untested (no proposal scored) |
+| [00479](rounds/00479.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00479](rounds/00479.md) | Codex | Test a sparse correction to the residual channel means of the first repair. Nagel et al., “Data-Free Quantization Through Weight Equalization and Bias Correction,” motivates compen | +0.00 | +0.00 | — | — | discard at development |
 | [00478](rounds/00478.md) | Codex | Extend only the incumbent’s spatial readout repair. Hoerl and Kennard’s paper “Ridge Regression: Biased Estimation for Nonorthogonal Problems” motivates regularizing the residual p | +0.00 | — | — | — | discard at quick |
 | [00477](rounds/00477.md) | Codex | Recover a localized change of channel basis between consecutive hidden affine maps. Peter H. Schönemann’s paper “A generalized solution of the orthogonal Procrustes problem” suppli | +0.00 | — | — | — | discard at quick |
 | [00476](rounds/00476.md) | Codex | Conditional replay of a complementary sparse repair. Yadav et al., “TIES-Merging: Resolving Interference When Merging Models,” motivates separating compatible parameter changes bef | +0.00 | +0.12 | +0.00 | 11.56% | discard at full |
