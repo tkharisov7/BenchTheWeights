@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**486 finalized rounds** through round 00492. 6 kept, 364 discarded, 116 runner errors.
+**487 finalized rounds** through round 00493. 6 kept, 365 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -193,6 +193,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00493](rounds/00493.md) | Codex | Extend exactly R415&#x27;s diversity candidate generation through R443&#x27;s _plan hook. Frantar and Alistarh&#x27;s paper “SparseGPT: Massive Language Models Can Be Accurately Pruned in One-Sho | +0.00 | +0.00 | — | — | discard at development |
 | [00492](rounds/00492.md) | Codex | LayerNorm-aware sparse gain completion. Ba, Kiros and Hinton’s “Layer Normalization” gives the centering identity used here. A constant added across the coordinates entering LayerN | +0.00 | — | — | — | discard at quick |
 | [00491](rounds/00491.md) | Codex | Add a sparse residual path through the convolution immediately feeding a successful spatial readout repair. Mallat and Zhang’s “Matching Pursuits with Time-Frequency Dictionaries” | +0.00 | — | — | — | discard at quick |
 | [00490](rounds/00490.md) | Codex | Extend exactly one stage, R415&#x27;s diversity candidate generation, with a paired test of the support size of an already screened repair. The observed incumbent uses floor(0.9 × 68139 | +0.00 | — | — | — | discard at quick |
