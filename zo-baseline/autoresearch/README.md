@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**473 finalized rounds** through round 00479. 6 kept, 351 discarded, 116 runner errors.
+**474 finalized rounds** through round 00480. 6 kept, 352 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -188,6 +188,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00480](rounds/00480.md) | Codex | Recover disrupted frequency order in an expanding convolutional filter bank. Atkins, Boman and Hendrickson’s paper “A Spectral Algorithm for Seriation and the Consecutive Ones Prob | +0.00 | — | — | — | discard at quick |
 | [00479](rounds/00479.md) | Codex | Test a sparse correction to the residual channel means of the first repair. Nagel et al., “Data-Free Quantization Through Weight Equalization and Bias Correction,” motivates compen | +0.00 | +0.00 | — | — | discard at development |
 | [00478](rounds/00478.md) | Codex | Extend only the incumbent’s spatial readout repair. Hoerl and Kennard’s paper “Ridge Regression: Biased Estimation for Nonorthogonal Problems” motivates regularizing the residual p | +0.00 | — | — | — | discard at quick |
 | [00477](rounds/00477.md) | Codex | Recover a localized change of channel basis between consecutive hidden affine maps. Peter H. Schönemann’s paper “A generalized solution of the orthogonal Procrustes problem” suppli | +0.00 | — | — | — | discard at quick |
