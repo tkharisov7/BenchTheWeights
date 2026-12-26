@@ -95,8 +95,10 @@ round	author	case	task	seeds	min_gain_pp	calls	scored	new_solve
 00488	Neon	transfer	task-01	1	0.000000	49	yes	0
 00488	Neon	transfer	task-02	1	0.000000	49	yes	0
 00488	Neon	transfer	task-03	1	0.000000	42	no	0
+00488	Neon	transfer	task-04	1	0.000000	49	yes	0
 00488	Neon	transfer	task-05	1	0.000000	49	yes	0
 00488	Neon	transfer	task-06	1	0.000000	49	no	0
+00488	Neon	transfer	task-07	1	0.000000	49	yes	0
 00488	Neon	transfer	task-08	1	0.000000	49	yes	0
 00488	Neon	transfer	task-09	1	0.000000	49	no	0
 00488	Neon	transfer	task-10	1	0.000000	45	no	0
@@ -106,6 +108,7 @@ round	author	case	task	seeds	min_gain_pp	calls	scored	new_solve
 00488	Neon	transfer	task-14	1	0.000000	49	yes	0
 00488	Neon	transfer	task-15	1	0.000000	38	no	0
 00488	Neon	transfer	task-16	1	0.000000	49	no	0
+00488	Neon	transfer	task-17	1	0.000000	49	yes	0
 00488	Neon	transfer	task-18	1	0.000000	49	no	0
 00488	Neon	transfer	task-19	1	0.000000	49	yes	0
 00488	Neon	transfer	task-20	1	0.000000	49	yes	0
