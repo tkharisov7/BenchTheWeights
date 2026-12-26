@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**482 finalized rounds** through round 00488. 6 kept, 360 discarded, 116 runner errors.
+**483 finalized rounds** through round 00489. 6 kept, 361 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -66,6 +66,7 @@ Mean-first incumbent [00443](rounds/00443.md). Solve-first signed champion [0047
 | 00457 | [00457](rounds/00457.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.45% | +4.01 | -0.00 |
 | 00465 | [00465](rounds/00465.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.45% | +4.01 | +0.00 |
 | 00476 | [00476](rounds/00476.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.56% | +4.12 | +0.10 |
+| 00489 | [00489](rounds/00489.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.45% | +4.01 | +0.00 |
 
 ## Wave 2 matched R81 reference
 
@@ -191,6 +192,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00489](rounds/00489.md) | Codex | Recover a signed exchange of shared embedding coordinates. Radford et al., “Learning Transferable Visual Models From Natural Language Supervision,” use two normalized linear projec | +0.00 | — | — | 11.45% | discard at full |
 | [00488](rounds/00488.md) | Codex | Owen and Perry’s “Bi-cross-validation of the SVD and the nonnegative matrix factorization” predicts a held-out matrix block using the other three blocks. I adapt that construction | +0.00 | — | — | — | discard at quick |
 | [00487](rounds/00487.md) | Codex | Extend only R415&#x27;s diversity candidate generator with a finite search over opposite hidden-channel responses. Shang et al., “Understanding and Improving Convolutional Neural Networ | +0.00 | — | — | — | discard at quick |
 | [00486](rounds/00486.md) | Codex | Transfer a replicated spatial readout gain through a nonlinear activation. Ramachandran, Zoph and Le&#x27;s “Searching for Activation Functions” introduces Swish, x·sigmoid(βx). This su | +0.00 | — | — | — | discard at quick |
