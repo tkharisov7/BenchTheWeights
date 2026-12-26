@@ -354,6 +354,7 @@ round	author	case	task	seeds	min_gain_pp	calls	scored	new_solve
 00485	Codex	transfer	task-41	1	0.000000	49	yes	0
 00485	Codex	transfer	task-42	1	0.000000	49	no	0
 00485	Neon	target	task-01	1	0.000000	49	no	0
+00485	Neon	transfer	task-07	1	0.000000	49	no	0
 00485	Neon	transfer	task-10	1	0.000000	45	no	0
 00485	Neon	transfer	task-11	1	0.000000	49	no	0
 00485	Neon	transfer	task-12	1	0.000000	49	no	0
@@ -427,6 +428,7 @@ round	author	case	task	seeds	min_gain_pp	calls	scored	new_solve
 00489	Neon	target	task-21	1	0.000000	49	no	0
 00489	Neon	transfer	task-02	1	0.000000	49	no	0
 00490	Codex	target	task-01	1	0.000000	49	no	0
+00490	Codex	transfer	task-07	1	0.000000	49	no	0
 00490	Codex	transfer	task-11	1	0.000000	49	no	0
 00490	Codex	transfer	task-12	1	0.000000	49	no	0
 00490	Codex	transfer	task-16	1	0.000000	49	no	0
@@ -440,6 +442,7 @@ round	author	case	task	seeds	min_gain_pp	calls	scored	new_solve
 00490	Neon	target	task-01	1	0.000000	49	yes	0
 00490	Neon	transfer	task-03	1	0.000000	42	no	0
 00490	Neon	transfer	task-05	1	0.000000	49	yes	0
+00490	Neon	transfer	task-07	1	0.000000	49	yes	0
 00490	Neon	transfer	task-11	1	0.000000	49	yes	0
 00490	Neon	transfer	task-12	1	0.000000	49	yes	0
 00490	Neon	transfer	task-16	1	0.000000	49	yes	0
