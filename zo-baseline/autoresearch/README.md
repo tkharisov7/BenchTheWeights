@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**477 finalized rounds** through round 00483. 6 kept, 355 discarded, 116 runner errors.
+**478 finalized rounds** through round 00484. 6 kept, 356 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -189,6 +189,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00484](rounds/00484.md) | Codex | Extend R415&#x27;s diversity screen with one correction confined to the strong incumbent&#x27;s existing edit support. Salimans and Kingma&#x27;s paper “Weight Normalization: A Simple Reparameter | +0.00 | +0.00 | — | — | discard at development |
 | [00483](rounds/00483.md) | Codex | Recover a signed gain error in one branch of a multiscale decoder. Xie et al., “SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers,” describe projec | +0.00 | +0.00 | — | — | discard at development |
 | [00482](rounds/00482.md) | Codex | Use matching pursuit on measured hidden-channel responses after the first dense repair. Mallat and Zhang’s paper “Matching Pursuits with Time-Frequency Dictionaries” motivates choo | +0.00 | — | — | — | discard at quick |
 | [00481](rounds/00481.md) | Codex | Extend R415&#x27;s diversity candidate generation with one continuation of a successful, budget-limited magnitude repair. David Donoho&#x27;s paper “De-noising by Soft-Thresholding” supplies | +0.00 | — | — | — | discard at quick |
