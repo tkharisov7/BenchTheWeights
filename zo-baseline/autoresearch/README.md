@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**476 finalized rounds** through round 00482. 6 kept, 354 discarded, 116 runner errors.
+**477 finalized rounds** through round 00483. 6 kept, 355 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -18,13 +18,14 @@ These checks compare each candidate with its own parent. The second seed runs on
 | Author | Targets | Transfer checks | Two-seed gains | New two-seed solves |
 | --- | ---: | ---: | ---: | ---: |
 | Codex | 27 | 4 | 1 | 0 |
-| Neon | 26 | 21 | 1 | 0 |
+| Neon | 26 | 22 | 1 | 0 |
 
 [All paired development checks](development.tsv) · Most recent source rounds
 
 | Round | Author | Case | Task | Seeds | Minimum Δ (pp) | Scored edit |
 | --- | --- | --- | --- | ---: | ---: | --- |
 | 00483 | Codex | target | task-14 | 1 | +0.00 | yes |
+| 00482 | Neon | transfer | task-15 | 1 | +0.00 | no |
 | 00482 | Neon | target | task-03 | 1 | +0.00 | no |
 | 00482 | Codex | transfer | task-15 | 1 | +0.00 | yes |
 | 00482 | Codex | target | task-03 | 1 | +0.00 | no |
@@ -35,7 +36,6 @@ These checks compare each candidate with its own parent. The second seed runs on
 | 00479 | Neon | transfer | task-13 | 1 | +0.00 | unknown |
 | 00479 | Neon | target | task-35 | 1 | +0.00 | yes |
 | 00479 | Codex | target | task-35 | 1 | +0.00 | yes |
-| 00478 | Neon | target | task-03 | 1 | +0.00 | no |
 
 ## Signed comparisons
 
@@ -189,6 +189,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00483](rounds/00483.md) | Codex | Recover a signed gain error in one branch of a multiscale decoder. Xie et al., “SegFormer: Simple and Efficient Design for Semantic Segmentation with Transformers,” describe projec | +0.00 | +0.00 | — | — | discard at development |
 | [00482](rounds/00482.md) | Codex | Use matching pursuit on measured hidden-channel responses after the first dense repair. Mallat and Zhang’s paper “Matching Pursuits with Time-Frequency Dictionaries” motivates choo | +0.00 | — | — | — | discard at quick |
 | [00481](rounds/00481.md) | Codex | Extend R415&#x27;s diversity candidate generation with one continuation of a successful, budget-limited magnitude repair. David Donoho&#x27;s paper “De-noising by Soft-Thresholding” supplies | +0.00 | — | — | — | discard at quick |
 | [00480](rounds/00480.md) | Codex | Recover disrupted frequency order in an expanding convolutional filter bank. Atkins, Boman and Hendrickson’s paper “A Spectral Algorithm for Seriation and the Consecutive Ones Prob | +0.00 | — | — | — | discard at quick |
