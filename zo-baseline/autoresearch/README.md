@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**474 finalized rounds** through round 00480. 6 kept, 352 discarded, 116 runner errors.
+**476 finalized rounds** through round 00482. 6 kept, 354 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -183,11 +183,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00473](rounds/00473.md) | +0.00 pp | untested (no proposal scored) |
 | [00476](rounds/00476.md) | +0.00 pp | untested (no proposal scored) |
 | [00479](rounds/00479.md) | +0.00 pp | tested (proposal scored) |
+| [00482](rounds/00482.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00482](rounds/00482.md) | Codex | Use matching pursuit on measured hidden-channel responses after the first dense repair. Mallat and Zhang’s paper “Matching Pursuits with Time-Frequency Dictionaries” motivates choo | +0.00 | — | — | — | discard at quick |
+| [00481](rounds/00481.md) | Codex | Extend R415&#x27;s diversity candidate generation with one continuation of a successful, budget-limited magnitude repair. David Donoho&#x27;s paper “De-noising by Soft-Thresholding” supplies | +0.00 | — | — | — | discard at quick |
 | [00480](rounds/00480.md) | Codex | Recover disrupted frequency order in an expanding convolutional filter bank. Atkins, Boman and Hendrickson’s paper “A Spectral Algorithm for Seriation and the Consecutive Ones Prob | +0.00 | — | — | — | discard at quick |
 | [00479](rounds/00479.md) | Codex | Test a sparse correction to the residual channel means of the first repair. Nagel et al., “Data-Free Quantization Through Weight Equalization and Bias Correction,” motivates compen | +0.00 | +0.00 | — | — | discard at development |
 | [00478](rounds/00478.md) | Codex | Extend only the incumbent’s spatial readout repair. Hoerl and Kennard’s paper “Ridge Regression: Biased Estimation for Nonorthogonal Problems” motivates regularizing the residual p | +0.00 | — | — | — | discard at quick |
