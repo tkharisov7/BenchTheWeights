@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**484 finalized rounds** through round 00490. 6 kept, 362 discarded, 116 runner errors.
+**486 finalized rounds** through round 00492. 6 kept, 364 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -187,11 +187,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00482](rounds/00482.md) | +0.00 pp | untested (no proposal scored) |
 | [00485](rounds/00485.md) | +0.00 pp | tested (proposal scored) |
 | [00488](rounds/00488.md) | +0.00 pp | untested (no proposal scored) |
+| [00491](rounds/00491.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00492](rounds/00492.md) | Codex | LayerNorm-aware sparse gain completion. Ba, Kiros and Hinton’s “Layer Normalization” gives the centering identity used here. A constant added across the coordinates entering LayerN | +0.00 | — | — | — | discard at quick |
+| [00491](rounds/00491.md) | Codex | Add a sparse residual path through the convolution immediately feeding a successful spatial readout repair. Mallat and Zhang’s “Matching Pursuits with Time-Frequency Dictionaries” | +0.00 | — | — | — | discard at quick |
 | [00490](rounds/00490.md) | Codex | Extend exactly one stage, R415&#x27;s diversity candidate generation, with a paired test of the support size of an already screened repair. The observed incumbent uses floor(0.9 × 68139 | +0.00 | — | — | — | discard at quick |
 | [00489](rounds/00489.md) | Codex | Recover a signed exchange of shared embedding coordinates. Radford et al., “Learning Transferable Visual Models From Natural Language Supervision,” use two normalized linear projec | +0.00 | — | — | 11.45% | discard at full |
 | [00488](rounds/00488.md) | Codex | Owen and Perry’s “Bi-cross-validation of the SVD and the nonnegative matrix factorization” predicts a held-out matrix block using the other three blocks. I adapt that construction | +0.00 | — | — | — | discard at quick |
