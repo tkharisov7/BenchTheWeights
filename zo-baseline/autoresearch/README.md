@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**528 finalized rounds** through round 00534. 6 kept, 406 discarded, 116 runner errors.
+**529 finalized rounds** through round 00535. 6 kept, 407 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -69,6 +69,7 @@ Mean-first incumbent [00443](rounds/00443.md). Solve-first signed champion [0047
 | 00489 | [00489](rounds/00489.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.45% | +4.01 | +0.00 |
 | 00502 | [00502](rounds/00502.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.47% | +4.03 | +0.01 |
 | 00513 | [00513](rounds/00513.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.45% | +4.01 | +0.00 |
+| 00535 | [00535](rounds/00535.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.46% | +4.01 | +0.00 |
 
 ## Wave 2 matched R81 reference
 
@@ -207,6 +208,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00535](rounds/00535.md) | Codex | Stich, Müller and Gärtner&#x27;s “Optimization of Convex Functions with Random Pursuit” motivates sampling a direction and approximately optimizing along its line. I adapt that operator | +0.00 | — | +0.00 | 11.46% | discard at full |
 | [00534](rounds/00534.md) | Codex | I adapt Stich, Müller and Gärtner’s Random Pursuit to a sparse dictionary of plausible checkpoint repairs. The research hypothesis is that a few excessive contributions can conceal | — | — | — | — | discard at quick |
 | [00533](rounds/00533.md) | Codex | Ainsworth, Hayase and Srinivasa&#x27;s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matching channel assignments. My hypothesis adapts matching to a single dam | +0.00 | — | — | — | discard at quick |
 | [00532](rounds/00532.md) | Codex | Extend one measured stage, the incumbent&#x27;s Phase 1 paired repair screen. Kozak et al.&#x27;s “Zeroth-Order Optimization with Orthogonal Random Directions” motivates estimating direction | +0.00 | — | — | — | discard at quick |
