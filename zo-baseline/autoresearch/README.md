@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**519 finalized rounds** through round 00525. 6 kept, 397 discarded, 116 runner errors.
+**520 finalized rounds** through round 00526. 6 kept, 398 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -205,6 +205,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00526](rounds/00526.md) | Codex | Projected POEM on the incumbent&#x27;s sparse displacement. I use the two-point search and projection specified in the assignment&#x27;s arXiv 2502.05600 brief. The linked source for the ste | +0.00 | — | — | — | discard at quick |
 | [00525](rounds/00525.md) | Codex | Seeded two-point block repair. Malladi et al.’s “Fine-Tuning Language Models with Just Forward Passes” motivates replaying seeded perturbations with opposite signs and estimating d | — | — | — | — | discard at quick |
 | [00524](rounds/00524.md) | Codex | One-sided channel alignment. Ainsworth, Hayase and Srinivasa’s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matching channels by permutation. I adapt this | +0.00 | — | — | — | discard at quick |
 | [00523](rounds/00523.md) | Codex | Stich, Müller and Gärtner’s “On the Convergence of Random Pursuit” motivates sampling a direction and optimizing along that line. I adapt it to one bounded, noisy line search throu | +0.00 | — | — | — | discard at quick |
