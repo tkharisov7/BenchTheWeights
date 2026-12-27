@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**510 finalized rounds** through round 00516. 6 kept, 388 discarded, 116 runner errors.
+**511 finalized rounds** through round 00517. 6 kept, 389 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -203,6 +203,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00517](rounds/00517.md) | Codex | Extend the incumbent&#x27;s scored spatial convolution repair with Stochastic Three Points. Bergou, Gorbunov and Richtárik&#x27;s “Stochastic Three Points Method for Unconstrained Smooth Min | — | — | — | — | discard at quick |
 | [00516](rounds/00516.md) | Codex | Sparse edit consensus for hidden normalization parameters. Yadav et al.&#x27;s paper “TIES-Merging: Resolving Interference When Merging Models” motivates trimming small displacements, r | — | — | — | — | discard at quick |
 | [00515](rounds/00515.md) | Codex | One-sided channel alignment. Ainsworth, Hayase and Srinivasa&#x27;s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matching hidden coordinates by their activatio | +0.00 | — | — | — | discard at quick |
 | [00514](rounds/00514.md) | Codex | Extend one screened classifier repair with Projected POEM, as specified in the assignment’s arXiv 2502.05600 brief. The primary source for the step rule is Ivgi, Hinder and Carmon’ | +0.00 | -0.10 | — | — | discard at development |
