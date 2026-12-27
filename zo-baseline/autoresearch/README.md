@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**508 finalized rounds** through round 00514. 6 kept, 386 discarded, 116 runner errors.
+**510 finalized rounds** through round 00516. 6 kept, 388 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -197,11 +197,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00506](rounds/00506.md) | +0.00 pp | tested (proposal scored) |
 | [00509](rounds/00509.md) | +0.00 pp | tested (proposal scored) |
 | [00512](rounds/00512.md) | +0.00 pp | tested (proposal scored) |
+| [00515](rounds/00515.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00516](rounds/00516.md) | Codex | Sparse edit consensus for hidden normalization parameters. Yadav et al.&#x27;s paper “TIES-Merging: Resolving Interference When Merging Models” motivates trimming small displacements, r | — | — | — | — | discard at quick |
+| [00515](rounds/00515.md) | Codex | One-sided channel alignment. Ainsworth, Hayase and Srinivasa&#x27;s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matching hidden coordinates by their activatio | +0.00 | — | — | — | discard at quick |
 | [00514](rounds/00514.md) | Codex | Extend one screened classifier repair with Projected POEM, as specified in the assignment’s arXiv 2502.05600 brief. The primary source for the step rule is Ivgi, Hinder and Carmon’ | +0.00 | -0.10 | — | — | discard at development |
 | [00513](rounds/00513.md) | Codex | Test a sparse correction for a persistent token-class prior error. Berthelot et al., “ReMixMatch: Semi-Supervised Learning with Distribution Alignment and Augmentation Anchoring,” | +0.00 | — | — | 11.45% | discard at full |
 | [00512](rounds/00512.md) | Codex | Complete a partially applied affine change, then compress the completed change back into the incumbent&#x27;s edit budget. Sun et al.&#x27;s “A Simple and Effective Pruning Approach for Larg | +0.00 | +0.00 | — | — | discard at development |
