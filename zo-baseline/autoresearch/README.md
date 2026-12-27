@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**506 finalized rounds** through round 00512. 6 kept, 384 discarded, 116 runner errors.
+**507 finalized rounds** through round 00513. 6 kept, 385 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -68,6 +68,7 @@ Mean-first incumbent [00443](rounds/00443.md). Solve-first signed champion [0047
 | 00476 | [00476](rounds/00476.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.56% | +4.12 | +0.10 |
 | 00489 | [00489](rounds/00489.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.45% | +4.01 | +0.00 |
 | 00502 | [00502](rounds/00502.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.47% | +4.03 | +0.01 |
+| 00513 | [00513](rounds/00513.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.45% | +4.01 | +0.00 |
 
 ## Wave 2 matched R81 reference
 
@@ -201,6 +202,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00513](rounds/00513.md) | Codex | Test a sparse correction for a persistent token-class prior error. Berthelot et al., “ReMixMatch: Semi-Supervised Learning with Distribution Alignment and Augmentation Anchoring,” | +0.00 | — | — | 11.45% | discard at full |
 | [00512](rounds/00512.md) | Codex | Complete a partially applied affine change, then compress the completed change back into the incumbent&#x27;s edit budget. Sun et al.&#x27;s “A Simple and Effective Pruning Approach for Larg | +0.00 | +0.00 | — | — | discard at development |
 | [00511](rounds/00511.md) | Codex | Extend the incumbent&#x27;s classifier repair with one alternative readout built from class directions in a regularized within-class covariance metric. Chen, Wiesel, Eldar and Hero&#x27;s pa | +0.00 | — | — | — | discard at quick |
 | [00510](rounds/00510.md) | Codex | Repair a broken correspondence between feed-forward keys and values by exchanging columns of the contraction matrix. Geva et al.&#x27;s paper “Transformer Feed-Forward Layers Are Key-Va | +0.00 | +0.00 | — | — | discard at development |
