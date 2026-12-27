@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**514 finalized rounds** through round 00520. 6 kept, 392 discarded, 116 runner errors.
+**516 finalized rounds** through round 00522. 6 kept, 394 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -204,6 +204,8 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00522](rounds/00522.md) | Codex | Activation-weighted sparse ablation of isolated incoming coefficients. Sun et al.&#x27;s “A Simple and Effective Pruning Approach for Large Language Models” motivates measuring a coeffi | +0.00 | — | — | — | discard at quick |
+| [00521](rounds/00521.md) | Codex | Consumer rescaling after a screened first repair. Xiao et al.&#x27;s “SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models” explains how input-channe | — | — | — | — | discard at quick |
 | [00520](rounds/00520.md) | Codex | Extend the first screened classifier repair with orthogonal zeroth-order search. Kozak et al., “Zeroth-order optimization with orthogonal random directions,” motivate estimating di | +0.00 | — | — | — | discard at quick |
 | [00519](rounds/00519.md) | Codex | Low-rank residual correction at observed affine-to-BatchNorm interfaces. The source is “SVD-LLM: Truncation-aware Singular Value Decomposition for Large Language Model Compression. | +0.00 | — | — | — | discard at quick |
 | [00518](rounds/00518.md) | Codex | Sparse activation repair through a projection bias. Jordan et al.&#x27;s “REPAIR: REnormalizing Permuted Activations for Interpolation Repair” motivates restoring activation moments whe | +0.00 | — | — | — | discard at quick |
