@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**522 finalized rounds** through round 00528. 6 kept, 400 discarded, 116 runner errors.
+**523 finalized rounds** through round 00529. 6 kept, 401 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -205,6 +205,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00529](rounds/00529.md) | Codex | Extend one stage, the incumbent&#x27;s Phase 1 paired repair screen, with Stochastic Three Points. Bergou, Gorbunov and Richtárik&#x27;s “Stochastic Three Points Method for Unconstrained Smo | +0.00 | — | — | — | discard at quick |
 | [00528](rounds/00528.md) | Codex | Use stochastic three points with a basis derived from the received network&#x27;s observable responses. Bergou, Gorbunov and Richtárik motivate comparing a center and two opposite pertu | — | — | — | — | discard at quick |
 | [00527](rounds/00527.md) | Codex | Sparse activation repair through a measured convolutional consumer. Jordan et al.&#x27;s “REPAIR: REnormalizing Permuted Activations for Interpolation Repair” motivates restoring activa | — | — | — | — | discard at quick |
 | [00526](rounds/00526.md) | Codex | Projected POEM on the incumbent&#x27;s sparse displacement. I use the two-point search and projection specified in the assignment&#x27;s arXiv 2502.05600 brief. The linked source for the ste | +0.00 | — | — | — | discard at quick |
