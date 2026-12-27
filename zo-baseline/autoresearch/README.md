@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**517 finalized rounds** through round 00523. 6 kept, 395 discarded, 116 runner errors.
+**519 finalized rounds** through round 00525. 6 kept, 397 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -199,11 +199,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00512](rounds/00512.md) | +0.00 pp | tested (proposal scored) |
 | [00515](rounds/00515.md) | +0.00 pp | tested (proposal scored) |
 | [00518](rounds/00518.md) | +0.00 pp | tested (proposal scored) |
+| [00524](rounds/00524.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00525](rounds/00525.md) | Codex | Seeded two-point block repair. Malladi et al.’s “Fine-Tuning Language Models with Just Forward Passes” motivates replaying seeded perturbations with opposite signs and estimating d | — | — | — | — | discard at quick |
+| [00524](rounds/00524.md) | Codex | One-sided channel alignment. Ainsworth, Hayase and Srinivasa’s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matching channels by permutation. I adapt this | +0.00 | — | — | — | discard at quick |
 | [00523](rounds/00523.md) | Codex | Stich, Müller and Gärtner’s “On the Convergence of Random Pursuit” motivates sampling a direction and optimizing along that line. I adapt it to one bounded, noisy line search throu | +0.00 | — | — | — | discard at quick |
 | [00522](rounds/00522.md) | Codex | Activation-weighted sparse ablation of isolated incoming coefficients. Sun et al.&#x27;s “A Simple and Effective Pruning Approach for Large Language Models” motivates measuring a coeffi | +0.00 | — | — | — | discard at quick |
 | [00521](rounds/00521.md) | Codex | Consumer rescaling after a screened first repair. Xiao et al.&#x27;s “SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models” explains how input-channe | — | — | — | — | discard at quick |
