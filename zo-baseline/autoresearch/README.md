@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**529 finalized rounds** through round 00535. 6 kept, 407 discarded, 116 runner errors.
+**531 finalized rounds** through round 00537. 6 kept, 409 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -203,11 +203,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00524](rounds/00524.md) | +0.00 pp | tested (proposal scored) |
 | [00530](rounds/00530.md) | +0.00 pp | unknown |
 | [00533](rounds/00533.md) | +0.00 pp | tested (proposal scored) |
+| [00536](rounds/00536.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00537](rounds/00537.md) | Codex | Malladi et al.&#x27;s MeZO motivates seeded two-sided forward differences. My hypothesis is that useful repair directions occupy a small space of departures from checkpoint-internal reg | -2.32 | — | — | — | discard at quick |
+| [00536](rounds/00536.md) | Codex | Sparse activation repair at a verified residual addition. Jordan et al.&#x27;s “REPAIR: REnormalizing Permuted Activations for Interpolation Repair” motivates restoring activation momen | +0.00 | — | — | — | discard at quick |
 | [00535](rounds/00535.md) | Codex | Stich, Müller and Gärtner&#x27;s “Optimization of Convex Functions with Random Pursuit” motivates sampling a direction and approximately optimizing along its line. I adapt that operator | +0.00 | — | +0.00 | 11.46% | discard at full |
 | [00534](rounds/00534.md) | Codex | I adapt Stich, Müller and Gärtner’s Random Pursuit to a sparse dictionary of plausible checkpoint repairs. The research hypothesis is that a few excessive contributions can conceal | — | — | — | — | discard at quick |
 | [00533](rounds/00533.md) | Codex | Ainsworth, Hayase and Srinivasa&#x27;s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matching channel assignments. My hypothesis adapts matching to a single dam | +0.00 | — | — | — | discard at quick |
