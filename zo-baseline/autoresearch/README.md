@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**541 finalized rounds** through round 00547. 6 kept, 418 discarded, 117 runner errors.
+**543 finalized rounds** through round 00549. 6 kept, 420 discarded, 117 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -207,11 +207,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00539](rounds/00539.md) | +0.00 pp | untested (no proposal scored) |
 | [00542](rounds/00542.md) | +0.00 pp | tested (proposal scored) |
 | [00545](rounds/00545.md) | +0.00 pp | untested (no proposal scored) |
+| [00548](rounds/00548.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00549](rounds/00549.md) | Codex | Xiao et al.&#x27;s SmoothQuant motivates measuring activation magnitude jointly with consumer weights. My hypothesis is that a persistent outlier in their product can identify a damaged | — | — | — | — | discard at quick |
+| [00548](rounds/00548.md) | Codex | Consumer rescaling after a positive first repair. Xiao et al.’s “SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models” motivates measuring activ | +0.00 | — | — | — | discard at quick |
 | [00547](rounds/00547.md) | Codex | Stich, Müller and Gärtner’s “Optimization of Convex Functions with Random Pursuit” motivates sampling a direction and approximately optimizing along that line. I adapt it to one pa | +0.00 | — | — | — | discard at quick |
 | [00546](rounds/00546.md) | Codex | Stich, Müller and Gärtner&#x27;s Optimization by Random Pursuit motivates searching along sampled directions with a bounded line search. My hypothesis is that a damaged affine interface | — | — | — | — | discard at quick |
 | [00545](rounds/00545.md) | Codex | Jordan et al.’s “REPAIR: REnormalizing Permuted Activations for Interpolation Repair” motivates correcting channel moments with affine transformations. My hypothesis is that a fitt | +0.00 | — | — | — | discard at quick |
