@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**531 finalized rounds** through round 00537. 6 kept, 409 discarded, 116 runner errors.
+**532 finalized rounds** through round 00538. 6 kept, 410 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -209,6 +209,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00538](rounds/00538.md) | Codex | Projected POEM on a single screened token repair. Ivgi, Hinder and Carmon’s “DoG is SGD’s Best Friend: A Parameter-Free Dynamic Step Size Schedule” supplies the distance-over-gradi | +0.00 | — | — | — | discard at quick |
 | [00537](rounds/00537.md) | Codex | Malladi et al.&#x27;s MeZO motivates seeded two-sided forward differences. My hypothesis is that useful repair directions occupy a small space of departures from checkpoint-internal reg | -2.32 | — | — | — | discard at quick |
 | [00536](rounds/00536.md) | Codex | Sparse activation repair at a verified residual addition. Jordan et al.&#x27;s “REPAIR: REnormalizing Permuted Activations for Interpolation Repair” motivates restoring activation momen | +0.00 | — | — | — | discard at quick |
 | [00535](rounds/00535.md) | Codex | Stich, Müller and Gärtner&#x27;s “Optimization of Convex Functions with Random Pursuit” motivates sampling a direction and approximately optimizing along its line. I adapt that operator | +0.00 | — | +0.00 | 11.46% | discard at full |
