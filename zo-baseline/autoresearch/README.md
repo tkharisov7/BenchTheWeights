@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**526 finalized rounds** through round 00532. 6 kept, 404 discarded, 116 runner errors.
+**528 finalized rounds** through round 00534. 6 kept, 406 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -201,11 +201,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00518](rounds/00518.md) | +0.00 pp | tested (proposal scored) |
 | [00524](rounds/00524.md) | +0.00 pp | tested (proposal scored) |
 | [00530](rounds/00530.md) | +0.00 pp | unknown |
+| [00533](rounds/00533.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00534](rounds/00534.md) | Codex | I adapt Stich, Müller and Gärtner’s Random Pursuit to a sparse dictionary of plausible checkpoint repairs. The research hypothesis is that a few excessive contributions can conceal | — | — | — | — | discard at quick |
+| [00533](rounds/00533.md) | Codex | Ainsworth, Hayase and Srinivasa&#x27;s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matching channel assignments. My hypothesis adapts matching to a single dam | +0.00 | — | — | — | discard at quick |
 | [00532](rounds/00532.md) | Codex | Extend one measured stage, the incumbent&#x27;s Phase 1 paired repair screen. Kozak et al.&#x27;s “Zeroth-Order Optimization with Orthogonal Random Directions” motivates estimating direction | +0.00 | — | — | — | discard at quick |
 | [00531](rounds/00531.md) | Codex | I adapt the cited orthogonal directional search to a basis estimated from the received checkpoint. My hypothesis is that a damaged projection can retain useful class information wh | — | — | — | — | discard at quick |
 | [00530](rounds/00530.md) | Codex | Xiao et al.&#x27;s “SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models” motivates measuring input-channel activity jointly with consumer weight mag | +0.36 | -0.03 | — | — | discard at development |
