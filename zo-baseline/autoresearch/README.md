@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**537 finalized rounds** through round 00543. 6 kept, 414 discarded, 117 runner errors.
+**538 finalized rounds** through round 00544. 6 kept, 415 discarded, 117 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -211,6 +211,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00544](rounds/00544.md) | Codex | Kozak et al.’s “Zeroth order optimization with orthogonal random directions” motivates estimating directional changes along an orthogonal frame. I adapt that idea to a sparse class | +0.00 | — | — | — | discard at quick |
 | [00543](rounds/00543.md) | Codex | Ainsworth, Hayase and Srinivasa’s Git Re-Basin uses channel assignments to align networks while preserving their functions. My hypothesis is that an expansion and contraction in on | — | — | — | — | discard at quick |
 | [00542](rounds/00542.md) | Codex | One-sided channel alignment after a screened classification repair. Ainsworth, Hayase and Srinivasa’s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matchin | +0.00 | — | — | — | discard at quick |
 | [00541](rounds/00541.md) | Codex | Bergou, Gorbunov and Richtárik’s “Stochastic Three Points Method for Unconstrained Smooth Minimization” motivates comparing the current point with two opposite random perturbations | +0.00 | — | — | — | discard at quick |
