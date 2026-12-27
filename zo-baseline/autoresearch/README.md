@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**524 finalized rounds** through round 00530. 6 kept, 402 discarded, 116 runner errors.
+**525 finalized rounds** through round 00531. 6 kept, 403 discarded, 116 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -206,6 +206,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00531](rounds/00531.md) | Codex | I adapt the cited orthogonal directional search to a basis estimated from the received checkpoint. My hypothesis is that a damaged projection can retain useful class information wh | — | — | — | — | discard at quick |
 | [00530](rounds/00530.md) | Codex | Xiao et al.&#x27;s “SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models” motivates measuring input-channel activity jointly with consumer weight mag | +0.36 | -0.03 | — | — | discard at development |
 | [00529](rounds/00529.md) | Codex | Extend one stage, the incumbent&#x27;s Phase 1 paired repair screen, with Stochastic Three Points. Bergou, Gorbunov and Richtárik&#x27;s “Stochastic Three Points Method for Unconstrained Smo | +0.00 | — | — | — | discard at quick |
 | [00528](rounds/00528.md) | Codex | Use stochastic three points with a basis derived from the received network&#x27;s observable responses. Bergou, Gorbunov and Richtárik motivate comparing a center and two opposite pertu | — | — | — | — | discard at quick |
