@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**538 finalized rounds** through round 00544. 6 kept, 415 discarded, 117 runner errors.
+**540 finalized rounds** through round 00546. 6 kept, 417 discarded, 117 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -206,11 +206,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00536](rounds/00536.md) | +0.00 pp | tested (proposal scored) |
 | [00539](rounds/00539.md) | +0.00 pp | untested (no proposal scored) |
 | [00542](rounds/00542.md) | +0.00 pp | tested (proposal scored) |
+| [00545](rounds/00545.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00546](rounds/00546.md) | Codex | Stich, Müller and Gärtner&#x27;s Optimization by Random Pursuit motivates searching along sampled directions with a bounded line search. My hypothesis is that a damaged affine interface | — | — | — | — | discard at quick |
+| [00545](rounds/00545.md) | Codex | Jordan et al.’s “REPAIR: REnormalizing Permuted Activations for Interpolation Repair” motivates correcting channel moments with affine transformations. My hypothesis is that a fitt | +0.00 | — | — | — | discard at quick |
 | [00544](rounds/00544.md) | Codex | Kozak et al.’s “Zeroth order optimization with orthogonal random directions” motivates estimating directional changes along an orthogonal frame. I adapt that idea to a sparse class | +0.00 | — | — | — | discard at quick |
 | [00543](rounds/00543.md) | Codex | Ainsworth, Hayase and Srinivasa’s Git Re-Basin uses channel assignments to align networks while preserving their functions. My hypothesis is that an expansion and contraction in on | — | — | — | — | discard at quick |
 | [00542](rounds/00542.md) | Codex | One-sided channel alignment after a screened classification repair. Ainsworth, Hayase and Srinivasa’s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matchin | +0.00 | — | — | — | discard at quick |
