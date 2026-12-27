@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**540 finalized rounds** through round 00546. 6 kept, 417 discarded, 117 runner errors.
+**541 finalized rounds** through round 00547. 6 kept, 418 discarded, 117 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -212,6 +212,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00547](rounds/00547.md) | Codex | Stich, Müller and Gärtner’s “Optimization of Convex Functions with Random Pursuit” motivates sampling a direction and approximately optimizing along that line. I adapt it to one pa | +0.00 | — | — | — | discard at quick |
 | [00546](rounds/00546.md) | Codex | Stich, Müller and Gärtner&#x27;s Optimization by Random Pursuit motivates searching along sampled directions with a bounded line search. My hypothesis is that a damaged affine interface | — | — | — | — | discard at quick |
 | [00545](rounds/00545.md) | Codex | Jordan et al.’s “REPAIR: REnormalizing Permuted Activations for Interpolation Repair” motivates correcting channel moments with affine transformations. My hypothesis is that a fitt | +0.00 | — | — | — | discard at quick |
 | [00544](rounds/00544.md) | Codex | Kozak et al.’s “Zeroth order optimization with orthogonal random directions” motivates estimating directional changes along an orthogonal frame. I adapt that idea to a sparse class | +0.00 | — | — | — | discard at quick |
