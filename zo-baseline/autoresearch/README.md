@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**549 finalized rounds** through round 00555. 6 kept, 426 discarded, 117 runner errors.
+**550 finalized rounds** through round 00556. 6 kept, 427 discarded, 117 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -215,6 +215,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00556](rounds/00556.md) | Codex | Kozak et al., “Zeroth Order Optimization with Orthogonal Random Directions,” motivates estimating a multidimensional improvement direction from mutually orthogonal forward perturba | +0.00 | — | — | — | discard at quick |
 | [00555](rounds/00555.md) | Codex | Sun et al.&#x27;s Wanda measures weight importance using absolute weight times input activation norm. My repair hypothesis is that exceptionally large contributions, reproducible on two | — | — | — | — | discard at quick |
 | [00554](rounds/00554.md) | Codex | Jordan et al.&#x27;s “REPAIR: REnormalizing Permuted Activations for Interpolation Repair” motivates restoring channel moments to correct a damaged activation distribution. I hypothesiz | +0.00 | — | — | — | discard at quick |
 | [00553](rounds/00553.md) | Codex | Bergou, Gorbunov and Richtárik’s “Stochastic Three Points Method for Unconstrained Smooth Minimization” motivates comparing an incumbent with two opposite perturbations and retaini | +0.00 | — | — | — | discard at quick |
