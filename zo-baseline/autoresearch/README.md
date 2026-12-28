@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**554 finalized rounds** through round 00560. 6 kept, 431 discarded, 117 runner errors.
+**555 finalized rounds** through round 00561. 6 kept, 432 discarded, 117 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -70,6 +70,7 @@ Mean-first incumbent [00443](rounds/00443.md). Solve-first signed champion [0047
 | 00502 | [00502](rounds/00502.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.47% | +4.03 | +0.01 |
 | 00513 | [00513](rounds/00513.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.45% | +4.01 | +0.00 |
 | 00535 | [00535](rounds/00535.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.46% | +4.01 | +0.00 |
+| 00561 | [00561](rounds/00561.md) | 00443 | 00443 | 0/42 | 0/42 | 0/84 | 0/42 | 0.73% | -6.71 | -10.72 |
 
 ## Wave 2 matched R81 reference
 
@@ -217,6 +218,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00561](rounds/00561.md) | Codex | Bergou, Gorbunov and Richtárik&#x27;s stochastic three-point method motivates comparing a current point with two alternatives. I adapt that comparison to exchanges of sparse repair coor | -2.43 | — | — | 0.73% | discard at full |
 | [00560](rounds/00560.md) | Codex | Ainsworth, Hayase and Srinivasa’s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matching hidden units using their activation and weight correspondences. I | +0.00 | — | — | — | discard at quick |
 | [00559](rounds/00559.md) | Codex | Stich, Müller and Gärtner’s “Optimization of Convex Functions with Random Pursuit” motivates choosing a random one-dimensional subspace and performing an approximate line search. I | +0.00 | — | — | — | discard at quick |
 | [00558](rounds/00558.md) | Codex | Adapt Random Pursuit to a dictionary of sparse, checkpoint-relative corrections. Each direction has a natural unit derived from the received weights or fit activations. The diction | — | — | — | — | discard at quick |
