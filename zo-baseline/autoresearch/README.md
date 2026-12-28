@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**547 finalized rounds** through round 00553. 6 kept, 424 discarded, 117 runner errors.
+**549 finalized rounds** through round 00555. 6 kept, 426 discarded, 117 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -209,11 +209,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00545](rounds/00545.md) | +0.00 pp | untested (no proposal scored) |
 | [00548](rounds/00548.md) | +0.00 pp | tested (proposal scored) |
 | [00551](rounds/00551.md) | +0.00 pp | tested (proposal scored) |
+| [00554](rounds/00554.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00555](rounds/00555.md) | Codex | Sun et al.&#x27;s Wanda measures weight importance using absolute weight times input activation norm. My repair hypothesis is that exceptionally large contributions, reproducible on two | — | — | — | — | discard at quick |
+| [00554](rounds/00554.md) | Codex | Jordan et al.&#x27;s “REPAIR: REnormalizing Permuted Activations for Interpolation Repair” motivates restoring channel moments to correct a damaged activation distribution. I hypothesiz | +0.00 | — | — | — | discard at quick |
 | [00553](rounds/00553.md) | Codex | Bergou, Gorbunov and Richtárik’s “Stochastic Three Points Method for Unconstrained Smooth Minimization” motivates comparing an incumbent with two opposite perturbations and retaini | +0.00 | — | — | — | discard at quick |
 | [00552](rounds/00552.md) | Codex | I adapt stochastic three points search to a basis inferred from the received checkpoint. The repair hypothesis is that a coherent additive fault can create an unusually strong sing | — | — | — | — | discard at quick |
 | [00551](rounds/00551.md) | Codex | Ainsworth, Hayase and Srinivasa’s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matching hidden units by their incoming and outgoing weights and activation | +0.00 | -0.03 | — | — | discard at development |
