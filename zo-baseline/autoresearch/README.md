@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**553 finalized rounds** through round 00559. 6 kept, 430 discarded, 117 runner errors.
+**554 finalized rounds** through round 00560. 6 kept, 431 discarded, 117 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -211,11 +211,13 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00551](rounds/00551.md) | +0.00 pp | tested (proposal scored) |
 | [00554](rounds/00554.md) | +0.00 pp | untested (no proposal scored) |
 | [00557](rounds/00557.md) | +0.00 pp | tested (proposal scored) |
+| [00560](rounds/00560.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00560](rounds/00560.md) | Codex | Ainsworth, Hayase and Srinivasa’s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matching hidden units using their activation and weight correspondences. I | +0.00 | — | — | — | discard at quick |
 | [00559](rounds/00559.md) | Codex | Stich, Müller and Gärtner’s “Optimization of Convex Functions with Random Pursuit” motivates choosing a random one-dimensional subspace and performing an approximate line search. I | +0.00 | — | — | — | discard at quick |
 | [00558](rounds/00558.md) | Codex | Adapt Random Pursuit to a dictionary of sparse, checkpoint-relative corrections. Each direction has a natural unit derived from the received weights or fit activations. The diction | — | — | — | — | discard at quick |
 | [00557](rounds/00557.md) | Codex | Xiao et al., “SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models,” use input-channel activity and consumer weight magnitude to redistribute sc | +0.00 | — | — | — | discard at quick |
