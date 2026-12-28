@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**550 finalized rounds** through round 00556. 6 kept, 427 discarded, 117 runner errors.
+**552 finalized rounds** through round 00558. 6 kept, 429 discarded, 117 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -210,11 +210,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00548](rounds/00548.md) | +0.00 pp | tested (proposal scored) |
 | [00551](rounds/00551.md) | +0.00 pp | tested (proposal scored) |
 | [00554](rounds/00554.md) | +0.00 pp | untested (no proposal scored) |
+| [00557](rounds/00557.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00558](rounds/00558.md) | Codex | Adapt Random Pursuit to a dictionary of sparse, checkpoint-relative corrections. Each direction has a natural unit derived from the received weights or fit activations. The diction | — | — | — | — | discard at quick |
+| [00557](rounds/00557.md) | Codex | Xiao et al., “SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models,” use input-channel activity and consumer weight magnitude to redistribute sc | +0.00 | — | — | — | discard at quick |
 | [00556](rounds/00556.md) | Codex | Kozak et al., “Zeroth Order Optimization with Orthogonal Random Directions,” motivates estimating a multidimensional improvement direction from mutually orthogonal forward perturba | +0.00 | — | — | — | discard at quick |
 | [00555](rounds/00555.md) | Codex | Sun et al.&#x27;s Wanda measures weight importance using absolute weight times input activation norm. My repair hypothesis is that exceptionally large contributions, reproducible on two | — | — | — | — | discard at quick |
 | [00554](rounds/00554.md) | Codex | Jordan et al.&#x27;s “REPAIR: REnormalizing Permuted Activations for Interpolation Repair” motivates restoring channel moments to correct a damaged activation distribution. I hypothesiz | +0.00 | — | — | — | discard at quick |
