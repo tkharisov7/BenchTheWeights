@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**543 finalized rounds** through round 00549. 6 kept, 420 discarded, 117 runner errors.
+**544 finalized rounds** through round 00550. 6 kept, 421 discarded, 117 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -213,6 +213,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00550](rounds/00550.md) | Codex | Extend the measured phase-one incumbent with Projected POEM. I used Ivgi, Hinder and Carmon’s “DoG is SGD’s Best Friend: A Parameter-Free Dynamic Step Size Schedule” for the distan | +0.00 | — | — | — | discard at quick |
 | [00549](rounds/00549.md) | Codex | Xiao et al.&#x27;s SmoothQuant motivates measuring activation magnitude jointly with consumer weights. My hypothesis is that a persistent outlier in their product can identify a damaged | — | — | — | — | discard at quick |
 | [00548](rounds/00548.md) | Codex | Consumer rescaling after a positive first repair. Xiao et al.’s “SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models” motivates measuring activ | +0.00 | — | — | — | discard at quick |
 | [00547](rounds/00547.md) | Codex | Stich, Müller and Gärtner’s “Optimization of Convex Functions with Random Pursuit” motivates sampling a direction and approximately optimizing along that line. I adapt it to one pa | +0.00 | — | — | — | discard at quick |
