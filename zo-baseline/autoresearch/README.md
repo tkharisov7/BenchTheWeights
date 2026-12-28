@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**555 finalized rounds** through round 00561. 6 kept, 432 discarded, 117 runner errors.
+**556 finalized rounds** through round 00562. 6 kept, 433 discarded, 117 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -218,6 +218,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00562](rounds/00562.md) | Codex | Projected POEM on two orthogonal components of a measured sparse repair. The assigned arXiv 2502.05600 brief supplies the two-sided search and projection. Ivgi, Hinder and Carmon&#x27;s | +0.00 | — | — | — | discard at quick |
 | [00561](rounds/00561.md) | Codex | Bergou, Gorbunov and Richtárik&#x27;s stochastic three-point method motivates comparing a current point with two alternatives. I adapt that comparison to exchanges of sparse repair coor | -2.43 | — | — | 0.73% | discard at full |
 | [00560](rounds/00560.md) | Codex | Ainsworth, Hayase and Srinivasa’s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matching hidden units using their activation and weight correspondences. I | +0.00 | — | — | — | discard at quick |
 | [00559](rounds/00559.md) | Codex | Stich, Müller and Gärtner’s “Optimization of Convex Functions with Random Pursuit” motivates choosing a random one-dimensional subspace and performing an approximate line search. I | +0.00 | — | — | — | discard at quick |
