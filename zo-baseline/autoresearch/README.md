@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**545 finalized rounds** through round 00551. 6 kept, 422 discarded, 117 runner errors.
+**546 finalized rounds** through round 00552. 6 kept, 423 discarded, 117 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -214,6 +214,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00552](rounds/00552.md) | Codex | I adapt stochastic three points search to a basis inferred from the received checkpoint. The repair hypothesis is that a coherent additive fault can create an unusually strong sing | — | — | — | — | discard at quick |
 | [00551](rounds/00551.md) | Codex | Ainsworth, Hayase and Srinivasa’s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matching hidden units by their incoming and outgoing weights and activation | +0.00 | -0.03 | — | — | discard at development |
 | [00550](rounds/00550.md) | Codex | Extend the measured phase-one incumbent with Projected POEM. I used Ivgi, Hinder and Carmon’s “DoG is SGD’s Best Friend: A Parameter-Free Dynamic Step Size Schedule” for the distan | +0.00 | — | — | — | discard at quick |
 | [00549](rounds/00549.md) | Codex | Xiao et al.&#x27;s SmoothQuant motivates measuring activation magnitude jointly with consumer weights. My hypothesis is that a persistent outlier in their product can identify a damaged | — | — | — | — | discard at quick |
