@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**559 finalized rounds** through round 00565. 6 kept, 436 discarded, 117 runner errors.
+**561 finalized rounds** through round 00567. 6 kept, 438 discarded, 117 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -214,11 +214,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00557](rounds/00557.md) | +0.00 pp | tested (proposal scored) |
 | [00560](rounds/00560.md) | +0.00 pp | untested (no proposal scored) |
 | [00563](rounds/00563.md) | +0.00 pp | tested (proposal scored) |
+| [00566](rounds/00566.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00567](rounds/00567.md) | Codex | I adapt the cited orthogonal zeroth-order search method to a metric measured inside the received model. My hypothesis is that a damaged dense readout can preserve much of its mean | — | — | — | — | discard at quick |
+| [00566](rounds/00566.md) | Codex | Consumer rescaling after a measured first repair. Xiao et al.’s “SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models” motivates balancing input | +0.00 | — | — | — | discard at quick |
 | [00565](rounds/00565.md) | Codex | Extend the first classifier repair with stochastic three points. Bergou, Gorbunov and Richtárik’s “Stochastic Three Points Method for Unconstrained Smooth Minimization” motivates c | +0.00 | — | — | — | discard at quick |
 | [00564](rounds/00564.md) | Codex | Bergou, Gorbunov and Richtárik&#x27;s stochastic three-point method motivates comparing a center with two opposing proposals. I use that rule on a dictionary of sparse, physically inter | — | — | — | — | discard at quick |
 | [00563](rounds/00563.md) | Codex | Jordan et al., “REPAIR: REnormalizing Permuted Activations for Interpolation Repair,” motivates restoring activation moments through affine parameters. My hypothesis is that a succ | +0.00 | — | — | — | discard at quick |
