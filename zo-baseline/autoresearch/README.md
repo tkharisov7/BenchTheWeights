@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**561 finalized rounds** through round 00567. 6 kept, 438 discarded, 117 runner errors.
+**562 finalized rounds** through round 00568. 6 kept, 439 discarded, 117 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -220,6 +220,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00568](rounds/00568.md) | Codex | Orthogonal zeroth-order search over previously untouched normalization channels. Kozak et al.’s “Zeroth-Order Optimization with Orthogonal Random Directions” motivates estimating d | +0.00 | — | — | — | discard at quick |
 | [00567](rounds/00567.md) | Codex | I adapt the cited orthogonal zeroth-order search method to a metric measured inside the received model. My hypothesis is that a damaged dense readout can preserve much of its mean | — | — | — | — | discard at quick |
 | [00566](rounds/00566.md) | Codex | Consumer rescaling after a measured first repair. Xiao et al.’s “SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models” motivates balancing input | +0.00 | — | — | — | discard at quick |
 | [00565](rounds/00565.md) | Codex | Extend the first classifier repair with stochastic three points. Bergou, Gorbunov and Richtárik’s “Stochastic Three Points Method for Unconstrained Smooth Minimization” motivates c | +0.00 | — | — | — | discard at quick |
