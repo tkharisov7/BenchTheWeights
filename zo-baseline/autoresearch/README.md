@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**562 finalized rounds** through round 00568. 6 kept, 439 discarded, 117 runner errors.
+**564 finalized rounds** through round 00570. 6 kept, 441 discarded, 117 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -18,24 +18,24 @@ These checks compare each candidate with its own parent. The second seed runs on
 | Author | Targets | Transfer checks | Two-seed gains | New two-seed solves |
 | --- | ---: | ---: | ---: | ---: |
 | Codex | 54 | 169 | 2 | 0 |
-| Neon | 43 | 345 | 2 | 0 |
+| Neon | 50 | 345 | 2 | 0 |
 
 [All paired development checks](development.tsv) · Most recent source rounds
 
 | Round | Author | Case | Task | Seeds | Minimum Δ (pp) | Scored edit |
 | --- | --- | --- | --- | ---: | ---: | --- |
+| 00550 | Neon | target | task-05 | 1 | +0.00 | yes |
+| 00548 | Neon | target | task-35 | 1 | +0.00 | yes |
+| 00547 | Neon | target | task-16 | 1 | +0.00 | yes |
+| 00545 | Neon | target | task-03 | 1 | +0.00 | no |
+| 00542 | Neon | target | task-05 | 1 | +0.00 | yes |
+| 00539 | Neon | target | task-16 | 1 | +0.00 | no |
+| 00536 | Neon | target | task-01 | 1 | +0.00 | yes |
 | 00510 | Codex | target | task-02 | 1 | +0.00 | yes |
 | 00509 | Codex | target | task-01 | 1 | +0.00 | yes |
 | 00508 | Codex | target | task-03 | 1 | +0.00 | no |
 | 00507 | Codex | target | task-15 | 1 | +0.00 | no |
 | 00506 | Codex | transfer | task-42 | 1 | +0.00 | no |
-| 00506 | Codex | transfer | task-38 | 1 | +0.00 | no |
-| 00506 | Codex | transfer | task-35 | 1 | +0.00 | no |
-| 00506 | Codex | transfer | task-30 | 1 | +0.00 | no |
-| 00506 | Codex | transfer | task-28 | 1 | +0.00 | no |
-| 00506 | Codex | transfer | task-23 | 1 | +0.00 | no |
-| 00506 | Codex | transfer | task-18 | 1 | +0.00 | no |
-| 00506 | Codex | transfer | task-16 | 1 | +0.00 | no |
 
 ## Signed comparisons
 
@@ -215,11 +215,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00560](rounds/00560.md) | +0.00 pp | untested (no proposal scored) |
 | [00563](rounds/00563.md) | +0.00 pp | tested (proposal scored) |
 | [00566](rounds/00566.md) | +0.00 pp | tested (proposal scored) |
+| [00569](rounds/00569.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00570](rounds/00570.md) | Codex | Use Random Pursuit with directions constructed from the received checkpoint. Stich, Müller and Gärtner motivate searching along randomly chosen lines. My hypothesis is that measuri | — | — | — | — | discard at quick |
+| [00569](rounds/00569.md) | Codex | Ainsworth, Hayase and Srinivasa’s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matching hidden units through their incoming and outgoing directions. I ada | +0.00 | — | — | — | discard at quick |
 | [00568](rounds/00568.md) | Codex | Orthogonal zeroth-order search over previously untouched normalization channels. Kozak et al.’s “Zeroth-Order Optimization with Orthogonal Random Directions” motivates estimating d | +0.00 | — | — | — | discard at quick |
 | [00567](rounds/00567.md) | Codex | I adapt the cited orthogonal zeroth-order search method to a metric measured inside the received model. My hypothesis is that a damaged dense readout can preserve much of its mean | — | — | — | — | discard at quick |
 | [00566](rounds/00566.md) | Codex | Consumer rescaling after a measured first repair. Xiao et al.’s “SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models” motivates balancing input | +0.00 | — | — | — | discard at quick |
