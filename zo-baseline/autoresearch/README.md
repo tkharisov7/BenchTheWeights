@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**571 finalized rounds** through round 00577. 6 kept, 447 discarded, 118 runner errors.
+**573 finalized rounds** through round 00579. 6 kept, 449 discarded, 118 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -18,14 +18,16 @@ These checks compare each candidate with its own parent. The second seed runs on
 | Author | Targets | Transfer checks | Two-seed gains | New two-seed solves |
 | --- | ---: | ---: | ---: | ---: |
 | Codex | 54 | 169 | 2 | 0 |
-| Neon | 81 | 434 | 3 | 0 |
+| Neon | 81 | 441 | 3 | 0 |
 
 [All paired development checks](development.tsv) · Most recent source rounds
 
 | Round | Author | Case | Task | Seeds | Minimum Δ (pp) | Scored edit |
 | --- | --- | --- | --- | ---: | ---: | --- |
+| 00550 | Neon | transfer | task-01 | 1 | +0.00 | yes |
 | 00550 | Neon | target | task-05 | 1 | +0.00 | yes |
 | 00548 | Neon | transfer | task-13 | 1 | +0.00 | unknown |
+| 00548 | Neon | transfer | task-01 | 1 | +0.00 | yes |
 | 00548 | Neon | target | task-35 | 1 | +0.00 | yes |
 | 00547 | Neon | transfer | task-41 | 1 | +0.00 | no |
 | 00547 | Neon | transfer | task-01 | 1 | +0.00 | yes |
@@ -34,8 +36,6 @@ These checks compare each candidate with its own parent. The second seed runs on
 | 00545 | Neon | target | task-03 | 1 | +0.00 | no |
 | 00544 | Neon | transfer | task-16 | 1 | +0.00 | yes |
 | 00544 | Neon | transfer | task-01 | 1 | +0.00 | yes |
-| 00544 | Neon | target | task-41 | 1 | +0.00 | yes |
-| 00542 | Neon | transfer | task-09 | 1 | +0.00 | no |
 
 ## Signed comparisons
 
@@ -217,11 +217,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00566](rounds/00566.md) | +0.00 pp | tested (proposal scored) |
 | [00569](rounds/00569.md) | +0.00 pp | tested (proposal scored) |
 | [00572](rounds/00572.md) | +0.00 pp | tested (proposal scored) |
+| [00578](rounds/00578.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00579](rounds/00579.md) | Codex | I adapt orthogonal random-direction zeroth-order optimization to a small set of repair directions inferred from the received weights. The hypothesis is that a channel error which a | -11.91 | — | — | — | discard at quick |
+| [00578](rounds/00578.md) | Codex | Ainsworth, Hayase and Srinivasa’s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matching activation coordinates to outgoing weight columns. I adapt permuta | +0.00 | — | — | — | discard at quick |
 | [00577](rounds/00577.md) | Codex | I extend the measured dense repair stage with Stochastic Three Points, following Bergou, Gorbunov and Richtárik’s “Stochastic Three Points Method for Unconstrained Smooth Minimizat | — | — | — | — | discard at quick |
 | [00576](rounds/00576.md) | Codex | I propose a sparse, confidence-gated adaptation of Bergou, Gorbunov and Richtárik&#x27;s stochastic three points method. The received checkpoint is the zero-gain center. The hypothesis | — | — | — | — | discard at quick |
 | [00575](rounds/00575.md) | Codex | Consumer rescaling after a first repair. Xiao et al.&#x27;s “SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models” motivates measuring channel activi | — | — | — | — | discard at quick |
