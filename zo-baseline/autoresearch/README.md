@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**570 finalized rounds** through round 00576. 6 kept, 446 discarded, 118 runner errors.
+**571 finalized rounds** through round 00577. 6 kept, 447 discarded, 118 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -222,6 +222,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00577](rounds/00577.md) | Codex | I extend the measured dense repair stage with Stochastic Three Points, following Bergou, Gorbunov and Richtárik’s “Stochastic Three Points Method for Unconstrained Smooth Minimizat | — | — | — | — | discard at quick |
 | [00576](rounds/00576.md) | Codex | I propose a sparse, confidence-gated adaptation of Bergou, Gorbunov and Richtárik&#x27;s stochastic three points method. The received checkpoint is the zero-gain center. The hypothesis | — | — | — | — | discard at quick |
 | [00575](rounds/00575.md) | Codex | Consumer rescaling after a first repair. Xiao et al.&#x27;s “SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models” motivates measuring channel activi | — | — | — | — | discard at quick |
 | [00574](rounds/00574.md) | Codex | Projected POEM on the sparse support of a measured classifier repair. I use the two-sided projected search specified in the supplied arXiv 2502.05600 brief. Ivgi, Hinder and Carmon | +0.00 | — | — | — | discard at quick |
