@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**573 finalized rounds** through round 00579. 6 kept, 449 discarded, 118 runner errors.
+**574 finalized rounds** through round 00580. 6 kept, 450 discarded, 118 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -223,6 +223,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00580](rounds/00580.md) | Codex | Kozak et al., “Zeroth Order Optimization with Orthogonal Random Directions,” motivates estimating directional contrasts in an orthogonal frame. I adapt that idea to two normalized, | +0.00 | — | — | — | discard at quick |
 | [00579](rounds/00579.md) | Codex | I adapt orthogonal random-direction zeroth-order optimization to a small set of repair directions inferred from the received weights. The hypothesis is that a channel error which a | -11.91 | — | — | — | discard at quick |
 | [00578](rounds/00578.md) | Codex | Ainsworth, Hayase and Srinivasa’s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matching activation coordinates to outgoing weight columns. I adapt permuta | +0.00 | — | — | — | discard at quick |
 | [00577](rounds/00577.md) | Codex | I extend the measured dense repair stage with Stochastic Three Points, following Bergou, Gorbunov and Richtárik’s “Stochastic Three Points Method for Unconstrained Smooth Minimizat | — | — | — | — | discard at quick |
