@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**568 finalized rounds** through round 00574. 6 kept, 444 discarded, 118 runner errors.
+**570 finalized rounds** through round 00576. 6 kept, 446 discarded, 118 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -18,7 +18,7 @@ These checks compare each candidate with its own parent. The second seed runs on
 | Author | Targets | Transfer checks | Two-seed gains | New two-seed solves |
 | --- | ---: | ---: | ---: | ---: |
 | Codex | 54 | 169 | 2 | 0 |
-| Neon | 81 | 394 | 3 | 0 |
+| Neon | 81 | 397 | 3 | 0 |
 
 [All paired development checks](development.tsv) · Most recent source rounds
 
@@ -34,8 +34,8 @@ These checks compare each candidate with its own parent. The second seed runs on
 | 00542 | Neon | transfer | task-09 | 1 | +0.00 | no |
 | 00542 | Neon | target | task-05 | 1 | +0.00 | yes |
 | 00541 | Neon | target | task-01 | 1 | +0.00 | yes |
+| 00539 | Neon | transfer | task-10 | 1 | +0.00 | no |
 | 00539 | Neon | target | task-16 | 1 | +0.00 | no |
-| 00538 | Neon | target | task-35 | 1 | +0.00 | yes |
 
 ## Signed comparisons
 
@@ -222,6 +222,8 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00576](rounds/00576.md) | Codex | I propose a sparse, confidence-gated adaptation of Bergou, Gorbunov and Richtárik&#x27;s stochastic three points method. The received checkpoint is the zero-gain center. The hypothesis | — | — | — | — | discard at quick |
+| [00575](rounds/00575.md) | Codex | Consumer rescaling after a first repair. Xiao et al.&#x27;s “SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models” motivates measuring channel activi | — | — | — | — | discard at quick |
 | [00574](rounds/00574.md) | Codex | Projected POEM on the sparse support of a measured classifier repair. I use the two-sided projected search specified in the supplied arXiv 2502.05600 brief. Ivgi, Hinder and Carmon | +0.00 | — | — | — | discard at quick |
 | [00573](rounds/00573.md) | — | No frozen proposal | — | — | — | — | error at runner |
 | [00572](rounds/00572.md) | Codex | Sparse activation repair. Jordan et al.&#x27;s “REPAIR: REnormalizing Permuted Activations for Interpolation Repair” motivates restoring channel means and standard deviations with affin | +0.00 | — | — | — | discard at quick |
