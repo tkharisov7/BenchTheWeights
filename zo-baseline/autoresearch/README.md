@@ -18,24 +18,24 @@ These checks compare each candidate with its own parent. The second seed runs on
 | Author | Targets | Transfer checks | Two-seed gains | New two-seed solves |
 | --- | ---: | ---: | ---: | ---: |
 | Codex | 54 | 169 | 2 | 0 |
-| Neon | 81 | 448 | 3 | 0 |
+| Neon | 81 | 455 | 3 | 0 |
 
 [All paired development checks](development.tsv) · Most recent source rounds
 
 | Round | Author | Case | Task | Seeds | Minimum Δ (pp) | Scored edit |
 | --- | --- | --- | --- | ---: | ---: | --- |
+| 00550 | Neon | transfer | task-35 | 1 | +0.00 | yes |
 | 00550 | Neon | transfer | task-01 | 1 | +0.00 | yes |
 | 00550 | Neon | target | task-05 | 1 | +0.00 | yes |
 | 00548 | Neon | transfer | task-13 | 1 | +0.00 | unknown |
 | 00548 | Neon | transfer | task-01 | 1 | +0.00 | yes |
 | 00548 | Neon | target | task-35 | 1 | +0.00 | yes |
 | 00547 | Neon | transfer | task-41 | 1 | +0.00 | no |
+| 00547 | Neon | transfer | task-35 | 1 | +0.00 | yes |
 | 00547 | Neon | transfer | task-01 | 1 | +0.00 | yes |
 | 00547 | Neon | target | task-16 | 1 | +0.00 | yes |
 | 00545 | Neon | transfer | task-15 | 1 | +0.00 | no |
 | 00545 | Neon | target | task-03 | 1 | +0.00 | no |
-| 00544 | Neon | transfer | task-16 | 1 | +0.00 | yes |
-| 00544 | Neon | transfer | task-01 | 1 | +0.00 | yes |
 
 ## Signed comparisons
 
