@@ -706,9 +706,11 @@ round	author	case	task	seeds	min_gain_pp	calls	scored	new_solve
 00524	Neon	transfer	task-35	1	0.000000	49	no	0
 00526	Neon	target	task-01	1	0.000000	49	yes	0
 00526	Neon	transfer	task-16	1	0.000000	49	yes	0
+00526	Neon	transfer	task-35	2	2.731684	49	yes	0
 00526	Neon	transfer	task-41	1	0.000000	49	no	0
 00529	Neon	target	task-16	1	0.000000	49	yes	0
 00529	Neon	transfer	task-01	1	0.000000	49	yes	0
+00529	Neon	transfer	task-35	1	0.000000	49	yes	0
 00529	Neon	transfer	task-41	1	0.000000	49	yes	0
 00530	Neon	target	task-35	1	0.000000	49	yes	0
 00530	Neon	transfer	task-01	1	0.000000	49	yes	0
@@ -718,6 +720,7 @@ round	author	case	task	seeds	min_gain_pp	calls	scored	new_solve
 00532	Neon	target	task-41	1	0.000000	49	yes	0
 00532	Neon	transfer	task-01	1	0.000000	49	yes	0
 00532	Neon	transfer	task-16	1	0.000000	49	yes	0
+00532	Neon	transfer	task-35	1	0.000000	49	yes	0
 00533	Neon	target	task-05	1	0.000000	49	yes	0
 00533	Neon	transfer	task-01	1	0.000000	49	no	0
 00533	Neon	transfer	task-09	1	0.000000	49	yes	0
@@ -732,12 +735,14 @@ round	author	case	task	seeds	min_gain_pp	calls	scored	new_solve
 00537	Neon	transfer	task-03	1	0.000000	42	no	0
 00537	Neon	transfer	task-13	1	0.000000	49	yes	0
 00537	Neon	transfer	task-16	1	0.000000	49	yes	0
+00537	Neon	transfer	task-35	1	0.000000	49	yes	0
 00538	Neon	target	task-35	1	0.000000	49	yes	0
 00538	Neon	transfer	task-01	1	0.000000	49	no	0
 00539	Neon	target	task-16	1	0.000000	49	no	0
 00539	Neon	transfer	task-10	1	0.000000	45	no	0
 00541	Neon	target	task-01	1	0.000000	49	yes	0
 00541	Neon	transfer	task-16	1	0.000000	49	yes	0
+00541	Neon	transfer	task-35	1	0.000000	49	yes	0
 00541	Neon	transfer	task-41	1	0.000000	49	yes	0
 00542	Neon	target	task-05	1	0.000000	49	yes	0
 00542	Neon	transfer	task-01	1	0.000000	49	no	0
@@ -746,6 +751,7 @@ round	author	case	task	seeds	min_gain_pp	calls	scored	new_solve
 00544	Neon	target	task-41	1	0.000000	49	yes	0
 00544	Neon	transfer	task-01	1	0.000000	49	yes	0
 00544	Neon	transfer	task-16	1	0.000000	49	yes	0
+00544	Neon	transfer	task-35	1	0.000000	49	yes	0
 00545	Neon	target	task-03	1	0.000000	42	no	0
 00545	Neon	transfer	task-15	1	0.000000	38	no	0
 00547	Neon	target	task-16	1	0.000000	49	yes	0
