@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**564 finalized rounds** through round 00570. 6 kept, 441 discarded, 117 runner errors.
+**565 finalized rounds** through round 00571. 6 kept, 442 discarded, 117 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -221,6 +221,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00571](rounds/00571.md) | Codex | Stich, Müller and Gärtner’s “Optimization of Convex Functions with Random Pursuit” motivates selecting a random direction and optimizing the step along that line. I adapt that cons | +0.00 | — | — | — | discard at quick |
 | [00570](rounds/00570.md) | Codex | Use Random Pursuit with directions constructed from the received checkpoint. Stich, Müller and Gärtner motivate searching along randomly chosen lines. My hypothesis is that measuri | — | — | — | — | discard at quick |
 | [00569](rounds/00569.md) | Codex | Ainsworth, Hayase and Srinivasa’s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matching hidden units through their incoming and outgoing directions. I ada | +0.00 | — | — | — | discard at quick |
 | [00568](rounds/00568.md) | Codex | Orthogonal zeroth-order search over previously untouched normalization channels. Kozak et al.’s “Zeroth-Order Optimization with Orthogonal Random Directions” motivates estimating d | +0.00 | — | — | — | discard at quick |
