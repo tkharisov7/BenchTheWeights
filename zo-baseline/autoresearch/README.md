@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**574 finalized rounds** through round 00580. 6 kept, 450 discarded, 118 runner errors.
+**576 finalized rounds** through round 00582. 6 kept, 452 discarded, 118 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -18,7 +18,7 @@ These checks compare each candidate with its own parent. The second seed runs on
 | Author | Targets | Transfer checks | Two-seed gains | New two-seed solves |
 | --- | ---: | ---: | ---: | ---: |
 | Codex | 54 | 169 | 2 | 0 |
-| Neon | 81 | 470 | 4 | 0 |
+| Neon | 81 | 474 | 4 | 0 |
 
 [All paired development checks](development.tsv) · Most recent source rounds
 
@@ -218,11 +218,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00569](rounds/00569.md) | +0.00 pp | tested (proposal scored) |
 | [00572](rounds/00572.md) | +0.00 pp | tested (proposal scored) |
 | [00578](rounds/00578.md) | +0.00 pp | untested (no proposal scored) |
+| [00581](rounds/00581.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00582](rounds/00582.md) | Codex | I adapt Random Pursuit to a sparse basis of measured distribution corrections. My hypothesis is that a damaged channel can retain enough information in its frozen normalization tra | — | — | — | — | discard at quick |
+| [00581](rounds/00581.md) | Codex | Sparse activation repair, adapted from Jordan et al., “REPAIR: REnormalizing Permuted Activations for Interpolation Repair.” REPAIR motivates restoring channel means and standard d | +0.00 | — | — | — | discard at quick |
 | [00580](rounds/00580.md) | Codex | Kozak et al., “Zeroth Order Optimization with Orthogonal Random Directions,” motivates estimating directional contrasts in an orthogonal frame. I adapt that idea to two normalized, | +0.00 | — | — | — | discard at quick |
 | [00579](rounds/00579.md) | Codex | I adapt orthogonal random-direction zeroth-order optimization to a small set of repair directions inferred from the received weights. The hypothesis is that a channel error which a | -11.91 | — | — | — | discard at quick |
 | [00578](rounds/00578.md) | Codex | Ainsworth, Hayase and Srinivasa’s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matching activation coordinates to outgoing weight columns. I adapt permuta | +0.00 | — | — | — | discard at quick |
