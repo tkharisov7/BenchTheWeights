@@ -723,13 +723,17 @@ round	author	case	task	seeds	min_gain_pp	calls	scored	new_solve
 00526	Neon	transfer	task-11	1	0.000000	49	yes	0
 00526	Neon	transfer	task-12	1	0.000000	49	yes	0
 00526	Neon	transfer	task-13	1	0.000000	49	unknown	0
+00526	Neon	transfer	task-14	1	0.000000	49	yes	0
 00526	Neon	transfer	task-15	1	0.000000	38	no	0
 00526	Neon	transfer	task-16	1	0.000000	49	yes	0
+00526	Neon	transfer	task-18	1	0.000000	49	no	0
 00526	Neon	transfer	task-20	1	0.000000	49	no	0
 00526	Neon	transfer	task-23	1	0.000000	49	yes	0
 00526	Neon	transfer	task-28	1	0.000000	49	yes	0
 00526	Neon	transfer	task-30	1	0.000000	49	no	0
 00526	Neon	transfer	task-35	2	2.731684	49	yes	0
+00526	Neon	transfer	task-38	1	0.000000	49	yes	0
+00526	Neon	transfer	task-40	1	0.000000	49	yes	0
 00526	Neon	transfer	task-41	1	0.000000	49	no	0
 00526	Neon	transfer	task-42	1	0.000000	49	no	0
 00529	Neon	target	task-16	1	0.000000	49	yes	0
