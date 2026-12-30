@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**565 finalized rounds** through round 00571. 6 kept, 442 discarded, 117 runner errors.
+**567 finalized rounds** through round 00573. 6 kept, 443 discarded, 118 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -18,7 +18,7 @@ These checks compare each candidate with its own parent. The second seed runs on
 | Author | Targets | Transfer checks | Two-seed gains | New two-seed solves |
 | --- | ---: | ---: | ---: | ---: |
 | Codex | 54 | 169 | 2 | 0 |
-| Neon | 81 | 361 | 3 | 0 |
+| Neon | 81 | 363 | 3 | 0 |
 
 [All paired development checks](development.tsv) · Most recent source rounds
 
@@ -216,11 +216,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00563](rounds/00563.md) | +0.00 pp | tested (proposal scored) |
 | [00566](rounds/00566.md) | +0.00 pp | tested (proposal scored) |
 | [00569](rounds/00569.md) | +0.00 pp | tested (proposal scored) |
+| [00572](rounds/00572.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00573](rounds/00573.md) | — | No frozen proposal | — | — | — | — | error at runner |
+| [00572](rounds/00572.md) | Codex | Sparse activation repair. Jordan et al.&#x27;s “REPAIR: REnormalizing Permuted Activations for Interpolation Repair” motivates restoring channel means and standard deviations with affin | +0.00 | — | — | — | discard at quick |
 | [00571](rounds/00571.md) | Codex | Stich, Müller and Gärtner’s “Optimization of Convex Functions with Random Pursuit” motivates selecting a random direction and optimizing the step along that line. I adapt that cons | +0.00 | — | — | — | discard at quick |
 | [00570](rounds/00570.md) | Codex | Use Random Pursuit with directions constructed from the received checkpoint. Stich, Müller and Gärtner motivate searching along randomly chosen lines. My hypothesis is that measuri | — | — | — | — | discard at quick |
 | [00569](rounds/00569.md) | Codex | Ainsworth, Hayase and Srinivasa’s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matching hidden units through their incoming and outgoing directions. I ada | +0.00 | — | — | — | discard at quick |
