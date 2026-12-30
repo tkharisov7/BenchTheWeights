@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**567 finalized rounds** through round 00573. 6 kept, 443 discarded, 118 runner errors.
+**568 finalized rounds** through round 00574. 6 kept, 444 discarded, 118 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -222,6 +222,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00574](rounds/00574.md) | Codex | Projected POEM on the sparse support of a measured classifier repair. I use the two-sided projected search specified in the supplied arXiv 2502.05600 brief. Ivgi, Hinder and Carmon | +0.00 | — | — | — | discard at quick |
 | [00573](rounds/00573.md) | — | No frozen proposal | — | — | — | — | error at runner |
 | [00572](rounds/00572.md) | Codex | Sparse activation repair. Jordan et al.&#x27;s “REPAIR: REnormalizing Permuted Activations for Interpolation Repair” motivates restoring channel means and standard deviations with affin | +0.00 | — | — | — | discard at quick |
 | [00571](rounds/00571.md) | Codex | Stich, Müller and Gärtner’s “Optimization of Convex Functions with Random Pursuit” motivates selecting a random direction and optimizing the step along that line. I adapt that cons | +0.00 | — | — | — | discard at quick |
