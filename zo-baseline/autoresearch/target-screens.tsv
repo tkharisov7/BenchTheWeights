@@ -1,0 +1,92 @@
+wave	round	check	task	cpu_status	intact_check	seeds	parent_s1_pct	candidate_s1_pct	parent_s2_pct	candidate_s2_pct	worst_delta_pp	admitted	decision
+99	00514	target	task-41	activated	pass	1	26.562351	26.562351			0.000000	1	discard
+99	00515	target	task-05	inconclusive	pass	1	29.532306	29.532306			0.000000	1	discard
+99	00516	target	task-40	inconclusive	pass	1	2.787358	2.787358			0.000000	0	discard
+100	00517	target	task-03	inconclusive	pass	1	35.833868	35.833868			0.000000	0	discard
+100	00518	target	task-01	inconclusive	pass	1	44.115820	44.115820			0.000000	1	discard
+100	00519	target	task-06	inconclusive	pass	1	10.886271	10.886271			0.000000	1	discard
+101	00520	target	task-16	activated	pass	1	30.517578	30.517578			0.000000	1	discard
+101	00521	target	task-35	inconclusive	pass	1	38.789908	38.789908			0.000000	0	discard
+101	00522	target	task-26	inconclusive	pass	1	0.000000	0.000000			0.000000	1	discard
+102	00523	target	task-41	activated	pass	1	26.562351	26.562351			0.000000	1	discard
+102	00524	target	task-05	inconclusive	pass	1	29.532306	29.532306			0.000000	1	discard
+102	00525	target	task-36	inconclusive	pass	1	0.000000	0.000000			0.000000	0	discard
+102	00525	coverage	task-31	inconclusive	pass	1	0.000000	0.000000			0.000000	0	discard
+103	00526	target	task-01	inconclusive	pass	1	44.115820	44.115820			0.000000	1	discard
+103	00527	target	task-20	activated	pass	1	24.962307	23.419959			-1.542348	0	discard
+103	00528	target	task-03	activated	pass	1	35.833868	14.433598			-21.400270	0	discard
+104	00529	target	task-16	activated	pass	1	30.517578	30.517578			0.000000	1	discard
+104	00530	target	task-35	inconclusive	pass	1	38.789908	38.789908			0.000000	1	discard
+104	00531	target	task-21	activated	pass	1	0.000000	0.000000			0.000000	0	discard
+105	00532	target	task-41	activated	pass	1	26.562351	26.562351			0.000000	1	discard
+105	00533	target	task-05	inconclusive	pass	1	29.532306	29.532306			0.000000	1	discard
+105	00534	target	task-35	inconclusive	fail	0						0	discard
+106	00535	target	task-03	activated	pass	1	35.833868	35.833868			0.000000	1	discard
+106	00536	target	task-01	inconclusive	pass	1	44.115820	44.115820			0.000000	1	discard
+106	00537	target	task-41	activated	pass	1	26.562351	21.732833			-4.829518	1	discard
+107	00538	target	task-35	inconclusive	pass	1	38.789908	38.789908			0.000000	1	discard
+107	00539	target	task-16	inconclusive	pass	1	30.517578	30.517578			0.000000	1	discard
+107	00540	target	task-08	unavailable	unavailable	0						0	error
+108	00541	target	task-01	inconclusive	pass	1	44.115820	44.115820			0.000000	1	discard
+108	00542	target	task-05	inconclusive	pass	1	29.532306	29.532306			0.000000	1	discard
+108	00543	target	task-19	inconclusive	fail	0						0	discard
+109	00544	target	task-41	activated	pass	1	26.562351	26.562351			0.000000	1	discard
+109	00545	target	task-03	inconclusive	pass	1	35.833868	35.833868			0.000000	1	discard
+109	00546	target	task-14	activated	pass	1	5.364771	0.000000			-5.364771	0	discard
+110	00547	target	task-16	activated	pass	1	30.517578	30.517578			0.000000	1	discard
+110	00548	target	task-35	inconclusive	pass	1	38.789908	38.789908			0.000000	1	discard
+110	00549	target	task-15	inconclusive	fail	0						0	discard
+111	00550	target	task-05	inconclusive	pass	1	29.532306	29.532306			0.000000	1	discard
+111	00551	target	task-01	inconclusive	pass	1	44.115820	44.115820			0.000000	1	discard
+111	00552	target	task-02	inconclusive	fail	0						0	discard
+112	00553	target	task-41	activated	pass	1	26.562351	26.562351			0.000000	1	discard
+112	00554	target	task-03	inconclusive	pass	1	35.833868	35.833868			0.000000	1	discard
+112	00555	target	task-13	inconclusive	fail	0						0	discard
+113	00556	target	task-16	activated	pass	1	30.517578	30.517578			0.000000	1	discard
+113	00557	target	task-35	inconclusive	pass	1	38.789908	38.789908			0.000000	1	discard
+113	00558	target	task-42	inconclusive	fail	0						0	discard
+114	00559	target	task-05	inconclusive	pass	1	29.532306	29.532306			0.000000	1	discard
+114	00560	target	task-01	inconclusive	pass	1	44.115820	44.115820			0.000000	1	discard
+114	00561	target	task-09	activated	pass	1	22.471910	0.000000			-22.471910	1	discard
+115	00562	target	task-41	inconclusive	pass	1	26.562351	26.562351			0.000000	1	discard
+115	00563	target	task-03	activated	pass	1	35.833868	35.833868			0.000000	1	discard
+115	00564	target	task-20	inconclusive	pass	1	24.962307	1.911892			-23.050416	0	discard
+116	00565	target	task-16	activated	pass	1	30.517578	30.517578			0.000000	1	discard
+116	00566	target	task-35	inconclusive	pass	1	38.789908	38.789908			0.000000	1	discard
+116	00567	target	task-31	inconclusive	fail	0						0	discard
+117	00568	target	task-05	inconclusive	pass	1	29.532306	29.532306			0.000000	1	discard
+117	00569	target	task-01	inconclusive	pass	1	44.115820	44.115820			0.000000	1	discard
+117	00570	target	task-03	inconclusive	fail	0						0	discard
+118	00571	target	task-35	inconclusive	pass	1	38.789908	38.789908			0.000000	1	discard
+118	00572	target	task-41	inconclusive	pass	1	26.562351	26.562351			0.000000	1	discard
+118	00573	target	task-21	unavailable	unavailable	0						0	error
+119	00574	target	task-16	activated	pass	1	30.517578	30.517578			0.000000	1	discard
+119	00575	target	task-20	inconclusive	pass	1	24.962307	23.419959			-1.542348	0	discard
+119	00576	target	task-35	inconclusive	fail	0						0	discard
+120	00577	target	task-03	inconclusive	pass	1	35.833868	35.833868			0.000000	0	discard
+120	00578	target	task-01	inconclusive	pass	1	44.115820	44.115820			0.000000	1	discard
+120	00579	target	task-04	activated	pass	1	0.000000	0.000000			0.000000	1	discard
+121	00580	target	task-41	inconclusive	pass	1	26.562351	26.562351			0.000000	1	discard
+121	00581	target	task-05	inconclusive	pass	1	29.532306	29.532306			0.000000	1	discard
+121	00582	target	task-22	inconclusive	fail	0						0	discard
+122	00583	target	task-16	activated	pass	1	30.517578	30.517578			0.000000	1	discard
+122	00584	target	task-35	inconclusive	pass	1	38.789908	38.789908			0.000000	1	discard
+122	00585	target	task-26	activated	pass	1	0.000000	0.000000			0.000000	1	discard
+123	00586	target	task-03	inconclusive	pass	1	35.833868	35.833868			0.000000	1	discard
+123	00587	target	task-01	inconclusive	pass	1	44.115820	44.115820			0.000000	1	discard
+123	00588	target	task-36	inconclusive	fail	0						0	discard
+124	00589	target	task-41	activated	pass	1	26.562351	26.562351			0.000000	1	discard
+124	00590	target	task-05	inconclusive	pass	1	29.532306	29.532306			0.000000	1	discard
+124	00591	target	task-15	inconclusive	fail	0						0	discard
+125	00592	target	task-16	activated	pass	1	30.517578	30.517578			0.000000	1	discard
+125	00593	target	task-35	inconclusive	pass	1	38.789908	38.789908			0.000000	1	discard
+125	00594	target	task-02	inconclusive	fail	0						0	discard
+126	00595	target	task-03	inconclusive	pass	1	35.833868	35.833868			0.000000	1	discard
+126	00596	target	task-01	inconclusive	pass	1	44.115820	44.115820			0.000000	1	discard
+126	00597	target	task-13	activated	pass	1	19.081710	0.000000			-19.081710	0	discard
+127	00598	target	task-41	activated	pass	1	26.562351	26.562351			0.000000	1	discard
+127	00599	target	task-05	inconclusive	pass	1	29.532306	29.532306			0.000000	1	discard
+127	00600	target	task-10	activated	pass	1	92.730650	2.438928			-90.291722	0	discard
+128	00601	target	task-16	activated	pass	1	30.517578	30.517578			0.000000	1	discard
+128	00602	target	task-35	inconclusive	pass	1	38.789908	38.789908			0.000000	1	discard
+128	00603	target	task-24	inconclusive	fail	0						0	discard
