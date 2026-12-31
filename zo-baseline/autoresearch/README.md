@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**577 finalized rounds** through round 00583. 6 kept, 453 discarded, 118 runner errors.
+**578 finalized rounds** through round 00584. 6 kept, 454 discarded, 118 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -219,11 +219,13 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00572](rounds/00572.md) | +0.00 pp | tested (proposal scored) |
 | [00578](rounds/00578.md) | +0.00 pp | untested (no proposal scored) |
 | [00581](rounds/00581.md) | +0.00 pp | tested (proposal scored) |
+| [00584](rounds/00584.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00584](rounds/00584.md) | Codex | Xiao et al., “SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models,” motivates balancing input-channel activity against consumer weight magnitud | +0.00 | — | — | — | discard at quick |
 | [00583](rounds/00583.md) | Codex | Stich, Müller and Gärtner’s “Optimization of Convex Functions with Random Pursuit” motivates choosing a random direction and approximately optimizing the objective along it. I adap | +0.00 | — | — | — | discard at quick |
 | [00582](rounds/00582.md) | Codex | I adapt Random Pursuit to a sparse basis of measured distribution corrections. My hypothesis is that a damaged channel can retain enough information in its frozen normalization tra | — | — | — | — | discard at quick |
 | [00581](rounds/00581.md) | Codex | Sparse activation repair, adapted from Jordan et al., “REPAIR: REnormalizing Permuted Activations for Interpolation Repair.” REPAIR motivates restoring channel means and standard d | +0.00 | — | — | — | discard at quick |
