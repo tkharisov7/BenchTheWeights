@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**578 finalized rounds** through round 00584. 6 kept, 454 discarded, 118 runner errors.
+**579 finalized rounds** through round 00585. 6 kept, 455 discarded, 118 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -71,6 +71,7 @@ Mean-first incumbent [00443](rounds/00443.md). Solve-first signed champion [0047
 | 00513 | [00513](rounds/00513.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.45% | +4.01 | +0.00 |
 | 00535 | [00535](rounds/00535.md) | 00443 | 00443 | 1/42 | 1/42 | 2/84 | 1/42 | 11.46% | +4.01 | +0.00 |
 | 00561 | [00561](rounds/00561.md) | 00443 | 00443 | 0/42 | 0/42 | 0/84 | 0/42 | 0.73% | -6.71 | -10.72 |
+| 00585 | [00585](rounds/00585.md) | 00443 | 00443 | 0/42 | 0/42 | 0/84 | 0/42 | 1.61% | -5.84 | -9.85 |
 
 ## Wave 2 matched R81 reference
 
@@ -225,6 +226,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00585](rounds/00585.md) | Codex | Ainsworth, Hayase and Srinivasa&#x27;s Git Re-Basin motivates matching channel identities. My hypothesis is that a single damaged network retains two partially independent descriptions | -5.27 | — | — | 1.61% | discard at full |
 | [00584](rounds/00584.md) | Codex | Xiao et al., “SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models,” motivates balancing input-channel activity against consumer weight magnitud | +0.00 | — | — | — | discard at quick |
 | [00583](rounds/00583.md) | Codex | Stich, Müller and Gärtner’s “Optimization of Convex Functions with Random Pursuit” motivates choosing a random direction and approximately optimizing the objective along it. I adap | +0.00 | — | — | — | discard at quick |
 | [00582](rounds/00582.md) | Codex | I adapt Random Pursuit to a sparse basis of measured distribution corrections. My hypothesis is that a damaged channel can retain enough information in its frozen normalization tra | — | — | — | — | discard at quick |
