@@ -1,0 +1,60 @@
+trained mlp 11 2597
+trained mlp 22 2597
+trained mlp 33 2597
+trained 1 11 2593
+trained 1 22 2593
+trained 1 33 2593
+trained 4 11 2593
+trained 4 22 2593
+trained 4 33 2593
+trained anchor 11 2593
+trained anchor 22 2593
+trained anchor 33 2593
+sign flips positive gaps 509 of 512 median initial accuracy 0.373046875
+cases where neither correct single improved screen but pair did 20
+38 requests, omitted irrelevant vs required action, solve % 99.02 11.2
+name / max simulated target requests / exact pair in shortlist % / >=75% recovery % / solves on flat subset
+all pairs                47 100.0 99.0 18
+sum of single accuracies 15 71.9 76.8 5
+additive logits          15 84.9 88.0 10
+K=mlp seed=11            15 95.1 95.9 17
+K=mlp seed=22            15 95.3 96.1 17
+K=mlp seed=33            15 94.7 95.5 16
+K=1 seed=11              15 95.7 96.1 17
+K=1 seed=22              15 95.3 96.1 17
+K=1 seed=33              15 95.9 96.3 16
+K=4 seed=11              15 96.5 96.9 16
+K=4 seed=22              15 95.5 96.5 17
+K=4 seed=33              15 96.5 97.2 17
+K=anchor seed=11         15 95.7 96.5 17
+K=anchor seed=22         15 95.1 96.3 17
+K=anchor seed=33         15 94.7 96.1 16
+mean solve rate % {'all pairs': 99.02, 'sum of single accuracies': 76.82, 'additive logits': 88.02, 'K=mlp': 95.81, 'K=1': 96.14, 'K=4': 96.86, 'K=anchor': 96.27}
+K=4 minus K=mlp in pp, paired 95% bootstrap over episodes: 1.05 [0.26, 1.96]
+K=4 minus K=1 in pp, paired 95% bootstrap over episodes: 0.72 [0.13, 1.31]
+K=4 minus K=anchor in pp, paired 95% bootstrap over episodes: 0.59 [0.00, 1.24]
+K=4 minus additive logits in pp, paired 95% bootstrap over episodes: 8.84 [6.48, 11.39]
+reverse groups positive gaps 509 of 512 median initial accuracy 0.6015625
+cases where neither correct single improved screen but pair did 22
+38 requests, omitted irrelevant vs required action, solve % 97.33 6.97
+name / max simulated target requests / exact pair in shortlist % / >=75% recovery % / solves on flat subset
+all pairs                47 100.0 97.2 20
+sum of single accuracies 15 80.2 82.9 6
+additive logits          15 91.2 91.0 15
+K=mlp seed=11            15 96.1 95.3 18
+K=mlp seed=22            15 96.9 95.7 18
+K=mlp seed=33            15 95.9 94.7 17
+K=1 seed=11              15 95.3 94.7 17
+K=1 seed=22              15 96.1 94.9 17
+K=1 seed=33              15 96.7 95.5 18
+K=4 seed=11              15 95.7 94.9 17
+K=4 seed=22              15 96.9 95.3 17
+K=4 seed=33              15 96.9 95.5 18
+K=anchor seed=11         15 95.7 94.9 17
+K=anchor seed=22         15 96.5 95.1 18
+K=anchor seed=33         15 96.5 95.7 18
+mean solve rate % {'all pairs': 97.25, 'sum of single accuracies': 82.91, 'additive logits': 90.96, 'K=mlp': 95.22, 'K=1': 95.02, 'K=4': 95.22, 'K=anchor': 95.22}
+K=4 minus K=mlp in pp, paired 95% bootstrap over episodes: 0.00 [-0.39, 0.46]
+K=4 minus K=1 in pp, paired 95% bootstrap over episodes: 0.20 [-0.07, 0.52]
+K=4 minus K=anchor in pp, paired 95% bootstrap over episodes: 0.00 [-0.26, 0.26]
+K=4 minus additive logits in pp, paired 95% bootstrap over episodes: 4.26 [2.49, 6.09]
