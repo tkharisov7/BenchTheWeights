@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**589 finalized rounds** through round 00595. 6 kept, 465 discarded, 118 runner errors.
+**591 finalized rounds** through round 00597. 6 kept, 467 discarded, 118 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -18,7 +18,7 @@ These checks compare each candidate with its own parent. The second seed runs on
 | Author | Targets | Transfer checks | Two-seed gains | New two-seed solves |
 | --- | ---: | ---: | ---: | ---: |
 | Codex | 54 | 169 | 2 | 0 |
-| Neon | 81 | 701 | 4 | 0 |
+| Neon | 81 | 706 | 4 | 0 |
 
 [All paired development checks](development.tsv) · Most recent source rounds
 
@@ -224,11 +224,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00587](rounds/00587.md) | +0.00 pp | untested (no proposal scored) |
 | [00590](rounds/00590.md) | +0.00 pp | tested (proposal scored) |
 | [00593](rounds/00593.md) | +0.00 pp | tested (proposal scored) |
+| [00596](rounds/00596.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00597](rounds/00597.md) | — | Local optimizer with measured layer allocation | — | — | — | — | discard at quick |
+| [00596](rounds/00596.md) | Codex | Ainsworth, Hayase and Srinivasa&#x27;s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matching hidden units by their weight and activation fingerprints. My hypot | +0.00 | — | — | — | discard at quick |
 | [00595](rounds/00595.md) | Codex | Stich, Müller and Gärtner&#x27;s “Optimization of Convex Functions with Random Pursuit” motivates sampling a direction and optimizing along that line. My adaptation samples one seeded d | +0.00 | +0.00 | — | — | discard at development |
 | [00594](rounds/00594.md) | Codex | Random Pursuit motivates searching along a sampled direction with a one-dimensional objective comparison. My hypothesis is that two disjoint observations of the damaged checkpoint | — | — | — | — | discard at quick |
 | [00593](rounds/00593.md) | Codex | Xiao et al.’s “SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models” motivates measuring activation magnitude jointly with consumer weight magni | +0.00 | — | — | — | discard at quick |
