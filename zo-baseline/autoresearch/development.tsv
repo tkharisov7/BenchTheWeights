@@ -678,6 +678,7 @@ round	author	case	task	seeds	min_gain_pp	calls	scored	new_solve
 00510	Neon	target	task-02	1	0.000000	49	yes	0
 00510	Neon	transfer	task-01	1	0.000000	49	yes	0
 00510	Neon	transfer	task-03	1	0.000000	42	no	0
+00510	Neon	transfer	task-16	1	0.000000	49	yes	0
 00510	Neon	transfer	task-35	1	0.000000	49	no	0
 00511	Neon	target	task-16	1	0.000000	49	no	0
 00512	Neon	target	task-35	1	0.000000	49	no	0
@@ -693,6 +694,7 @@ round	author	case	task	seeds	min_gain_pp	calls	scored	new_solve
 00515	Neon	transfer	task-01	1	0.000000	49	no	0
 00515	Neon	transfer	task-03	1	0.000000	42	no	0
 00515	Neon	transfer	task-09	1	0.000000	49	no	0
+00515	Neon	transfer	task-16	1	0.000000	49	no	0
 00515	Neon	transfer	task-35	1	0.000000	49	no	0
 00518	Neon	target	task-01	1	0.000000	49	yes	0
 00518	Neon	transfer	task-03	1	0.000000	44	yes	0
@@ -704,6 +706,7 @@ round	author	case	task	seeds	min_gain_pp	calls	scored	new_solve
 00519	Neon	transfer	task-01	1	0.000000	49	no	0
 00519	Neon	transfer	task-03	1	0.000000	42	no	0
 00519	Neon	transfer	task-05	1	0.000000	49	yes	0
+00519	Neon	transfer	task-16	1	0.000000	49	no	0
 00519	Neon	transfer	task-35	1	0.000000	49	no	0
 00520	Neon	target	task-16	1	0.000000	49	yes	0
 00520	Neon	transfer	task-01	1	0.000000	49	no	0
@@ -713,6 +716,7 @@ round	author	case	task	seeds	min_gain_pp	calls	scored	new_solve
 00522	Neon	target	task-26	1	0.000000	48	yes	0
 00522	Neon	transfer	task-01	1	0.000000	49	yes	0
 00522	Neon	transfer	task-03	1	0.000000	42	no	0
+00522	Neon	transfer	task-16	1	0.000000	49	yes	0
 00522	Neon	transfer	task-35	1	0.000000	49	yes	0
 00523	Neon	target	task-41	1	0.000000	49	yes	0
 00523	Neon	transfer	task-01	1	0.000000	49	yes	0
@@ -723,6 +727,7 @@ round	author	case	task	seeds	min_gain_pp	calls	scored	new_solve
 00524	Neon	transfer	task-01	1	0.000000	49	no	0
 00524	Neon	transfer	task-03	1	0.000000	42	no	0
 00524	Neon	transfer	task-09	1	0.000000	49	no	0
+00524	Neon	transfer	task-16	1	0.000000	49	no	0
 00524	Neon	transfer	task-35	1	0.000000	49	no	0
 00526	Neon	target	task-01	1	0.000000	49	yes	0
 00526	Neon	transfer	task-02	1	0.000000	49	yes	0
@@ -775,6 +780,7 @@ round	author	case	task	seeds	min_gain_pp	calls	scored	new_solve
 00530	Neon	transfer	task-01	1	0.000000	49	yes	0
 00530	Neon	transfer	task-03	1	0.000000	42	no	0
 00530	Neon	transfer	task-13	1	0.000000	49	unknown	0
+00530	Neon	transfer	task-16	1	0.000000	49	yes	0
 00530	Neon	transfer	task-18	1	0.000000	49	no	0
 00530	Neon	transfer	task-42	1	0.000000	49	no	0
 00532	Neon	target	task-41	1	0.000000	49	yes	0
@@ -803,6 +809,7 @@ round	author	case	task	seeds	min_gain_pp	calls	scored	new_solve
 00538	Neon	target	task-35	1	0.000000	49	yes	0
 00538	Neon	transfer	task-01	1	0.000000	49	no	0
 00538	Neon	transfer	task-03	1	0.000000	42	no	0
+00538	Neon	transfer	task-16	1	0.000000	49	no	0
 00539	Neon	target	task-16	1	0.000000	49	no	0
 00539	Neon	transfer	task-10	1	0.000000	45	no	0
 00541	Neon	target	task-01	1	0.000000	49	yes	0
@@ -836,4 +843,5 @@ round	author	case	task	seeds	min_gain_pp	calls	scored	new_solve
 00550	Neon	target	task-05	1	0.000000	49	yes	0
 00550	Neon	transfer	task-01	1	0.000000	49	yes	0
 00550	Neon	transfer	task-03	1	0.000000	42	no	0
+00550	Neon	transfer	task-16	1	0.000000	49	yes	0
 00550	Neon	transfer	task-35	1	0.000000	49	yes	0
