@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**595 finalized rounds** through round 00601. 6 kept, 471 discarded, 118 runner errors.
+**597 finalized rounds** through round 00603. 6 kept, 473 discarded, 118 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -18,7 +18,7 @@ These checks compare each candidate with its own parent. The second seed runs on
 | Author | Targets | Transfer checks | Two-seed gains | New two-seed solves |
 | --- | ---: | ---: | ---: | ---: |
 | Codex | 54 | 169 | 2 | 0 |
-| Neon | 81 | 730 | 4 | 0 |
+| Neon | 81 | 733 | 4 | 0 |
 
 [All paired development checks](development.tsv) · Most recent source rounds
 
@@ -226,11 +226,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00593](rounds/00593.md) | +0.00 pp | tested (proposal scored) |
 | [00596](rounds/00596.md) | +0.00 pp | untested (no proposal scored) |
 | [00599](rounds/00599.md) | +0.00 pp | tested (proposal scored) |
+| [00602](rounds/00602.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00603](rounds/00603.md) | Codex | Zeiler and Fergus mapped sensitivity by moving an occluder across input locations. I hypothesize that moving a fixed-cardinality corrective transformation across weight locations c | — | — | — | — | discard at quick |
+| [00602](rounds/00602.md) | Codex | Xiao et al.’s “SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models” motivates measuring activation magnitude together with consumer weight magn | +0.00 | — | — | — | discard at quick |
 | [00601](rounds/00601.md) | Codex | Bergou, Gorbunov and Richtárik’s “Stochastic Three Points Method for Unconstrained Smooth Minimization” motivates comparing a measured center with two opposite perturbations and re | +0.00 | — | — | — | discard at quick |
 | [00600](rounds/00600.md) | — | Local spatial allocation with restart research proposals | — | — | — | — | discard at quick |
 | [00599](rounds/00599.md) | Codex | Jordan et al.’s “REPAIR: REnormalizing Permuted Activations for Interpolation Repair” motivates restoring activation means and standard deviations through affine parameters. I adap | +0.00 | — | — | — | discard at quick |
