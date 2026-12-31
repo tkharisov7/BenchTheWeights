@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**592 finalized rounds** through round 00598. 6 kept, 468 discarded, 118 runner errors.
+**594 finalized rounds** through round 00600. 6 kept, 470 discarded, 118 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -18,7 +18,7 @@ These checks compare each candidate with its own parent. The second seed runs on
 | Author | Targets | Transfer checks | Two-seed gains | New two-seed solves |
 | --- | ---: | ---: | ---: | ---: |
 | Codex | 54 | 169 | 2 | 0 |
-| Neon | 81 | 716 | 4 | 0 |
+| Neon | 81 | 720 | 4 | 0 |
 
 [All paired development checks](development.tsv) · Most recent source rounds
 
@@ -225,11 +225,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00590](rounds/00590.md) | +0.00 pp | tested (proposal scored) |
 | [00593](rounds/00593.md) | +0.00 pp | tested (proposal scored) |
 | [00596](rounds/00596.md) | +0.00 pp | untested (no proposal scored) |
+| [00599](rounds/00599.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00600](rounds/00600.md) | — | Local spatial allocation with restart research proposals | — | — | — | — | discard at quick |
+| [00599](rounds/00599.md) | Codex | Jordan et al.’s “REPAIR: REnormalizing Permuted Activations for Interpolation Repair” motivates restoring activation means and standard deviations through affine parameters. I adap | +0.00 | — | — | — | discard at quick |
 | [00598](rounds/00598.md) | Codex | Projected POEM on two amplitudes of an already screened sparse repair. I use the supplied description of the paper on tuning-free stochastic zeroth-order optimization, arXiv 2502.0 | +0.00 | — | — | — | discard at quick |
 | [00597](rounds/00597.md) | — | Local optimizer with measured layer allocation | — | — | — | — | discard at quick |
 | [00596](rounds/00596.md) | Codex | Ainsworth, Hayase and Srinivasa&#x27;s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matching hidden units by their weight and activation fingerprints. My hypot | +0.00 | — | — | — | discard at quick |
