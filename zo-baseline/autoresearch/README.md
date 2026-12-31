@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**588 finalized rounds** through round 00594. 6 kept, 464 discarded, 118 runner errors.
+**589 finalized rounds** through round 00595. 6 kept, 465 discarded, 118 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -229,6 +229,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00595](rounds/00595.md) | Codex | Stich, Müller and Gärtner&#x27;s “Optimization of Convex Functions with Random Pursuit” motivates sampling a direction and optimizing along that line. My adaptation samples one seeded d | +0.00 | +0.00 | — | — | discard at development |
 | [00594](rounds/00594.md) | Codex | Random Pursuit motivates searching along a sampled direction with a one-dimensional objective comparison. My hypothesis is that two disjoint observations of the damaged checkpoint | — | — | — | — | discard at quick |
 | [00593](rounds/00593.md) | Codex | Xiao et al.’s “SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models” motivates measuring activation magnitude jointly with consumer weight magni | +0.00 | — | — | — | discard at quick |
 | [00592](rounds/00592.md) | Codex | Kozak et al.’s “Zeroth-Order Optimization with Orthogonal Random Directions” motivates estimating directional contrasts along an orthogonal frame. I adapt that idea to a sparse rep | +0.00 | — | — | — | discard at quick |
