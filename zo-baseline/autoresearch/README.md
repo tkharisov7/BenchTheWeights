@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**583 finalized rounds** through round 00589. 6 kept, 459 discarded, 118 runner errors.
+**585 finalized rounds** through round 00591. 6 kept, 461 discarded, 118 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -18,7 +18,7 @@ These checks compare each candidate with its own parent. The second seed runs on
 | Author | Targets | Transfer checks | Two-seed gains | New two-seed solves |
 | --- | ---: | ---: | ---: | ---: |
 | Codex | 54 | 169 | 2 | 0 |
-| Neon | 81 | 590 | 4 | 0 |
+| Neon | 81 | 593 | 4 | 0 |
 
 [All paired development checks](development.tsv) · Most recent source rounds
 
@@ -222,11 +222,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00581](rounds/00581.md) | +0.00 pp | tested (proposal scored) |
 | [00584](rounds/00584.md) | +0.00 pp | untested (no proposal scored) |
 | [00587](rounds/00587.md) | +0.00 pp | untested (no proposal scored) |
+| [00590](rounds/00590.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00591](rounds/00591.md) | Codex | Xiao et al.&#x27;s SmoothQuant motivates measuring a consumer column jointly with its input activity. My hypothesis is that a persistent outlier in input RMS times column norm can indic | — | — | — | — | discard at quick |
+| [00590](rounds/00590.md) | Codex | Jordan et al.’s “REPAIR: REnormalizing Permuted Activations for Interpolation Repair” motivates restoring activation means and standard deviations through affine corrections. My hy | +0.00 | — | — | — | discard at quick |
 | [00589](rounds/00589.md) | Codex | Bergou, Gorbunov and Richtárik’s “Stochastic Three Points Method for Unconstrained Smooth Minimization” supplies the comparison between a scored center and two opposite perturbatio | +0.00 | — | — | — | discard at quick |
 | [00588](rounds/00588.md) | Codex | I adapt Bergou, Gorbunov and Richtárik’s stochastic three points method to a dictionary of empirically scaled repair directions. My main hypothesis is that corruption can amplify a | — | — | — | — | discard at quick |
 | [00587](rounds/00587.md) | Codex | Ainsworth, Hayase and Srinivasa’s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matching channels by activation fingerprints. I propose using a verified re | +0.36 | -0.16 | — | — | discard at development |
