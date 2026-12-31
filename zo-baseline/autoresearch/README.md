@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**586 finalized rounds** through round 00592. 6 kept, 462 discarded, 118 runner errors.
+**588 finalized rounds** through round 00594. 6 kept, 464 discarded, 118 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -18,7 +18,7 @@ These checks compare each candidate with its own parent. The second seed runs on
 | Author | Targets | Transfer checks | Two-seed gains | New two-seed solves |
 | --- | ---: | ---: | ---: | ---: |
 | Codex | 54 | 169 | 2 | 0 |
-| Neon | 81 | 641 | 4 | 0 |
+| Neon | 81 | 645 | 4 | 0 |
 
 [All paired development checks](development.tsv) · Most recent source rounds
 
@@ -28,6 +28,7 @@ These checks compare each candidate with its own parent. The second seed runs on
 | 00550 | Neon | transfer | task-35 | 1 | +0.00 | yes |
 | 00550 | Neon | transfer | task-16 | 1 | +0.00 | yes |
 | 00550 | Neon | transfer | task-09 | 1 | +0.00 | yes |
+| 00550 | Neon | transfer | task-08 | 1 | +0.00 | yes |
 | 00550 | Neon | transfer | task-03 | 1 | +0.00 | no |
 | 00550 | Neon | transfer | task-01 | 1 | +0.00 | yes |
 | 00550 | Neon | target | task-05 | 1 | +0.00 | yes |
@@ -35,7 +36,6 @@ These checks compare each candidate with its own parent. The second seed runs on
 | 00548 | Neon | transfer | task-16 | 1 | +0.00 | yes |
 | 00548 | Neon | transfer | task-13 | 1 | +0.00 | unknown |
 | 00548 | Neon | transfer | task-05 | 1 | +0.00 | yes |
-| 00548 | Neon | transfer | task-03 | 1 | +0.00 | no |
 
 ## Signed comparisons
 
@@ -223,11 +223,14 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00584](rounds/00584.md) | +0.00 pp | untested (no proposal scored) |
 | [00587](rounds/00587.md) | +0.00 pp | untested (no proposal scored) |
 | [00590](rounds/00590.md) | +0.00 pp | tested (proposal scored) |
+| [00593](rounds/00593.md) | +0.00 pp | tested (proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00594](rounds/00594.md) | Codex | Random Pursuit motivates searching along a sampled direction with a one-dimensional objective comparison. My hypothesis is that two disjoint observations of the damaged checkpoint | — | — | — | — | discard at quick |
+| [00593](rounds/00593.md) | Codex | Xiao et al.’s “SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models” motivates measuring activation magnitude jointly with consumer weight magni | +0.00 | — | — | — | discard at quick |
 | [00592](rounds/00592.md) | Codex | Kozak et al.’s “Zeroth-Order Optimization with Orthogonal Random Directions” motivates estimating directional contrasts along an orthogonal frame. I adapt that idea to a sparse rep | +0.00 | — | — | — | discard at quick |
 | [00591](rounds/00591.md) | Codex | Xiao et al.&#x27;s SmoothQuant motivates measuring a consumer column jointly with its input activity. My hypothesis is that a persistent outlier in input RMS times column norm can indic | — | — | — | — | discard at quick |
 | [00590](rounds/00590.md) | Codex | Jordan et al.’s “REPAIR: REnormalizing Permuted Activations for Interpolation Repair” motivates restoring activation means and standard deviations through affine corrections. My hy | +0.00 | — | — | — | discard at quick |
