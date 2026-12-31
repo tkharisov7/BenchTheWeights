@@ -640,6 +640,7 @@ round	author	case	task	seeds	min_gain_pp	calls	scored	new_solve
 00503	Neon	target	task-16	1	0.000000	49	no	0
 00503	Neon	transfer	task-01	1	0.000000	49	no	0
 00503	Neon	transfer	task-10	1	0.000000	45	no	0
+00503	Neon	transfer	task-28	1	0.000000	49	no	0
 00503	Neon	transfer	task-41	1	0.000000	49	no	0
 00504	Codex	target	task-31	1	0.000000	49	no	0
 00504	Codex	transfer	task-14	1	0.000000	49	no	0
