@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**585 finalized rounds** through round 00591. 6 kept, 461 discarded, 118 runner errors.
+**586 finalized rounds** through round 00592. 6 kept, 462 discarded, 118 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -228,6 +228,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00592](rounds/00592.md) | Codex | Kozak et al.’s “Zeroth-Order Optimization with Orthogonal Random Directions” motivates estimating directional contrasts along an orthogonal frame. I adapt that idea to a sparse rep | +0.00 | — | — | — | discard at quick |
 | [00591](rounds/00591.md) | Codex | Xiao et al.&#x27;s SmoothQuant motivates measuring a consumer column jointly with its input activity. My hypothesis is that a persistent outlier in input RMS times column norm can indic | — | — | — | — | discard at quick |
 | [00590](rounds/00590.md) | Codex | Jordan et al.’s “REPAIR: REnormalizing Permuted Activations for Interpolation Repair” motivates restoring activation means and standard deviations through affine corrections. My hy | +0.00 | — | — | — | discard at quick |
 | [00589](rounds/00589.md) | Codex | Bergou, Gorbunov and Richtárik’s “Stochastic Three Points Method for Unconstrained Smooth Minimization” supplies the comparison between a scored center and two opposite perturbatio | +0.00 | — | — | — | discard at quick |
