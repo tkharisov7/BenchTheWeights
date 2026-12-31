@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**579 finalized rounds** through round 00585. 6 kept, 455 discarded, 118 runner errors.
+**580 finalized rounds** through round 00586. 6 kept, 456 discarded, 118 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -226,6 +226,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00586](rounds/00586.md) | Codex | Extend the measured Phase 1 convolution repair with Projected POEM. The two-point search follows the supplied arXiv 2502.05600 brief. Ivgi, Hinder and Carmon&#x27;s “DoG is SGD&#x27;s Best F | +0.01 | — | — | — | discard at quick |
 | [00585](rounds/00585.md) | Codex | Ainsworth, Hayase and Srinivasa&#x27;s Git Re-Basin motivates matching channel identities. My hypothesis is that a single damaged network retains two partially independent descriptions | -5.27 | — | — | 1.61% | discard at full |
 | [00584](rounds/00584.md) | Codex | Xiao et al., “SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models,” motivates balancing input-channel activity against consumer weight magnitud | +0.00 | — | — | — | discard at quick |
 | [00583](rounds/00583.md) | Codex | Stich, Müller and Gärtner’s “Optimization of Convex Functions with Random Pursuit” motivates choosing a random direction and approximately optimizing the objective along it. I adap | +0.00 | — | — | — | discard at quick |
