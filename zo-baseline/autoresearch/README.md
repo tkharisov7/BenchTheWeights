@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**580 finalized rounds** through round 00586. 6 kept, 456 discarded, 118 runner errors.
+**581 finalized rounds** through round 00587. 6 kept, 457 discarded, 118 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -221,11 +221,13 @@ The policy delta compares the routed solver with its incumbent on one matched de
 | [00578](rounds/00578.md) | +0.00 pp | untested (no proposal scored) |
 | [00581](rounds/00581.md) | +0.00 pp | tested (proposal scored) |
 | [00584](rounds/00584.md) | +0.00 pp | untested (no proposal scored) |
+| [00587](rounds/00587.md) | +0.00 pp | untested (no proposal scored) |
 
 ## All experiments
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00587](rounds/00587.md) | Codex | Ainsworth, Hayase and Srinivasa’s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matching channels by activation fingerprints. I propose using a verified re | +0.36 | -0.16 | — | — | discard at development |
 | [00586](rounds/00586.md) | Codex | Extend the measured Phase 1 convolution repair with Projected POEM. The two-point search follows the supplied arXiv 2502.05600 brief. Ivgi, Hinder and Carmon&#x27;s “DoG is SGD&#x27;s Best F | +0.01 | — | — | — | discard at quick |
 | [00585](rounds/00585.md) | Codex | Ainsworth, Hayase and Srinivasa&#x27;s Git Re-Basin motivates matching channel identities. My hypothesis is that a single damaged network retains two partially independent descriptions | -5.27 | — | — | 1.61% | discard at full |
 | [00584](rounds/00584.md) | Codex | Xiao et al., “SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models,” motivates balancing input-channel activity against consumer weight magnitud | +0.00 | — | — | — | discard at quick |
