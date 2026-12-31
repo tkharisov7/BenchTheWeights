@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**594 finalized rounds** through round 00600. 6 kept, 470 discarded, 118 runner errors.
+**595 finalized rounds** through round 00601. 6 kept, 471 discarded, 118 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -231,6 +231,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00601](rounds/00601.md) | Codex | Bergou, Gorbunov and Richtárik’s “Stochastic Three Points Method for Unconstrained Smooth Minimization” motivates comparing a measured center with two opposite perturbations and re | +0.00 | — | — | — | discard at quick |
 | [00600](rounds/00600.md) | — | Local spatial allocation with restart research proposals | — | — | — | — | discard at quick |
 | [00599](rounds/00599.md) | Codex | Jordan et al.’s “REPAIR: REnormalizing Permuted Activations for Interpolation Repair” motivates restoring activation means and standard deviations through affine parameters. I adap | +0.00 | — | — | — | discard at quick |
 | [00598](rounds/00598.md) | Codex | Projected POEM on two amplitudes of an already screened sparse repair. I use the supplied description of the paper on tuning-free stochastic zeroth-order optimization, arXiv 2502.0 | +0.00 | — | — | — | discard at quick |
