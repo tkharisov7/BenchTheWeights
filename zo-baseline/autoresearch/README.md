@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**581 finalized rounds** through round 00587. 6 kept, 457 discarded, 118 runner errors.
+**582 finalized rounds** through round 00588. 6 kept, 458 discarded, 118 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -18,7 +18,7 @@ These checks compare each candidate with its own parent. The second seed runs on
 | Author | Targets | Transfer checks | Two-seed gains | New two-seed solves |
 | --- | ---: | ---: | ---: | ---: |
 | Codex | 54 | 169 | 2 | 0 |
-| Neon | 81 | 572 | 4 | 0 |
+| Neon | 81 | 578 | 4 | 0 |
 
 [All paired development checks](development.tsv) · Most recent source rounds
 
@@ -227,6 +227,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00588](rounds/00588.md) | Codex | I adapt Bergou, Gorbunov and Richtárik’s stochastic three points method to a dictionary of empirically scaled repair directions. My main hypothesis is that corruption can amplify a | — | — | — | — | discard at quick |
 | [00587](rounds/00587.md) | Codex | Ainsworth, Hayase and Srinivasa’s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matching channels by activation fingerprints. I propose using a verified re | +0.36 | -0.16 | — | — | discard at development |
 | [00586](rounds/00586.md) | Codex | Extend the measured Phase 1 convolution repair with Projected POEM. The two-point search follows the supplied arXiv 2502.05600 brief. Ivgi, Hinder and Carmon&#x27;s “DoG is SGD&#x27;s Best F | +0.01 | — | — | — | discard at quick |
 | [00585](rounds/00585.md) | Codex | Ainsworth, Hayase and Srinivasa&#x27;s Git Re-Basin motivates matching channel identities. My hypothesis is that a single damaged network retains two partially independent descriptions | -5.27 | — | — | 1.61% | discard at full |
