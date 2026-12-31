@@ -1,7 +1,7 @@
 # BenchTheWeights zeroth-order autoresearch
 
 **Signed incumbent 11.45%** across 42 tasks and two seeds (+4.01 pp versus frozen Moment + margin).
-**591 finalized rounds** through round 00597. 6 kept, 467 discarded, 118 runner errors.
+**592 finalized rounds** through round 00598. 6 kept, 468 discarded, 118 runner errors.
 
 **Two-seed goal · 1 of 4 distinct tasks** at or above 75% recovery on both seeds. Each task counts once.
 
@@ -230,6 +230,7 @@ The policy delta compares the routed solver with its incumbent on one matched de
 
 | Round | Author | Hypothesis | Pilot Δ | Dev Δ | Fresh Δ | Signed recovery | Decision |
 | --- | --- | --- | ---: | ---: | ---: | ---: | --- |
+| [00598](rounds/00598.md) | Codex | Projected POEM on two amplitudes of an already screened sparse repair. I use the supplied description of the paper on tuning-free stochastic zeroth-order optimization, arXiv 2502.0 | +0.00 | — | — | — | discard at quick |
 | [00597](rounds/00597.md) | — | Local optimizer with measured layer allocation | — | — | — | — | discard at quick |
 | [00596](rounds/00596.md) | Codex | Ainsworth, Hayase and Srinivasa&#x27;s “Git Re-Basin: Merging Models modulo Permutation Symmetries” motivates matching hidden units by their weight and activation fingerprints. My hypot | +0.00 | — | — | — | discard at quick |
 | [00595](rounds/00595.md) | Codex | Stich, Müller and Gärtner&#x27;s “Optimization of Convex Functions with Random Pursuit” motivates sampling a direction and optimizing along that line. My adaptation samples one seeded d | +0.00 | +0.00 | — | — | discard at development |
